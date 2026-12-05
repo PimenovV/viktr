@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "id": "tyre-sops",
+      "domain": {
+        "en": "Tyre manufacturing",
+        "cs": "Výroba pneumatik",
+        "ru": "Производство шин"
+      },
+      "pair": {
+        "code": "CS→UK",
+        "en": "Czech → Ukrainian",
+        "cs": "čeština → ukrajinština",
+        "ru": "чешский → украинский"
+      },
+      "type": {
+        "en": "SOPs and safety documentation",
+        "cs": "SOP a bezpečnostní dokumentace",
+        "ru": "SOP и документы по охране труда"
+      },
+      "description": {
+        "en": "Technical standard operating procedures and safety files for car-tyre production — shop-floor language that has to stay unambiguous after the transfer into Ukrainian.",
+        "cs": "Technické standardní operační postupy a bezpečnostní dokumentace pro výrobu automobilových pneumatik — provozní jazyk, který po převodu do ukrajinštiny nesmí zůstat dvojznačný.",
+        "ru": "Технические стандартные операционные процедуры и документы по охране труда для производства автомобильных шин — цеховой язык, который после перевода на украинский не должен остаться двусмысленным."
+      },
+      "tools": ["Trados Studio"],
+      "sample": ""
+    },
+    {
+      "id": "mech-power-docs",
+      "domain": {
+        "en": "Mechanical and power engineering",
+        "cs": "Strojírenství a energetika",
+        "ru": "Машиностроение и энергетика"
+      },
+      "pair": {
+        "code": "—",
+        "en": "Offered pairs, by brief",
+        "cs": "Nabízené kombinace, podle zadání",
+        "ru": "Предлагаемые пары, по брифу"
+      },
+      "type": {
+        "en": "Technical documentation and manuals",
+        "cs": "Technická dokumentace a manuály",
+        "ru": "Техническая документация и руководства"
+      },
+      "description": {
+        "en": "Operating, maintenance and equipment documentation in mechanical and power engineering. Terminology held across a file set in a CAT tool rather than guessed file by file.",
+        "cs": "Provozní, servisní a strojní dokumentace ve strojírenství a energetice. Terminologie drží v celém souboru dokumentů v CAT nástroji, ne odhad od souboru k souboru.",
+        "ru": "Эксплуатационная, сервисная и машиностроительная документация в машиностроении и энергетике. Терминология держится по комплекту файлов в CAT, а не угадывается файл за файлом."
+      },
+      "tools": ["Trados Studio", "Phrase", "memoQ"],
+      "sample": ""
+    },
+    {
+      "id": "patents",
+      "domain": {
+        "en": "Patents",
+        "cs": "Patenty",
+        "ru": "Патенты"
+      },
+      "pair": {
+        "code": "—",
+        "en": "Occasional, by brief",
+        "cs": "Příležitostně, podle zadání",
+        "ru": "От случая к случаю, по брифу"
+      },
+      "type": {
+        "en": "Patent translation",
+        "cs": "Patentový překlad",
+        "ru": "Патентный перевод"
+      },
+      "description": {
+        "en": "Occasional patent translation — taken on when the subject sits in mechanical or power engineering, not as a dedicated patent practice.",
+        "cs": "Příležitostný patentový překlad — beru ho, když téma sedí ve strojírenství nebo energetice, ne jako samostatná patentová praxe.",
+        "ru": "Патентный перевод от случая к случаю — берусь, когда тема лежит в машиностроении или энергетике, не как отдельная патентная практика."
+      },
+      "tools": ["Trados Studio"],
+      "sample": ""
+    },
+    {
+      "id": "lqa-en-uk",
+      "domain": {
+        "en": "Linguistic quality assurance",
+        "cs": "Jazyková kontrola kvality",
+        "ru": "Лингвистический контроль качества"
+      },
+      "pair": {
+        "code": "EN→UK",
+        "en": "English → Ukrainian",
+        "cs": "angličtina → ukrajinština",
+        "ru": "английский → украинский"
+      },
+      "type": {
+        "en": "LQA review (DQF-MQM)",
+        "cs": "LQA revize (DQF-MQM)",
+        "ru": "LQA-вычитка (DQF-MQM)"
+      },
+      "description": {
+        "en": "Review of existing English-to-Ukrainian translations with DQF-MQM scoring — a structured quality report, not a fresh translation.",
+        "cs": "Revize hotových překladů z angličtiny do ukrajinštiny se skórováním DQF-MQM — strukturovaná zpráva o kvalitě, nikoli nový překlad.",
+        "ru": "Вычитка готовых переводов с английского на украинский с оценкой DQF-MQM — структурированный отчёт о качестве, а не новый перевод."
+      },
+      "tools": ["Trados Studio", "DQF-MQM"],
+      "sample": ""
+    }
+  ]
+}

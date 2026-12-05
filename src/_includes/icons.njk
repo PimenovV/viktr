@@ -1,0 +1,23 @@
+{% macro svg(name) %}
+<span class="icon" aria-hidden="true">
+  {%- if name == "doc" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h5.5L18 8v12.5H8A1.5 1.5 0 0 1 6.5 19V5A1.5 1.5 0 0 1 8 3.5Z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 13h5M9.5 16.5h5"/></svg>
+  {%- elif name == "scan" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v1.5M16 5.5h1.5A1.5 1.5 0 0 1 19 7v1.5M8 18.5H6.5A1.5 1.5 0 0 1 5 17v-1.5M16 18.5h1.5a1.5 1.5 0 0 0 1.5-1.5v-1.5"/><path d="m8.5 13 2.2 2.2L15.5 10"/></svg>
+  {%- elif name == "gear" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+  {%- elif name == "bolt" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5 6.5 13h5.2L11 20.5 17.5 11h-5.2L13 3.5Z"/></svg>
+  {%- elif name == "file" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4h6l4 4v12h-10V4Z"/><path d="M13.5 4v4h4M9 12.5h6M9 16h4"/></svg>
+  {%- elif name == "shield" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 18.5 6v6.2c0 3.7-2.6 6.3-6.5 8.3-3.9-2-6.5-4.6-6.5-8.3V6L12 3.5Z"/><path d="m9 12 2 2 4-4"/></svg>
+  {%- elif name == "book" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.2c1.6-.8 3.4-1.2 5.5-.7 2.1.5 3.7 1.7 5.5 1.7V18c-1.8 0-3.4-1.2-5.5-1.7-2.1-.5-3.9-.1-5.5.7V5.2Z"/><path d="M12 4.7V16.4"/></svg>
+  {%- elif name == "award" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4.5"/><path d="m9 13-1.5 7 4.5-2.2L16.5 20 15 13"/></svg>
+  {%- elif name == "mail" -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="m5 8 7 5 7-5"/></svg>
+  {%- endif -%}
+</span>
+{% endmacro %}

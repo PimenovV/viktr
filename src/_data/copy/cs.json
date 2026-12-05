@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "title": "Viktor Pimenov — technický překladatel (EN, CS, RU, UK)",
+    "description": "Technické překlady pro strojírenství a energetiku. Angličtina, čeština, ruština a ukrajinština. Pardubice. Překládá inženýr, který oboru rozumí."
+  },
+  "skip": "Přeskočit na obsah",
+  "brand": {
+    "role": "Technický překladatel"
+  },
+  "nav": {
+    "services": "Služby",
+    "specializations": "Specializace",
+    "about": "O mně",
+    "process": "Postup",
+    "portfolio": "Práce",
+    "tools": "Nástroje",
+    "contact": "Kontakt",
+    "menu": "Otevřít menu",
+    "close": "Zavřít menu",
+    "language": "Jazyk",
+    "primary": "Na této stránce"
+  },
+  "hero": {
+    "eyebrow": "Pardubice, Česko",
+    "title": "Technický překlad od inženýra, který oboru rozumí.",
+    "lead": "Překládám strojírenské a energetické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou. Liším se tím, odkud k textu přicházím: mám inženýrský titul ve strojírenství — takže názvosloví v manuálech, SOP a bezpečnostních dokumentech si nedomýšlím.",
+    "cta_contact": "Napsat",
+    "cta_services": "Přehled služeb"
+  },
+  "services": {
+    "kicker": "Služby",
+    "title": "Překlad, revize a přehledný seznam kombinací.",
+    "intro": "Věcná jazyková práce v technice. Níže jsou jazykové kombinace, které nabízím — seznam je záměrně jednoduchý, ať se dá snadno upravit.",
+    "translation": {
+      "title": "Překlad",
+      "body": "Překlad technické dokumentace s jednotnou terminologií v rámci zakázky. Standardně pracuji v Trados Studio; Phrase a memoQ tehdy, když to projekt vyžaduje."
+    },
+    "lqa": {
+      "title": "Revize / LQA",
+      "body": "Jazyková kontrola kvality hotových překladů podle modelu DQF-MQM. Hodí se tam, kde potřebujete strukturovanou revizi, nikoli nový překlad."
+    },
+    "pairs_title": "Jazykové kombinace",
+    "pairs_note": "Nabízené kombinace — seznam je záměrně krátký a snadno se udržuje."
+  },
+  "specializations": {
+    "kicker": "Obory",
+    "title": "Beru texty z oborů, které znám i jako inženýr.",
+    "intro": "Jako překladatel se držím strojírenství a energetiky — oborů, ve kterých mám inženýrské vzdělání.",
+    "items": [
+      {
+        "title": "Strojírenství",
+        "body": "Výkresy, specifikace a jazyk strojů a průmyslového zařízení."
+      },
+      {
+        "title": "Energetika",
+        "body": "Dokumentace pro energetiku: zařízení, soustavy a jazyk oboru."
+      },
+      {
+        "title": "Technická dokumentace",
+        "body": "Strukturované technické soubory, kde jednotnost termínů váží stejně jako plynulost."
+      },
+      {
+        "title": "SOP a bezpečnostní dokumenty",
+        "body": "Postupy a bezpečnostní texty, které při použití nesmějí zůstat dvojznačné."
+      },
+      {
+        "title": "Manuály",
+        "body": "Provozní, servisní a montážní příručky k zařízení a technologii."
+      },
+      {
+        "title": "Patenty (příležitostně)",
+        "body": "Patentové překlady občas, nikoli jako samostatná patentová praxe."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "O mně",
+    "title": "Inženýr z Ukrajiny, překlady z Pardubic.",
+    "paragraphs": [
+      "Jsem nezávislý technický překladatel. Žiji v Pardubicích, původem jsem z Ukrajiny.",
+      "V roce 2014 jsem dokončil magisterské studium strojního inženýrství na Charkovském polytechnickém institutu. Strojírenství a energetika jsou také tematika mé překladatelské praxe.",
+      "Právě to je jádro praxe: překlady od člověka, který výkresy, provozní předpisy i bezpečnostní pravidla čte jako inženýr, nejen jako jazykový odborník."
+    ],
+    "languages_label": "Pracovní jazyky",
+    "languages": "angličtina, čeština, ruština, ukrajinština",
+    "education_label": "Vzdělání",
+    "education": "Mgr. strojní inženýrství, Charkovský polytechnický institut (2014)",
+    "photo_todo": "TODO: doplňte portrét — nahraďte assets/img/portrait-placeholder.svg, nebo nastavte site.portrait v src/_data/site.js",
+    "photo_alt": "Zástupný obrázek portrétu Viktora Pimenova"
+  },
+  "process": {
+    "kicker": "Postup",
+    "title": "Od prvních souborů po aktualizovanou překladovou paměť.",
+    "intro": "Jedna opakovatelná cesta. LQA a kontrola sazby se zařazují, když to zadání potřebuje — ne jako divadlo u každé zakázky.",
+    "formats_label": "Běžné formáty souborů",
+    "formats_note": "DOCX, XLSX, PPTX, PDF, XML, XLIFF, HTML, CSV a další strukturované formáty, které jdou otevřít v CAT nástroji.",
+    "nda_title": "Důvěrnost",
+    "nda_body": "Soubory zůstávají důvěrné. Pracuji pod NDA, když ho potřebujete, včetně vaší standardní smlouvy. Nic ze zakázky nejde ven jako veřejný vzorek bez písemného souhlasu."
+  },
+  "portfolio": {
+    "kicker": "Práce",
+    "title": "Anonymizované příklady — bez jmen klientů, log a objemů.",
+    "intro": "Karty popisují typy práce, které skutečně dělám. Samotné soubory jsou pod NDA, proto tu nejsou identifikovatelní klienti.",
+    "domain_label": "Obor",
+    "pair_label": "Jazyková kombinace",
+    "type_label": "Typ dokumentu",
+    "tools_label": "Nástroje",
+    "sample_label": "Vzorové PDF",
+    "sample_todo": "TODO: vložte ke stažení NDA-bezpečné vzorové PDF do src/assets/samples/ a doplňte cestu u karty v src/_data/portfolio.json.",
+    "sample_missing": "Veřejný vzorek zatím chybí"
+  },
+  "tools": {
+    "kicker": "Nástroje a postup",
+    "title": "Nejdřív CAT, aby terminologie držela v celém souboru.",
+    "intro": "Překládám v prostředí CAT. Výchozí nástroj je Trados Studio; Phrase a memoQ, když v nich klient už pracuje. Celý postup zakázky je v části Postup.",
+    "preferred": "Preferovaný",
+    "tools": [
+      { "name": "Trados Studio", "preferred": true },
+      { "name": "Phrase", "preferred": false },
+      { "name": "memoQ", "preferred": false }
+    ],
+    "steps_title": "Typická zakázka",
+    "steps": [
+      {
+        "title": "Zadání",
+        "body": "Soubory, jazyková kombinace, termín a případná termínová databáze nebo referenční materiály."
+      },
+      {
+        "title": "Překlad",
+        "body": "V Trados Studio, pokud nepožadujete jiný nástroj. Nejasné termíny konzultuji včas."
+      },
+      {
+        "title": "Kontrola",
+        "body": "QA v CAT nástroji. Volitelně LQA podle DQF-MQM, pokud potřebujete skórovanou revizi."
+      },
+      {
+        "title": "Předání",
+        "body": "Bilingvní nebo čisté soubory ve formátu, který používáte."
+      }
+    ]
+  },
+  "rates": {
+    "title": "Sazby",
+    "body": "TODO: doplňte sazby, nebo krátkou poznámku, například „Sazby na vyžádání, podle rozsahu a kombinace.“",
+    "note": "Tento blok je zástupný. Upravte sazby v src/_data/copy/cs.json (a v EN/RU souborech)."
+  },
+  "contact": {
+    "kicker": "Kontakt",
+    "title": "Napište kombinaci, soubory a orientační termín.",
+    "intro": "U nové zakázky uveďte jazykovou kombinaci, typ souborů a kdy text potřebujete. Ozvu se s dostupností.",
+    "email_label": "E-mail",
+    "linkedin_label": "LinkedIn",
+    "proz_label": "ProZ",
+    "todo_link": "TODO: doplňte URL v src/_data/site.js",
+    "email_todo": "TODO: nahraďte contact@example.com v src/_data/site.js",
+    "form": {
+      "name": "Jméno",
+      "email": "Váš e-mail",
+      "pair": "Jazyková kombinace",
+      "pair_placeholder": "např. EN→CS",
+      "message": "Zpráva",
+      "submit": "Otevřít v e-mailovém programu",
+      "subject": "Poptávka překladu — Viktor Pimenov",
+      "note": "Formulář nic neodesílá ze webu — otevře zprávu ve vašem e-mailovém programu na adresu uvedenou na této stránce. Chcete-li zprávy sbírat na webu, doplňte Formspree do src/_data/site.js (viz README).",
+      "formspree_note": "Formulář odesílá na Formspree. Nové zprávy hledejte ve schránce Formspree."
+    }
+  },
+  "footer": {
+    "blurb": "Nezávislý technický překladatel · Pardubice, Česko",
+    "top": "Zpět nahoru"
+  },
+  "notfound": {
+    "title": "Tato stránka tu není.",
+    "body": "Web je na adresách /en/, /cs/ a /ru/.",
+    "home": "Česká úvodní stránka"
+  }
+}

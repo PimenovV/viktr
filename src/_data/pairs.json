@@ -1,0 +1,27 @@
+[
+  {
+    "code": "EN↔RU",
+    "left": { "en": "English", "cs": "angličtina", "ru": "английский" },
+    "right": { "en": "Russian", "cs": "ruština", "ru": "русский" }
+  },
+  {
+    "code": "EN↔UK",
+    "left": { "en": "English", "cs": "angličtina", "ru": "английский" },
+    "right": { "en": "Ukrainian", "cs": "ukrajinština", "ru": "украинский" }
+  },
+  {
+    "code": "CS↔UK",
+    "left": { "en": "Czech", "cs": "čeština", "ru": "чешский" },
+    "right": { "en": "Ukrainian", "cs": "ukrajinština", "ru": "украинский" }
+  },
+  {
+    "code": "CS↔RU",
+    "left": { "en": "Czech", "cs": "čeština", "ru": "чешский" },
+    "right": { "en": "Russian", "cs": "ruština", "ru": "русский" }
+  },
+  {
+    "code": "EN↔CS",
+    "left": { "en": "English", "cs": "angličtina", "ru": "английский" },
+    "right": { "en": "Czech", "cs": "čeština", "ru": "чешский" }
+  }
+]

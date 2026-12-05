@@ -1,0 +1,101 @@
+{
+  "formats": ["DOCX", "XLSX", "PPTX", "PDF", "XML", "XLIFF", "HTML", "CSV"],
+  "steps": [
+    {
+      "title": {
+        "en": "Request and file analysis",
+        "cs": "Poptávka a rozbor souborů",
+        "ru": "Запрос и разбор файлов"
+      },
+      "body": {
+        "en": "You send the files, language pair and deadline. I check formats, estimate the word count, flag anything that will not open cleanly in a CAT tool, and reply with a quote and a realistic date.",
+        "cs": "Pošlete soubory, jazykovou kombinaci a termín. Zkontroluji formáty, odhadnu rozsah, upozorním na to, co v CAT nástroji nepůjde čistě otevřít, a ozvu se s cenou a reálným termínem.",
+        "ru": "Вы присылаете файлы, языковая пара и срок. Я проверяю форматы, оцениваю объём, отмечаю то, что в CAT откроется плохо, и отвечаю с оценкой и реалистичной датой."
+      }
+    },
+    {
+      "title": {
+        "en": "Terminology and reference prep",
+        "cs": "Příprava terminologie a referencí",
+        "ru": "Подготовка терминологии и референса"
+      },
+      "body": {
+        "en": "Client glossaries, translation memories, style guides and termbases go in first. If you have none, I extract a working term list from the source and any reference material you already use.",
+        "cs": "Nejdřív jdou dovnitř vaše glosáře, překladové paměti, stylistické příručky a termbase. Pokud nic z toho není, sestavím pracovní seznam termínů ze zdroje a z referencí, které už používáte.",
+        "ru": "Сначала подключаются ваши глоссарии, память переводов, гайд по стилю и termbase. Если их нет, собираю рабочий список терминов из исходника и из референса, которым вы уже пользуетесь."
+      }
+    },
+    {
+      "title": {
+        "en": "Translation in a CAT tool",
+        "cs": "Překlad v CAT nástroji",
+        "ru": "Перевод в CAT-системе"
+      },
+      "body": {
+        "en": "The job runs in Trados Studio by default, or in Phrase or memoQ when that is the environment you already work in. Tags, numbers and existing TM matches stay in place.",
+        "cs": "Zakázka běží ve výchozím stavu v Trados Studio, nebo v Phrase či memoQ, pokud v nich už pracujete. Tagy, čísla i stávající shody z TM zůstanou na svém místě.",
+        "ru": "Заказ идёт в Trados Studio по умолчанию, либо в Phrase или memoQ, если вы уже в этой среде. Теги, числа и совпадения из TM остаются на месте."
+      }
+    },
+    {
+      "title": {
+        "en": "Self-review and automated QA",
+        "cs": "Vlastní revize a automatické QA",
+        "ru": "Самопроверка и автоматический QA"
+      },
+      "body": {
+        "en": "A second pass in the CAT tool: terminology against the termbase, number and unit checks, tag integrity, and consistency across the file set.",
+        "cs": "Druhé čtení v CAT nástroji: terminologie vůči termbase, kontrola čísel a jednotek, integrita tagů a jednotnost v celém souboru dokumentů.",
+        "ru": "Второй проход в CAT: терминология по базе, проверка чисел и единиц, целостность тегов и единообразие по комплекту файлов."
+      }
+    },
+    {
+      "title": {
+        "en": "Second-linguist review / LQA",
+        "cs": "Revize druhým lingvistou / LQA",
+        "ru": "Вычитка вторым лингвистом / LQA"
+      },
+      "body": {
+        "en": "When the brief asks for it, a structured review using DQF-MQM scoring — not a silent rewrite. This step is optional and priced separately.",
+        "cs": "Pokud to zadání vyžaduje, strukturovaná revize podle DQF-MQM — ne tichý přepis. Tento krok je volitelný a oceňuje se zvlášť.",
+        "ru": "Если бриф этого требует — структурированная оценка по DQF-MQM, а не тихая переписка. Шаг по запросу, оценивается отдельно."
+      }
+    },
+    {
+      "title": {
+        "en": "Localization specifics",
+        "cs": "Lokalizační specifika",
+        "ru": "Локализационные детали"
+      },
+      "body": {
+        "en": "Locale conventions for dates, units and numbers; a layout/DTP check so text still fits; and, for software strings, a pass on UI length so labels do not overflow.",
+        "cs": "Lokálové zvyklosti u dat, jednotek a čísel; kontrola sazby/DTP, aby text stále seděl; u softwarových řetězců ještě délka UI, aby popisky nepřetékaly.",
+        "ru": "Локальные соглашения по датам, единицам и числам; проверка вёрстки/DTP, чтобы текст по-прежнему помещался; для программных строк — длина UI, чтобы подписи не вылезали."
+      }
+    },
+    {
+      "title": {
+        "en": "Delivery and memory update",
+        "cs": "Předání a aktualizace paměti",
+        "ru": "Сдача и обновление памяти"
+      },
+      "body": {
+        "en": "You get the files back in the original format, bilingual or clean as agreed. The TM and glossary from the job are updated so the next file in the same series starts closer.",
+        "cs": "Soubory vrátím v původním formátu, bilingvní nebo čisté podle dohody. TM a glosář ze zakázky se aktualizují, aby další soubor ze stejné řady začínal blíž.",
+        "ru": "Файлы возвращаются в исходном формате, двуязычные или чистовые — как договорились. TM и глоссарий по заказу обновляются, чтобы следующий файл из той же серии начинался ближе."
+      }
+    },
+    {
+      "title": {
+        "en": "Feedback and revisions",
+        "cs": "Zpětná vazba a úpravy",
+        "ru": "Обратная связь и правки"
+      },
+      "body": {
+        "en": "Comments after delivery are part of the job. Preferred terms from your review go back into the termbase so they do not have to be argued twice.",
+        "cs": "Připomínky po předání k zakázce patří. Preferované termíny z vaší revize jdou zpět do termbase, aby se o ně nemuselo hádat podruhé.",
+        "ru": "Замечания после сдачи входят в заказ. Предпочтительные термины из вашей вычитки возвращаются в termbase, чтобы не спорить о них дважды."
+      }
+    }
+  ]
+}

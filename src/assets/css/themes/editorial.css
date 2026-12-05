@@ -1,0 +1,47 @@
+html[data-theme="editorial"] {
+  color-scheme: light;
+  --bg: #f6f0e6;
+  --bg-elev: #fffaf3;
+  --ink: #1c1914;
+  --muted: #6b6258;
+  --line: rgba(28, 25, 20, 0.1);
+  --accent: #9a5330;
+  --accent-2: #c46b3e;
+  --accent-ink: #fffaf3;
+  --glow: rgba(154, 83, 48, 0.12);
+  --glow-b: rgba(154, 83, 48, 0.06);
+  --shadow: 0 1px 0 rgba(28, 25, 20, 0.04);
+  --shadow-hover: 0 10px 28px rgba(28, 25, 20, 0.08);
+  --radius: 0.35rem;
+  --radius-sm: 0.35rem;
+  --radius-header: 0.35rem;
+  --font: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Source Serif 4", Georgia, serif;
+}
+
+html[data-theme="editorial"] h1 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
+  font-size: clamp(2.7rem, 6vw, 4.8rem);
+}
+
+html[data-theme="editorial"] h2 {
+  font-weight: 500;
+}
+
+html[data-theme="editorial"] .card {
+  box-shadow: none;
+}
+
+html[data-theme="editorial"] .site-header {
+  top: 0;
+  margin: 0;
+}
+
+html[data-theme="editorial"] .header-inner {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  box-shadow: none;
+}

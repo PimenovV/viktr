@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "title": "Viktor Pimenov — Technical Translator (EN, CS, RU, UK)",
+    "description": "Technical translation for mechanical and power engineering. English, Czech, Russian and Ukrainian. Based in Pardubice. Translated by an engineer who knows the subject."
+  },
+  "skip": "Skip to content",
+  "brand": {
+    "role": "Technical translator"
+  },
+  "nav": {
+    "services": "Services",
+    "specializations": "Specializations",
+    "about": "About",
+    "process": "Process",
+    "portfolio": "Work",
+    "tools": "Tools",
+    "contact": "Contact",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "primary": "On this page"
+  },
+  "hero": {
+    "eyebrow": "Pardubice, Czech Republic",
+    "title": "Technical translation by an engineer who knows the subject.",
+    "lead": "I translate mechanical and power-engineering documents between English, Czech, Russian and Ukrainian. The difference is the desk I come from: a Master’s in mechanical engineering — so the terminology in your manuals, SOPs and safety files is not guessed at.",
+    "cta_contact": "Get in touch",
+    "cta_services": "See services"
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "Translation, review, and a clear list of pairs.",
+    "intro": "Straightforward technical language work. The language pairs below are the combinations I offer — the list is kept simple so it stays easy to update.",
+    "translation": {
+      "title": "Translation",
+      "body": "Source-to-target translation of technical documentation, with terminology held steady across a job. I work in Trados Studio by default; Phrase and memoQ when a project requires them."
+    },
+    "lqa": {
+      "title": "Review / LQA",
+      "body": "Linguistic quality assurance of existing translations, scored with the DQF-MQM model. Use this when you need a structured review rather than a fresh translation."
+    },
+    "pairs_title": "Language pairs",
+    "pairs_note": "Offered combinations — the list is short on purpose, and easy to keep current."
+  },
+  "specializations": {
+    "kicker": "Subject matter",
+    "title": "The texts I take on sit in the fields I trained in as an engineer.",
+    "intro": "I keep to mechanical and power-engineering subject matter, because that is also my engineering background.",
+    "items": [
+      {
+        "title": "Mechanical engineering",
+        "body": "Drawings, specifications, and the language of machines and industrial equipment."
+      },
+      {
+        "title": "Power engineering & energy",
+        "body": "Power and energy-engineering documents: equipment, systems, and the language of the energy industry."
+      },
+      {
+        "title": "Technical documentation",
+        "body": "Structured technical files where consistency of terms matters as much as fluency."
+      },
+      {
+        "title": "SOPs and safety documents",
+        "body": "Procedures and safety texts that have to stay unambiguous in use."
+      },
+      {
+        "title": "Manuals",
+        "body": "Operating, maintenance and installation manuals for equipment and systems."
+      },
+      {
+        "title": "Patents (occasional)",
+        "body": "Patent translation from time to time, not as a dedicated patent practice."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "About",
+    "title": "An engineer from Ukraine, translating from Pardubice.",
+    "paragraphs": [
+      "I am a freelance technical translator based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
+      "I graduated from Kharkiv Polytechnic Institute in 2014 with a Master’s degree in mechanical engineering. Mechanical and power engineering are also the subject matter of the practice.",
+      "That combination is the point of the practice: translations done by someone who reads drawings, operating instructions and safety rules as an engineer, not only as a linguist."
+    ],
+    "languages_label": "Working languages",
+    "languages": "English, Czech, Russian, Ukrainian",
+    "education_label": "Education",
+    "education": "Master’s in mechanical engineering, Kharkiv Polytechnic Institute (2014)",
+    "photo_todo": "TODO: add a portrait — replace assets/img/portrait-placeholder.svg or set site.portrait in src/_data/site.js",
+    "photo_alt": "Portrait placeholder for Viktor Pimenov"
+  },
+  "process": {
+    "kicker": "Process",
+    "title": "From the first files to an updated translation memory.",
+    "intro": "A single, repeatable path. LQA and layout checks are included when the brief needs them — not as theatre on every job.",
+    "formats_label": "Typical file formats",
+    "formats_note": "DOCX, XLSX, PPTX, PDF, XML, XLIFF, HTML, CSV and other structured formats that open in a CAT tool.",
+    "nda_title": "Confidentiality",
+    "nda_body": "Files stay confidential. I work under NDA when you need one, including your standard agreement. Nothing from a job is reused as a public sample without written permission."
+  },
+  "portfolio": {
+    "kicker": "Work",
+    "title": "Anonymized examples — no client names, logos or volumes.",
+    "intro": "These cards describe types of work I actually do. The files themselves sit under NDA, so there are no identifiable clients here.",
+    "domain_label": "Domain",
+    "pair_label": "Language pair",
+    "type_label": "Document type",
+    "tools_label": "Tools",
+    "sample_label": "Sample PDF",
+    "sample_todo": "TODO: add a downloadable, NDA-safe sample PDF in src/assets/samples/ and set the sample path on this card in src/_data/portfolio.json.",
+    "sample_missing": "No public sample yet"
+  },
+  "tools": {
+    "kicker": "Tools & process",
+    "title": "CAT tools first, so terminology holds across a file set.",
+    "intro": "I translate in a computer-assisted translation environment. Trados Studio is the default; Phrase and memoQ when a client already works in them. The full job path is in Process.",
+    "preferred": "Preferred",
+    "tools": [
+      { "name": "Trados Studio", "preferred": true },
+      { "name": "Phrase", "preferred": false },
+      { "name": "memoQ", "preferred": false }
+    ],
+    "steps_title": "A typical job",
+    "steps": [
+      {
+        "title": "Brief",
+        "body": "Files, language pair, deadline, and any termbase or reference material you already have."
+      },
+      {
+        "title": "Translation",
+        "body": "In Trados Studio unless you specify another tool. I send queries early if a term is ambiguous."
+      },
+      {
+        "title": "Checks",
+        "body": "QA in the CAT tool. Optional LQA with DQF-MQM scoring if you need a scored review."
+      },
+      {
+        "title": "Delivery",
+        "body": "Bilingual or clean files, in the format you already use."
+      }
+    ]
+  },
+  "rates": {
+    "title": "Rates",
+    "body": "TODO: add your rates, or a short note such as “Rates on request, by volume and language pair.”",
+    "note": "This block is a placeholder. Edit the Rates section in src/_data/copy/en.json (and the CS/RU files)."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Send the pair, the files, and a sense of the deadline.",
+    "intro": "For a new job, write with the language pair, the file type, and when you need it. I will reply with availability.",
+    "email_label": "Email",
+    "linkedin_label": "LinkedIn",
+    "proz_label": "ProZ",
+    "todo_link": "TODO: add URL in src/_data/site.js",
+    "email_todo": "TODO: replace contact@example.com in src/_data/site.js",
+    "form": {
+      "name": "Name",
+      "email": "Your email",
+      "pair": "Language pair",
+      "pair_placeholder": "e.g. EN→CS",
+      "message": "Message",
+      "submit": "Open in your email app",
+      "subject": "Translation enquiry — Viktor Pimenov",
+      "note": "This form does not send from the website — it opens a message in your email client, addressed to the contact address on this page. To collect messages on the web, add a Formspree endpoint in src/_data/site.js (see README).",
+      "formspree_note": "This form posts to Formspree. Check your Formspree inbox for new messages."
+    }
+  },
+  "footer": {
+    "blurb": "Freelance technical translator · Pardubice, Czech Republic",
+    "top": "Back to top"
+  },
+  "notfound": {
+    "title": "This page is not here.",
+    "body": "The site lives under /en/, /cs/ and /ru/.",
+    "home": "English home"
+  }
+}

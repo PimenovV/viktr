@@ -1,0 +1,42 @@
+---
+permalink: /
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ site.theme }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "theme-boot.njk" %}
+    <title>{{ copy.en.meta.title }}</title>
+    <meta name="description" content="{{ copy.en.meta.description }}">
+    <link rel="canonical" href="{{ ('/' + site.defaultLang + '/') | absoluteUrl(site.url) }}">
+    {% for language in site.languages %}
+    <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | absoluteUrl(site.url) }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | absoluteUrl(site.url) }}">
+    <meta http-equiv="refresh" content="0; url={{ ('/' + site.defaultLang + '/') | url }}">
+    <link rel="icon" href="{{ '/assets/img/favicon.svg' | url }}" type="image/svg+xml">
+    <script>
+      (function () {
+        var target = {{ ('/' + site.defaultLang + '/') | url | dump | safe }};
+        location.replace(target + location.search + location.hash);
+      })();
+    </script>
+    <style>
+      body { font-family: Inter, Segoe UI, system-ui, sans-serif; margin: 2rem; color: #0b1220; background: #f6f7fb; }
+      a { color: #3d5afe; }
+      @media (prefers-color-scheme: dark) {
+        body { color: #eef7f4; background: #05070a; }
+        a { color: #3ee0c4; }
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      <a href="{{ '/en/' | url }}" lang="en">English</a> ·
+      <a href="{{ '/cs/' | url }}" lang="cs">Česky</a> ·
+      <a href="{{ '/ru/' | url }}" lang="ru">Русский</a>
+    </p>
+  </body>
+</html>

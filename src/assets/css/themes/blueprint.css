@@ -1,0 +1,50 @@
+html[data-theme="blueprint"] {
+  color-scheme: light;
+  --bg: #e7f0f6;
+  --bg-elev: #f4f8fb;
+  --ink: #0b2a3d;
+  --muted: #3d5b6e;
+  --line: rgba(16, 92, 140, 0.22);
+  --accent: #0b7fb8;
+  --accent-2: #1496d4;
+  --accent-ink: #f4f8fb;
+  --glow: rgba(11, 127, 184, 0.14);
+  --glow-b: rgba(11, 127, 184, 0.08);
+  --shadow: 0 0 0 1px rgba(11, 127, 184, 0.08);
+  --shadow-hover: 0 0 0 1px rgba(11, 127, 184, 0.28);
+  --radius: 0.2rem;
+  --radius-sm: 0.2rem;
+  --radius-header: 0.2rem;
+  --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html[data-theme="blueprint"] body {
+  background-image:
+    linear-gradient(rgba(11, 127, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 127, 184, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html[data-theme="blueprint"] h1,
+html[data-theme="blueprint"] .pair-code,
+html[data-theme="blueprint"] .work-pair,
+html[data-theme="blueprint"] .wordmark-name {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: -0.04em;
+}
+
+html[data-theme="blueprint"] .card {
+  box-shadow: none;
+}
+
+html[data-theme="blueprint"] .site-header {
+  top: 0;
+  margin: 0;
+}
+
+html[data-theme="blueprint"] .header-inner {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}

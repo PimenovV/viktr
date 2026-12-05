@@ -1,0 +1,36 @@
+html[data-theme="gradient"] {
+  color-scheme: light;
+  --bg: #fbf7ff;
+  --bg-elev: #ffffff;
+  --ink: #1b1140;
+  --muted: #5c5478;
+  --line: rgba(27, 17, 64, 0.08);
+  --accent: #7c3aed;
+  --accent-2: #f43f8c;
+  --accent-ink: #ffffff;
+  --glow: rgba(244, 63, 140, 0.22);
+  --glow-b: rgba(124, 58, 237, 0.2);
+  --shadow: 0 16px 40px rgba(124, 58, 237, 0.1);
+  --shadow-hover: 0 16px 40px rgba(244, 63, 140, 0.16);
+  --radius: 1.6rem;
+  --radius-sm: 999px;
+  --radius-header: 999px;
+  --font: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --hero-wash:
+    radial-gradient(42rem 22rem at 90% -10%, rgba(244, 63, 140, 0.22), transparent 60%),
+    radial-gradient(36rem 20rem at 0% 0%, rgba(124, 58, 237, 0.2), transparent 55%),
+    linear-gradient(180deg, #efe6ff 0%, #fbf7ff 42%);
+}
+
+html[data-theme="gradient"] .button-primary {
+  background: linear-gradient(90deg, #7c3aed, #f43f8c);
+}
+
+html[data-theme="gradient"] .wordmark-mark {
+  background: linear-gradient(135deg, #7c3aed, #f43f8c);
+}
+
+html[data-theme="gradient"] h1 {
+  font-weight: 700;
+}

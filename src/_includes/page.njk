@@ -1,0 +1,387 @@
+{% from "icons.njk" import svg %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-base="{{ '/' | url }}" data-theme="{{ site.theme }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "theme-boot.njk" %}
+    <title>{{ t.meta.title }}</title>
+    <meta name="description" content="{{ t.meta.description }}">
+    <meta name="author" content="{{ site.name }}">
+    <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+    {% for language in site.languages %}
+    <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | absoluteUrl(site.url) }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | absoluteUrl(site.url) }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="{{ ogLocale }}">
+    {%- for language in site.languages %}
+      {%- if language.id != lang %}
+    <meta property="og:locale:alternate" content="{{ ogLocales[language.id] }}">
+      {%- endif %}
+    {%- endfor %}
+    <meta property="og:title" content="{{ t.meta.title }}">
+    <meta property="og:description" content="{{ t.meta.description }}">
+    <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:image" content="{{ '/assets/img/og-image.png' | absoluteUrl(site.url) }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ t.meta.title }}">
+    <meta name="twitter:description" content="{{ t.meta.description }}">
+    <meta name="twitter:image" content="{{ '/assets/img/og-image.png' | absoluteUrl(site.url) }}">
+    <link rel="icon" href="{{ '/assets/img/favicon.svg' | url }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Manrope:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+    {% for themeName in site.themes %}
+    <link rel="stylesheet" href="{{ ('/assets/css/themes/' + themeName + '.css') | url }}">
+    {% endfor %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": {{ site.name | dump | safe }},
+        "jobTitle": {{ t.brand.role | dump | safe }},
+        "url": {{ (page.url | absoluteUrl(site.url)) | dump | safe }},
+        "email": {{ ("mailto:" + site.email) | dump | safe }},
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": {{ site.city | dump | safe }},
+          "addressCountry": {{ site.countryCode | dump | safe }}
+        },
+        "knowsLanguage": ["en", "cs", "ru", "uk"]
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#content">{{ t.skip }}</a>
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="{{ ('/' + lang + '/') | url }}">
+          <span class="wordmark-mark" aria-hidden="true">VP</span>
+          <span class="wordmark-text">
+            <span class="wordmark-name">{{ site.name }}</span>
+            <span class="wordmark-role">{{ t.brand.role }}</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          <span class="nav-toggle-open">{{ t.nav.menu }}</span>
+          <span class="nav-toggle-close">{{ t.nav.close }}</span>
+        </button>
+
+        <div class="header-tools" id="site-nav" data-nav-panel>
+          <nav class="site-nav" aria-label="{{ t.nav.primary }}">
+            <ul>
+              <li><a href="#services">{{ t.nav.services }}</a></li>
+              <li><a href="#process">{{ t.nav.process }}</a></li>
+              <li><a href="#work">{{ t.nav.portfolio }}</a></li>
+              <li><a href="#specializations">{{ t.nav.specializations }}</a></li>
+              <li><a href="#about">{{ t.nav.about }}</a></li>
+              <li><a href="#tools">{{ t.nav.tools }}</a></li>
+              <li><a href="#contact">{{ t.nav.contact }}</a></li>
+            </ul>
+          </nav>
+
+          <nav class="lang-switch" aria-label="{{ t.nav.language }}">
+            {% for language in site.languages %}
+              <a
+                href="{{ ('/' + language.id + '/') | url }}"
+                lang="{{ language.locale }}"
+                hreflang="{{ language.locale }}"
+                data-lang-switch
+                {% if language.id == lang %}aria-current="page"{% endif %}
+              >{{ language.label }}</a>
+            {% endfor %}
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">{{ t.hero.eyebrow }}</p>
+          <h1 id="hero-title">{{ t.hero.title }}</h1>
+          <p class="lead">{{ t.hero.lead }}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">{{ t.hero.cta_contact }}</a>
+            <a class="button button-ghost" href="#services">{{ t.hero.cta_services }}</a>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          {% if site.portrait %}
+            <img src="{{ ('/' + site.portrait) | url }}" width="640" height="800" alt="{{ site.name }}">
+          {% else %}
+            <img src="{{ '/assets/img/portrait-placeholder.svg' | url }}" width="640" height="800" alt="{{ t.about.photo_alt }}">
+            <figcaption class="todo-caption">{{ t.about.photo_todo }}</figcaption>
+          {% endif %}
+        </figure>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <p class="kicker">{{ t.services.kicker }}</p>
+          <h2 id="services-title">{{ t.services.title }}</h2>
+          <p>{{ t.services.intro }}</p>
+        </div>
+
+        <div class="bento bento-services">
+          <article class="card card-lg">
+            {{ svg("doc") }}
+            <h3>{{ t.services.translation.title }}</h3>
+            <p>{{ t.services.translation.body }}</p>
+          </article>
+          <article class="card card-lg">
+            {{ svg("scan") }}
+            <h3>{{ t.services.lqa.title }}</h3>
+            <p>{{ t.services.lqa.body }}</p>
+          </article>
+          <div class="card card-wide pairs">
+            <div class="pairs-head">
+              <h3>{{ t.services.pairs_title }}</h3>
+              <p class="hint">{{ t.services.pairs_note }}</p>
+            </div>
+            <ul class="pair-list">
+              {% for pair in pairs %}
+                <li>
+                  <span class="pair-code">{{ pair.code }}</span>
+                  <span class="pair-names">{{ pair.left[lang] }} <span aria-hidden="true">↔</span> {{ pair.right[lang] }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process" aria-labelledby="process-title">
+        <div class="section-heading">
+          <p class="kicker">{{ t.process.kicker }}</p>
+          <h2 id="process-title">{{ t.process.title }}</h2>
+          <p>{{ t.process.intro }}</p>
+        </div>
+        <ol class="timeline">
+          {% for step in process.steps %}
+            <li class="card timeline-step">
+              <h3>{{ step.title[lang] }}</h3>
+              <p>{{ step.body[lang] }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+        <div class="process-meta">
+          <div class="card">
+            <h3>{{ t.process.formats_label }}</h3>
+            <ul class="format-list">
+              {% for format in process.formats %}
+                <li>{{ format }}</li>
+              {% endfor %}
+            </ul>
+            <p class="hint">{{ t.process.formats_note }}</p>
+          </div>
+          <aside class="card nda">
+            <h3>{{ t.process.nda_title }}</h3>
+            <p>{{ t.process.nda_body }}</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="kicker">{{ t.portfolio.kicker }}</p>
+          <h2 id="work-title">{{ t.portfolio.title }}</h2>
+          <p>{{ t.portfolio.intro }}</p>
+        </div>
+        <ul class="bento bento-work">
+          {% for item in portfolio.cases %}
+            <li class="card work-card">
+              {% if item.pair.code and item.pair.code != "—" %}
+              <p class="work-pair">{{ item.pair.code }}</p>
+              {% endif %}
+              <h3>{{ item.domain[lang] }}</h3>
+              <dl>
+                <div>
+                  <dt>{{ t.portfolio.pair_label }}</dt>
+                  <dd>{{ item.pair[lang] }}</dd>
+                </div>
+                <div>
+                  <dt>{{ t.portfolio.type_label }}</dt>
+                  <dd>{{ item.type[lang] }}</dd>
+                </div>
+              </dl>
+              <p>{{ item.description[lang] }}</p>
+              <p class="work-tools">
+                <span class="detail-label">{{ t.portfolio.tools_label }}</span>
+                {{ item.tools | join(" · ") }}
+              </p>
+              {% if item.sample %}
+                <a class="button button-ghost" href="{{ ('/' + item.sample) | url }}">{{ t.portfolio.sample_label }}</a>
+              {% else %}
+                <p class="sample-todo">
+                  <strong>{{ t.portfolio.sample_missing }}</strong>
+                  {{ t.portfolio.sample_todo }}
+                </p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="section" id="specializations" aria-labelledby="spec-title">
+        <div class="section-heading">
+          <p class="kicker">{{ t.specializations.kicker }}</p>
+          <h2 id="spec-title">{{ t.specializations.title }}</h2>
+          <p>{{ t.specializations.intro }}</p>
+        </div>
+        {% set specIcons = ["gear", "bolt", "file", "shield", "book", "award"] %}
+        <ul class="bento bento-specs">
+          {% for item in t.specializations.items %}
+            <li class="card">
+              {{ svg(specIcons[loop.index0]) }}
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.body }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="kicker">{{ t.about.kicker }}</p>
+          <h2 id="about-title">{{ t.about.title }}</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card about-prose">
+            {% for paragraph in t.about.paragraphs %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+          <dl class="facts">
+            <div class="card">
+              <dt>{{ t.about.languages_label }}</dt>
+              <dd>{{ t.about.languages }}</dd>
+            </div>
+            <div class="card">
+              <dt>{{ t.about.education_label }}</dt>
+              <dd>{{ t.about.education }}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="tools" aria-labelledby="tools-title">
+        <div class="section-heading">
+          <p class="kicker">{{ t.tools.kicker }}</p>
+          <h2 id="tools-title">{{ t.tools.title }}</h2>
+          <p>{{ t.tools.intro }}</p>
+        </div>
+
+        <ul class="tool-list">
+          {% for tool in t.tools.tools %}
+            <li>
+              <span>{{ tool.name }}</span>
+              {% if tool.preferred %}
+                <span class="badge">{{ t.tools.preferred }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        <aside class="rates card" aria-labelledby="rates-title">
+          <h3 id="rates-title">{{ t.rates.title }}</h3>
+          <p class="rates-body">{{ t.rates.body }}</p>
+          <p class="hint">{{ t.rates.note }}</p>
+        </aside>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="kicker">{{ t.contact.kicker }}</p>
+          <h2 id="contact-title">{{ t.contact.title }}</h2>
+          <p>{{ t.contact.intro }}</p>
+        </div>
+
+        <div class="contact-grid">
+          <ul class="contact-details card">
+            <li>
+              {{ svg("mail") }}
+              <span class="detail-label">{{ t.contact.email_label }}</span>
+              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+              <span class="hint">{{ t.contact.email_todo }}</span>
+            </li>
+            <li>
+              <span class="detail-label">{{ t.contact.linkedin_label }}</span>
+              {% if site.linkedin %}
+                <a href="{{ site.linkedin }}" rel="noopener noreferrer">{{ site.linkedin }}</a>
+              {% else %}
+                <span>{{ t.contact.todo_link }}</span>
+              {% endif %}
+            </li>
+            <li>
+              <span class="detail-label">{{ t.contact.proz_label }}</span>
+              {% if site.proz %}
+                <a href="{{ site.proz }}" rel="noopener noreferrer">{{ site.proz }}</a>
+              {% else %}
+                <span>{{ t.contact.todo_link }}</span>
+              {% endif %}
+            </li>
+          </ul>
+
+          <form
+            class="contact-form card"
+            id="contact-form"
+            data-email="{{ site.email }}"
+            data-subject="{{ t.contact.form.subject }}"
+            {% if site.formspree %}
+              action="{{ site.formspree }}"
+              method="post"
+            {% endif %}
+          >
+            <label>
+              <span>{{ t.contact.form.name }}</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>
+              <span>{{ t.contact.form.email }}</span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>
+              <span>{{ t.contact.form.pair }}</span>
+              <input type="text" name="pair" placeholder="{{ t.contact.form.pair_placeholder }}" autocomplete="off">
+            </label>
+            <label>
+              <span>{{ t.contact.form.message }}</span>
+              <textarea name="message" rows="6" required></textarea>
+            </label>
+            <button class="button button-primary" type="submit">{{ t.contact.form.submit }}</button>
+            <p class="hint">
+              {% if site.formspree %}
+                {{ t.contact.form.formspree_note }}
+              {% else %}
+                {{ t.contact.form.note }}
+              {% endif %}
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>{{ site.name }}</strong>
+        <span>{{ t.footer.blurb }}</span>
+      </p>
+      <a class="button button-ghost" href="#top">{{ t.footer.top }}</a>
+    </footer>
+
+    <script src="{{ '/assets/js/main.js' | url }}" defer></script>
+  </body>
+</html>
