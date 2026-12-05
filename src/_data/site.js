@@ -59,10 +59,7 @@ export default {
    * (custom domain, or GitHub Actions `configure-pages` output).
    */
   url: (process.env.SITE_URL || DEFAULT_URL).replace(/\/+$/, ""),
-  /**
-   * TODO: Replace with your real inbox.
-   */
-  email: "contact@example.com",
+  email: "pimenov@protonmail.com",
   linkedin: "https://www.linkedin.com/in/viktrpi/",
   /**
    * TODO: Full ProZ profile URL, or leave empty.

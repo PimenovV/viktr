@@ -220,7 +220,6 @@
               {{ svg("mail") }}
               <span class="detail-label">{{ t.contact.email_label }}</span>
               <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-              <span class="hint">{{ t.contact.email_todo }}</span>
             </li>
             <li>
               <span class="detail-label">{{ t.contact.linkedin_label }}</span>
@@ -251,6 +250,9 @@
             id="contact-form"
             data-email="{{ site.email }}"
             data-subject="{{ t.contact.form.subject }}"
+            data-label-name="{{ t.contact.form.name }}"
+            data-label-email="{{ t.contact.form.email }}"
+            data-label-pair="{{ t.contact.form.pair }}"
             {% if site.formspree %}
               action="{{ site.formspree }}"
               method="post"

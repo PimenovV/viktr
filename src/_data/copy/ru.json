@@ -165,7 +165,6 @@
     "cv_label": "CV",
     "cv": "Скачать CV",
     "todo_link": "TODO: добавьте URL в src/_data/site.js",
-    "email_todo": "TODO: замените contact@example.com в src/_data/site.js",
     "form": {
       "name": "Имя",
       "email": "Ваша почта",

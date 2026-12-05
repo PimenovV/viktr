@@ -52,11 +52,14 @@
 
     const email = form.getAttribute("data-email") || "";
     const subject = form.getAttribute("data-subject") || "";
+    const labelName = form.getAttribute("data-label-name") || "Name";
+    const labelEmail = form.getAttribute("data-label-email") || "Email";
+    const labelPair = form.getAttribute("data-label-pair") || "Language pair";
     const data = new FormData(form);
     const lines = [
-      `Name: ${data.get("name") || ""}`,
-      `Email: ${data.get("email") || ""}`,
-      `Language pair: ${data.get("pair") || ""}`,
+      `${labelName}: ${data.get("name") || ""}`,
+      `${labelEmail}: ${data.get("email") || ""}`,
+      `${labelPair}: ${data.get("pair") || ""}`,
       "",
       data.get("message") || "",
     ];

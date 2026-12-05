@@ -165,7 +165,6 @@
     "cv_label": "CV",
     "cv": "Stáhnout CV",
     "todo_link": "TODO: doplňte URL v src/_data/site.js",
-    "email_todo": "TODO: nahraďte contact@example.com v src/_data/site.js",
     "form": {
       "name": "Jméno",
       "email": "Váš e-mail",

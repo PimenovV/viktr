@@ -68,16 +68,17 @@ When you add a sentence in one language, add it in the other two files as well, 
 
 All of these are marked `TODO` in the source. Search the repo for `TODO` if you want a checklist.
 
-1. **Email** — `src/_data/site.js` → `email` (currently `contact@example.com`).
-2. **Portrait** — add `src/assets/img/portrait.jpg` (or `.webp` / `.png`), then set `portrait: "assets/img/portrait.jpg"` in `site.js`. A 4:5 photograph around 800×1000 px works well.
-3. **LinkedIn** — already set to [https://www.linkedin.com/in/viktrpi/](https://www.linkedin.com/in/viktrpi/).
-4. **ProZ** — `site.js` → `proz` (full URL).
-5. **Rates** — the Rates block in `src/_data/copy/en.json`, `cs.json` and `ru.json` (`rates.body`).
-6. **Live URL** — already defaults to `https://pimenovv.github.io/viktr`. GitHub Actions also sets `SITE_URL` from Pages. Override only if you add a custom domain and want that hostname in canonical / Open Graph tags during local builds.
-7. **Formspree (optional)** — `site.js` → `formspree`, e.g. `https://formspree.io/f/xxxxxxxx`.
-8. **Open Graph image (optional)** — replace `src/assets/img/og-image.png` with a 1200×630 image.
-9. **Portfolio sample PDFs** — put NDA-safe files in `src/assets/samples/` and set `sample` on a card in `src/_data/portfolio.json`.
-10. **CV PDFs (optional)** — add `src/assets/cv/Viktor-Pimenov-CV-en.pdf` (and `-cs`, `-ru`), then set `CV_ENABLED` / `cv` to `true` in `src/_data/site.js`. The button stays hidden until both the flag is on and that language’s file exists.
+1. **Portrait** — add `src/assets/img/portrait.jpg` (or `.webp` / `.png`), then set `portrait: "assets/img/portrait.jpg"` in `site.js`. A 4:5 photograph around 800×1000 px works well.
+2. **LinkedIn** — already set to [https://www.linkedin.com/in/viktrpi/](https://www.linkedin.com/in/viktrpi/).
+3. **ProZ** — `site.js` → `proz` (full URL).
+4. **Rates** — the Rates block in `src/_data/copy/en.json`, `cs.json` and `ru.json` (`rates.body`).
+5. **Live URL** — already defaults to `https://pimenovv.github.io/viktr`. GitHub Actions also sets `SITE_URL` from Pages. Override only if you add a custom domain and want that hostname in canonical / Open Graph tags during local builds.
+6. **Formspree (optional)** — `site.js` → `formspree`, e.g. `https://formspree.io/f/xxxxxxxx`. The contact form stays mailto until that is set.
+7. **Open Graph image (optional)** — replace `src/assets/img/og-image.png` with a 1200×630 image.
+8. **Portfolio sample PDFs** — put NDA-safe files in `src/assets/samples/` and set `sample` on a card in `src/_data/portfolio.json`.
+9. **CV PDFs (optional)** — add `src/assets/cv/Viktor-Pimenov-CV-en.pdf` (and `-cs`, `-ru`), then set `CV_ENABLED` / `cv` to `true` in `src/_data/site.js`. The button stays hidden until both the flag is on and that language’s file exists.
+
+**Email** is already set to `pimenov@protonmail.com` in `src/_data/site.js`. The contact form opens a mailto draft with a subject and body labels in the page language (EN / CS / RU).
 
 Until those are filled, the site still builds and the placeholders stay visible on purpose.
 
