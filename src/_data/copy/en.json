@@ -93,11 +93,14 @@
   "process": {
     "kicker": "Process",
     "title": "From the first files to an updated translation memory.",
-    "intro": "One repeatable workflow. Extra steps such as LQA and layout checks are added when the brief calls for them, not by default on every job.",
+    "intro": "Eight clear steps from your files to a finished translation. Steps 5 and 6 only when you need them.",
     "formats_label": "Typical file formats",
     "formats_note": "These and other formats that open in a CAT tool.",
     "nda_title": "Confidentiality",
-    "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission."
+    "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission.",
+    "you_get": "You get",
+    "on_request": "On request",
+    "progress_of": "%current% of %total%"
   },
   "portfolio": {
     "kicker": "Examples",

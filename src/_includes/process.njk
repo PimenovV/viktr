@@ -1,0 +1,167 @@
+{% from "icons.njk" import svg %}
+
+{% macro pad2(n) %}{% if n < 10 %}0{{ n }}{% else %}{{ n }}{% endif %}{% endmacro %}
+
+{% macro docArt(kind) %}
+  <svg class="doc-art" viewBox="0 0 200 240" fill="none" aria-hidden="true">
+    {% if kind == "source" %}
+      <rect class="doc-sheet" x="42" y="28" width="116" height="176" rx="12"/>
+      <path class="doc-fold" d="M122 28v26h26"/>
+      <rect class="doc-line" x="60" y="78" width="80" height="7" rx="3.5"/>
+      <rect class="doc-line" x="60" y="100" width="70" height="7" rx="3.5"/>
+      <rect class="doc-line" x="60" y="122" width="80" height="7" rx="3.5"/>
+      <rect class="doc-line" x="60" y="144" width="52" height="7" rx="3.5"/>
+      <rect class="doc-line" x="60" y="166" width="64" height="7" rx="3.5"/>
+    {% elif kind == "terms" %}
+      <rect class="doc-sheet" x="42" y="28" width="116" height="176" rx="12"/>
+      <path class="doc-fold" d="M122 28v26h26"/>
+      <rect class="doc-line" x="60" y="78" width="80" height="7" rx="3.5"/>
+      <rect class="doc-hl" x="60" y="96" width="46" height="12" rx="4"/>
+      <rect class="doc-line" x="112" y="100" width="28" height="7" rx="3.5"/>
+      <rect class="doc-line" x="60" y="122" width="30" height="7" rx="3.5"/>
+      <rect class="doc-hl" x="94" y="118" width="46" height="12" rx="4"/>
+      <rect class="doc-line" x="60" y="144" width="80" height="7" rx="3.5"/>
+      <rect class="doc-hl" x="60" y="162" width="58" height="12" rx="4"/>
+    {% elif kind == "cat" %}
+      <rect class="doc-sheet" x="24" y="32" width="152" height="176" rx="12"/>
+      <rect class="doc-grid-head" x="24" y="32" width="152" height="26" rx="12"/>
+      <rect class="doc-grid-head" x="24" y="46" width="152" height="12"/>
+      <line class="doc-grid-rule" x1="100" y1="32" x2="100" y2="208"/>
+      <rect class="doc-seg" x="36" y="72" width="52" height="9" rx="2"/>
+      <rect class="doc-seg is-target" x="112" y="72" width="50" height="9" rx="2"/>
+      <rect class="doc-seg" x="36" y="98" width="44" height="9" rx="2"/>
+      <rect class="doc-seg is-target" x="112" y="98" width="48" height="9" rx="2"/>
+      <rect class="doc-seg" x="36" y="124" width="52" height="9" rx="2"/>
+      <rect class="doc-seg is-target" x="112" y="124" width="40" height="9" rx="2"/>
+      <rect class="doc-seg" x="36" y="150" width="36" height="9" rx="2"/>
+      <rect class="doc-seg is-target" x="112" y="150" width="52" height="9" rx="2"/>
+      <rect class="doc-seg" x="36" y="176" width="50" height="9" rx="2"/>
+      <rect class="doc-seg is-target" x="112" y="176" width="32" height="9" rx="2"/>
+    {% elif kind == "qa" %}
+      <rect class="doc-sheet" x="28" y="32" width="144" height="176" rx="12"/>
+      <rect class="doc-seg" x="46" y="58" width="78" height="9" rx="2"/>
+      <path class="doc-ok" d="m138 58 5 5 10-11"/>
+      <rect class="doc-seg" x="46" y="90" width="70" height="9" rx="2"/>
+      <path class="doc-bad" d="m138 88 12 12M150 88l-12 12"/>
+      <rect class="doc-seg" x="46" y="122" width="78" height="9" rx="2"/>
+      <path class="doc-ok" d="m138 122 5 5 10-11"/>
+      <rect class="doc-seg" x="46" y="154" width="62" height="9" rx="2"/>
+      <path class="doc-ok" d="m138 154 5 5 10-11"/>
+      <rect class="doc-seg" x="46" y="186" width="74" height="9" rx="2"/>
+      <path class="doc-ok" d="m138 186 5 5 10-11"/>
+    {% elif kind == "lqa" %}
+      <rect class="doc-sheet" x="32" y="36" width="100" height="156" rx="12"/>
+      <path class="doc-fold" d="M100 36v22h22"/>
+      <rect class="doc-line" x="48" y="78" width="68" height="6" rx="3"/>
+      <rect class="doc-line" x="48" y="98" width="58" height="6" rx="3"/>
+      <rect class="doc-line" x="48" y="118" width="68" height="6" rx="3"/>
+      <rect class="doc-line" x="48" y="138" width="46" height="6" rx="3"/>
+      <g class="doc-badge">
+        <circle cx="148" cy="128" r="32"/>
+        <text x="148" y="124" text-anchor="middle">LQA</text>
+        <text x="148" y="142" text-anchor="middle" class="doc-badge-score">A</text>
+      </g>
+    {% elif kind == "layout" %}
+      <rect class="doc-ruler-frame" x="28" y="28" width="144" height="184" rx="10"/>
+      {% for i in range(0, 12) %}
+        <line class="doc-ruler-tick" x1="{{ 40 + i * 10 }}" y1="28" x2="{{ 40 + i * 10 }}" y2="{{ 34 if i % 4 else 40 }}"/>
+        <line class="doc-ruler-tick" x1="28" y1="{{ 44 + i * 13 }}" x2="{{ 34 if i % 4 else 40 }}" y2="{{ 44 + i * 13 }}"/>
+      {% endfor %}
+      <rect class="doc-sheet" x="48" y="48" width="104" height="144" rx="8"/>
+      <rect class="doc-line" x="62" y="72" width="76" height="6" rx="3"/>
+      <rect class="doc-line" x="62" y="92" width="64" height="6" rx="3"/>
+      <rect class="doc-line" x="62" y="112" width="76" height="6" rx="3"/>
+      <rect class="doc-line" x="62" y="132" width="52" height="6" rx="3"/>
+      <rect class="doc-overflow" x="62" y="152" width="88" height="6" rx="3"/>
+    {% elif kind == "deliver" %}
+      <rect class="doc-sheet" x="24" y="40" width="96" height="152" rx="12"/>
+      <path class="doc-fold" d="M88 40v22h22"/>
+      <rect class="doc-line" x="40" y="82" width="64" height="6" rx="3"/>
+      <rect class="doc-line" x="40" y="102" width="56" height="6" rx="3"/>
+      <rect class="doc-line" x="40" y="122" width="64" height="6" rx="3"/>
+      <rect class="doc-line" x="40" y="142" width="44" height="6" rx="3"/>
+      <g class="tm-glyph">
+        <ellipse cx="148" cy="108" rx="28" ry="12"/>
+        <path d="M120 108v44c0 7 12.5 12 28 12s28-5 28-12v-44"/>
+        <path d="M120 128c0 7 12.5 12 28 12s28-5 28-12"/>
+      </g>
+    {% elif kind == "feedback" %}
+      <g class="tm-glyph">
+        <ellipse cx="108" cy="86" rx="36" ry="14"/>
+        <path d="M72 86v56c0 8 16 15 36 15s36-7 36-15V86"/>
+        <path d="M72 112c0 8 16 15 36 15s36-7 36-15"/>
+      </g>
+      <g class="doc-bubble">
+        <rect x="118" y="36" width="64" height="44" rx="12"/>
+        <path d="M130 80 124 96 148 80"/>
+        <rect class="doc-line-on-accent" x="130" y="50" width="40" height="5" rx="2.5"/>
+        <rect class="doc-line-on-accent" x="130" y="62" width="28" height="5" rx="2.5"/>
+      </g>
+    {% endif %}
+  </svg>
+{% endmacro %}
+
+<div class="process-story">
+  <aside class="process-story-sticky">
+    <div class="section-heading process-heading" id="process">
+      <p class="kicker">{{ t.process.kicker }}</p>
+      <h2 id="process-title">{{ t.process.title }}</h2>
+      <p>{{ t.process.intro }}</p>
+    </div>
+    <div class="process-story-art" data-process-art aria-hidden="true">
+      {% for step in process.steps %}
+        <div class="process-art-stage{% if loop.first %} is-active{% endif %}" data-art-stage="{{ loop.index0 }}">
+          {{ docArt(step.art) }}
+        </div>
+      {% endfor %}
+    </div>
+    <nav class="process-progress" data-process-progress aria-label="{{ t.process.kicker }}">
+      <p class="process-progress-num" data-progress-num>01</p>
+      <p class="process-progress-meta" data-progress-meta>{{ t.process.progress_of | replace("%current%", "01") | replace("%total%", "08") }}</p>
+      <ol class="process-progress-dots">
+        {% for step in process.steps %}
+          <li>
+            <a
+              href="#process-step-{{ loop.index }}"
+              class="process-progress-dot{% if loop.first %} is-current{% endif %}"
+              data-progress-dot="{{ loop.index0 }}"
+              aria-label="{{ pad2(loop.index) }} — {{ step.title[lang] }}"
+            >{{ pad2(loop.index) }}</a>
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </aside>
+  <ol class="process-story-steps" data-story-list>
+    <li class="process-story-rail" aria-hidden="true">
+      <span class="process-story-rail-fill" data-story-fill></span>
+    </li>
+    {% for step in process.steps %}
+      <li
+        class="process-story-step{% if step.optional %} is-optional{% endif %}"
+        id="process-step-{{ loop.index }}"
+        data-story-step
+        data-step-index="{{ loop.index0 }}"
+      >
+        <div class="process-step-art" aria-hidden="true">
+          {{ docArt(step.art) }}
+        </div>
+        <p class="process-story-index" aria-hidden="true">{{ pad2(loop.index) }}</p>
+        <div class="process-story-copy">
+          <div class="process-story-top">
+            <span class="process-story-icon">{{ svg(step.icon) }}</span>
+            {% if step.optional %}
+              <span class="process-tag">{{ t.process.on_request }}</span>
+            {% endif %}
+          </div>
+          <h3>{{ step.title[lang] }}</h3>
+          <p>{{ step.lead[lang] }}</p>
+          <p class="process-chip">
+            <span>{{ t.process.you_get }}</span>
+            {{ step.deliverable[lang] }}
+          </p>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</div>

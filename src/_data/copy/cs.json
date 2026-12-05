@@ -93,11 +93,14 @@
   "process": {
     "kicker": "Postup",
     "title": "Od prvních souborů po aktualizovanou překladovou paměť.",
-    "intro": "Jeden opakovatelný postup. Další kroky, například LQA nebo kontrolu sazby, přidávám, když to zadání vyžaduje, ne automaticky u každé zakázky.",
+    "intro": "Osm jasných kroků od vašich souborů k hotovému překladu. Kroky 5 a 6 jen tehdy, když je potřebujete.",
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Typické formáty a další soubory, které jdou otevřít v CAT nástroji.",
     "nda_title": "Důvěrnost",
-    "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu."
+    "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu.",
+    "you_get": "Dostanete",
+    "on_request": "Na vyžádání",
+    "progress_of": "%current% z %total%"
   },
   "portfolio": {
     "kicker": "Ukázky",

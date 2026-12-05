@@ -151,6 +151,38 @@ async function testLangSwitch(browser) {
   await context.close();
 }
 
+async function testProcessSteps(browser) {
+  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+  const page = await context.newPage();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+  await page.waitForSelector("[data-process-root] [data-progress-dot]");
+
+  const dots = page.locator("[data-process-root] [data-progress-dot]");
+  assert((await dots.count()) === 8, `process has 8 clickable dots (got ${await dots.count()})`);
+
+  await dots.nth(4).click();
+  await waitForScrollSettle(page);
+  const step = await measure(page, "process-step-5");
+  assert(step.hash === "#process-step-5", `dot 05 sets #process-step-5 (got ${step.hash})`);
+  assert(!step.missing, "process-step-5 target exists");
+  assert(step.headingTop >= step.headerBottom - 3, `step 5 not under header (offset ${step.offset.toFixed(1)}px)`);
+  if (step.canScrollMore) {
+    assert(step.offset <= 28, `step 5 just below header (offset ${step.offset.toFixed(1)}px)`);
+  }
+
+  await page.locator('.lang-switch a[data-lang="cs"]').click();
+  await page.waitForURL(/\/cs\//);
+  await page.waitForSelector("#process-step-5");
+  await waitForScrollSettle(page);
+  const cs = new URL(page.url());
+  const after = await measure(page, "process-step-5");
+  assert(cs.hash === "#process-step-5", `lang switch keeps #process-step-5 (got ${cs.hash})`);
+  assert(after.headingTop >= after.headerBottom - 3, `CS step 5 not under header (offset ${after.offset.toFixed(1)}px)`);
+
+  await context.close();
+}
+
 async function testRootRedirect(browser) {
   const cases = [
     { languages: ["cs-CZ", "cs"], expect: "/cs/" },
@@ -211,6 +243,7 @@ const browser = await launch();
 try {
   await testNavOffsets(browser);
   await testLangSwitch(browser);
+  await testProcessSteps(browser);
   await testRootRedirect(browser);
 } finally {
   await browser.close();

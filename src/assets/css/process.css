@@ -1,0 +1,426 @@
+.process-heading {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+  scroll-margin-top: var(--header-offset);
+}
+
+.process-heading h2 {
+  max-width: 16ch;
+  margin-bottom: 0;
+}
+
+.process-heading h2 + p {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+.process-meta-slim {
+  margin-top: 3rem;
+  gap: 1rem;
+}
+
+.process-meta-slim .card {
+  padding: 1.15rem 1.3rem;
+}
+
+.process-meta-slim h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.45rem;
+}
+
+.process-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.15rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
+}
+
+.process-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.7rem;
+  margin: 1.15rem 0 0;
+  padding: 0.35rem 0.75rem 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg-elev));
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.process-chip span {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.process-story {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.process-story-sticky {
+  position: sticky;
+  top: var(--header-offset);
+  padding-bottom: 1rem;
+}
+
+.process-story-art {
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 5 / 6;
+  min-height: 20rem;
+  max-height: 25rem;
+  margin: 0 0 1.4rem;
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-elev) 88%, white), var(--bg-elev));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.process-art-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.process-art-stage.is-active {
+  opacity: 1;
+}
+
+.process-story-art .doc-art {
+  width: 78%;
+  height: 86%;
+}
+
+.process-step-art {
+  display: none;
+}
+
+.process-progress-num {
+  margin: 0;
+  font-size: clamp(3.4rem, 6vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  line-height: 0.85;
+  color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.process-progress-meta {
+  margin: 0.55rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.process-progress-dots {
+  display: grid;
+  grid-template-columns: repeat(4, 2.4rem);
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-progress-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.process-progress-dot:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.process-progress-dot.is-past {
+  color: var(--accent);
+}
+
+.process-progress-dot.is-current {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.process-progress-dot.is-current:hover {
+  color: var(--accent-ink);
+}
+
+.process-story-steps {
+  position: relative;
+  margin: 0;
+  padding: 0.4rem 0 0.4rem 0.4rem;
+  list-style: none;
+}
+
+.process-story-rail {
+  position: absolute;
+  left: 1.55rem;
+  top: 3.2rem;
+  bottom: 3.2rem;
+  width: 1px;
+  padding: 0;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.process-story-rail-fill {
+  display: block;
+  width: 1px;
+  height: 0;
+  background: var(--accent);
+  transform-origin: top;
+  transition: height 280ms ease;
+}
+
+.process-story-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.8rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 2.1rem 0 2.4rem 1.4rem;
+  scroll-margin-top: var(--header-offset);
+}
+
+.process-story-index {
+  margin: 0;
+  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+  color: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.process-story-copy h3 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  letter-spacing: -0.04em;
+}
+
+.process-story-copy p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.process-story-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.process-story-icon .icon {
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.process-story-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.process-story-step.is-current .process-story-index,
+.process-story-step.is-past .process-story-index {
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.doc-sheet {
+  fill: color-mix(in srgb, var(--bg) 55%, var(--bg-elev));
+  stroke: var(--line);
+}
+
+.doc-fold {
+  stroke: var(--line);
+}
+
+.doc-line,
+.doc-seg {
+  fill: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.doc-hl,
+.doc-seg.is-target {
+  fill: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.doc-grid-head {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.doc-grid-rule {
+  stroke: var(--line);
+}
+
+.doc-ok {
+  stroke: #2f9e6b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.doc-bad {
+  stroke: #d15b5b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.doc-badge circle {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--bg-elev));
+  stroke: var(--accent);
+}
+
+.doc-badge text {
+  fill: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.doc-badge-score {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.doc-ruler-frame {
+  fill: color-mix(in srgb, var(--bg-elev) 70%, transparent);
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+}
+
+.doc-ruler-tick {
+  stroke: var(--accent);
+  stroke-opacity: 0.7;
+}
+
+.doc-overflow {
+  fill: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.tm-glyph {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.doc-bubble rect:first-child,
+.doc-bubble path {
+  fill: var(--accent);
+}
+
+.doc-line-on-accent {
+  fill: color-mix(in srgb, var(--accent-ink) 85%, white);
+}
+
+.is-reduced-motion .process-art-stage,
+.is-reduced-motion .process-story-rail-fill {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-art-stage,
+  .process-story-rail-fill {
+    transition: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .process-story {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .process-story-sticky {
+    position: static;
+  }
+
+  .process-story-art {
+    display: none;
+  }
+
+  .process-progress-num {
+    font-size: 3rem;
+  }
+
+  .process-story-step {
+    grid-template-columns: 1fr;
+    padding: 1.6rem 0 2rem;
+  }
+
+  .process-story-index {
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    font-size: 2.1rem;
+  }
+
+  .process-step-art {
+    display: grid;
+    place-items: center;
+    width: min(100%, 16rem);
+    aspect-ratio: 5 / 6;
+    margin: 0 0 0.8rem 3.2rem;
+    border-radius: 1rem;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--bg-elev) 88%, white), var(--bg-elev));
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .process-step-art .doc-art {
+    width: 78%;
+    height: 86%;
+  }
+
+  .process-story-copy {
+    margin-left: 3.2rem;
+  }
+
+  .process-story-rail {
+    left: 0.85rem;
+    top: 2.4rem;
+    bottom: 2.4rem;
+  }
+
+  .process-heading h2 {
+    max-width: none;
+  }
+}

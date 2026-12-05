@@ -106,11 +106,15 @@
         return hashed;
       }
     }
-    if (!homeSections.length) {
+    const candidates = [
+      ...homeSections,
+      ...document.querySelectorAll("[data-story-step]"),
+    ];
+    if (!candidates.length) {
       return document.getElementById("content");
     }
-    let current = homeSections[0];
-    for (const el of homeSections) {
+    let current = candidates[0];
+    for (const el of candidates) {
       if (el.getBoundingClientRect().top <= probe + 24) {
         current = el;
       }
