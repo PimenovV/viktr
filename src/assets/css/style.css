@@ -1,5 +1,5 @@
 :root {
-  --max: none;
+  --max: 96rem;
   --space: clamp(1rem, 3vw, 3rem);
   --header: 4.6rem;
   --font-display: var(--font);
@@ -101,7 +101,10 @@ a:hover {
   position: sticky;
   top: 0.7rem;
   z-index: 20;
-  margin: 0 var(--space);
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--space);
 }
 
 .header-inner {
@@ -110,8 +113,6 @@ a:hover {
   justify-content: space-between;
   gap: 1rem;
   width: 100%;
-  max-width: var(--max);
-  margin: 0 auto;
   padding: 0.55rem 0.7rem 0.55rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-header);
@@ -263,17 +264,32 @@ main,
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem);
-  gap: clamp(1.5rem, 5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 3vw, 4rem);
+  align-items: stretch;
   padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem);
   scroll-margin-top: calc(var(--header) + 1rem);
+}
+
+.hero-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-copy h1 {
+  width: 100%;
 }
 
 .eyebrow,
 .kicker {
   margin: 0 0 0.9rem;
   display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  justify-self: start;
+  align-self: start;
   padding: 0.28rem 0.7rem;
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -296,14 +312,14 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5.4vw, 4.35rem);
-  max-width: 13ch;
+  font-size: clamp(2.4rem, 1.15rem + 3.7vw, 5.75rem);
+  max-width: none;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
-  max-width: 18ch;
+  font-size: clamp(1.7rem, 1.15rem + 1.4vw, 2.7rem);
+  max-width: 28ch;
   text-wrap: balance;
 }
 
@@ -311,11 +327,15 @@ h3 {
   font-size: 1.15rem;
 }
 
-.lead,
-.section-heading p,
+.lead {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: clamp(1.08rem, 0.95rem + 0.35vw, 1.25rem);
+}
+
+.section-heading h2 + p,
 .about-prose p,
 .nda p {
-  max-width: 40rem;
   color: var(--muted);
   font-size: 1.08rem;
 }
@@ -325,6 +345,7 @@ h3 {
   flex-wrap: wrap;
   gap: 0.7rem;
   margin-top: 1.8rem;
+  align-self: start;
 }
 
 .button {
@@ -370,6 +391,11 @@ h3 {
   margin: 0;
   position: relative;
   overflow: hidden;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-self: stretch;
+  height: auto;
+  min-height: 100%;
 }
 
 .hero-portrait::before {
@@ -386,7 +412,8 @@ h3 {
   position: relative;
   z-index: 1;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  min-height: 22rem;
   object-fit: cover;
   border-radius: calc(var(--radius) + 0.4rem);
   border: 1px solid var(--line);
@@ -408,7 +435,13 @@ h3 {
 }
 
 .section-heading {
-  margin-bottom: 1.6rem;
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.section-heading .kicker {
+  margin: 0;
 }
 
 .bento {
@@ -523,6 +556,7 @@ h3 {
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
   gap: 0.9rem;
+  align-items: stretch;
 }
 
 .about-prose p + p {
@@ -532,8 +566,13 @@ h3 {
 .facts {
   display: grid;
   gap: 0.9rem;
-  align-content: start;
+  align-content: stretch;
+  grid-template-rows: 1fr 1fr;
   margin: 0;
+}
+
+.facts .card {
+  height: 100%;
 }
 
 .about-cv {
@@ -624,7 +663,6 @@ h3 {
   font-weight: 550;
   letter-spacing: -0.03em;
   color: var(--ink);
-  max-width: 40rem;
 }
 
 .contact-details {
@@ -792,7 +830,8 @@ h3 {
   gap: 1rem;
   flex-wrap: wrap;
   align-items: center;
-  padding: 1.5rem var(--space) 2.8rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.8rem;
   color: var(--muted);
 }
 
@@ -820,33 +859,42 @@ h3 {
   margin-top: 1.5rem;
 }
 
+@media (min-width: 1101px) {
+  .section-heading:has(h2 + p) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .section-heading:has(h2 + p) .kicker {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .section-heading:has(h2 + p) h2 {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .section-heading:has(h2 + p) h2 + p {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    max-width: none;
+    margin: 0;
+  }
+}
+
 @media (min-width: 1400px) {
   .bento-work,
   .timeline {
     grid-template-columns: repeat(4, 1fr);
   }
-
-  .bento-services {
-    grid-template-columns: 1fr 1fr 1.45fr;
-  }
-
-  .bento-services .card-wide {
-    grid-column: auto;
-  }
-
-  .bento-services .pair-list {
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  }
-}
-
-@media (min-width: 1720px) {
-  .bento-specs {
-    grid-template-columns: repeat(6, 1fr);
-  }
 }
 
 @media (max-width: 1100px) {
-  .pair-list,
   .steps,
   .timeline,
   .process-meta,
@@ -862,7 +910,8 @@ h3 {
 @media (max-width: 1080px) {
   .site-header {
     top: 0;
-    margin: 0;
+    max-width: none;
+    padding: 0;
   }
 
   .header-inner {
@@ -910,16 +959,31 @@ h3 {
   .steps,
   .timeline,
   .process-meta,
-  .bento-work {
+  .bento-work,
+  .section-heading:has(h2 + p) {
     grid-template-columns: 1fr;
   }
 
-  h1 {
-    max-width: none;
+  .section-heading:has(h2 + p) .kicker,
+  .section-heading:has(h2 + p) h2,
+  .section-heading:has(h2 + p) h2 + p {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .hero {
     padding-top: 2rem;
+    align-items: start;
+  }
+
+  .hero-portrait img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .facts {
+    grid-template-rows: none;
   }
 
   .contact-form .button {
