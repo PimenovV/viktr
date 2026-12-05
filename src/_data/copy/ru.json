@@ -18,7 +18,8 @@
     "menu": "Открыть меню",
     "close": "Закрыть меню",
     "language": "Язык",
-    "primary": "На этой странице"
+    "primary": "На этой странице",
+    "blog": "Блог"
   },
   "hero": {
     "eyebrow": "Пардубице, Чехия",
@@ -116,9 +117,18 @@
     "intro": "Перевожу в среде CAT. По умолчанию — Trados Studio; Phrase и memoQ — если клиент уже в них работает. Полный ход заказа — в разделе Процесс.",
     "preferred": "Основной",
     "tools": [
-      { "name": "Trados Studio", "preferred": true },
-      { "name": "Phrase", "preferred": false },
-      { "name": "memoQ", "preferred": false }
+      {
+        "name": "Trados Studio",
+        "preferred": true
+      },
+      {
+        "name": "Phrase",
+        "preferred": false
+      },
+      {
+        "name": "memoQ",
+        "preferred": false
+      }
     ],
     "steps_title": "Обычный заказ",
     "steps": [
@@ -176,5 +186,25 @@
     "title": "Такой страницы нет.",
     "body": "Сайт расположен по адресам /en/, /cs/ и /ru/.",
     "home": "Русская главная"
+  },
+  "blog": {
+    "kicker": "Заметки",
+    "title": "Блог",
+    "lead": "Короткие заметки о техническом переводе, терминологии и работе за столом.",
+    "empty": "Первые записи скоро появятся.",
+    "back": "Назад к блогу",
+    "reading_time": "{{n}} мин чтения",
+    "tags_label": "Теги",
+    "newer": "Новее",
+    "older": "Старее",
+    "pager_aria": "Другие записи",
+    "pagination_aria": "Страницы блога",
+    "prev_page": "Более новые записи",
+    "next_page": "Более ранние записи",
+    "page_of": "Страница {{current}} из {{total}}",
+    "feed_title": "Виктор Пименов — Блог (русский)",
+    "feed_subtitle": "Заметки о техническом переводе.",
+    "meta_title": "Блог — Виктор Пименов",
+    "meta_description": "Заметки о техническом переводе, терминологии и инженерном языке."
   }
 }

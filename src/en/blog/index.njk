@@ -1,0 +1,9 @@
+---
+layout: blog-index.njk
+pagination:
+  data: collections.blog_en
+  size: 10
+  alias: posts
+  generatePageOnEmptyData: true
+permalink: /en/blog/{% if pagination.pageNumber %}page-{{ pagination.pageNumber + 1 }}/{% endif %}
+---

@@ -1,0 +1,26 @@
+---
+permalink: /ru/blog/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">
+  <title>{{ t.blog.feed_title }}</title>
+  <subtitle>{{ t.blog.feed_subtitle }}</subtitle>
+  <link href="{{ page.url | canonicalUrl(site.url) }}" rel="self"/>
+  <link href="{{ '/ru/blog/' | canonicalUrl(site.url) }}"/>
+  <updated>{{ collections.blog_ru | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>{{ '/ru/blog/feed.xml' | canonicalUrl(site.url) }}</id>
+  <author>
+    <name>{{ site.name }}</name>
+  </author>
+{%- for post in collections.blog_ru %}
+  <entry>
+    <title>{{ post.data.title }}</title>
+    <link href="{{ post.url | canonicalUrl(site.url) }}"/>
+    <updated>{{ post.date | dateToRfc3339 }}</updated>
+    <id>{{ post.url | canonicalUrl(site.url) }}</id>
+    <summary>{{ post.data.description }}</summary>
+    <content type="html">{{ post.content | htmlToAbsoluteUrls(site.url) }}</content>
+  </entry>
+{%- endfor %}
+</feed>

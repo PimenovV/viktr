@@ -6,11 +6,24 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {% for language in site.languages %}
   <url>
-    <loc>{{ ('/' + language.id + '/') | absoluteUrl(site.url) }}</loc>
+    <loc>{{ ('/' + language.id + '/') | canonicalUrl(site.url) }}</loc>
     {% for alt in site.languages %}
-    <xhtml:link rel="alternate" hreflang="{{ alt.locale }}" href="{{ ('/' + alt.id + '/') | absoluteUrl(site.url) }}"/>
+    <xhtml:link rel="alternate" hreflang="{{ alt.locale }}" href="{{ ('/' + alt.id + '/') | canonicalUrl(site.url) }}"/>
     {% endfor %}
-    <xhtml:link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | absoluteUrl(site.url) }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | canonicalUrl(site.url) }}"/>
+  </url>
+  <url>
+    <loc>{{ ('/' + language.id + '/blog/') | canonicalUrl(site.url) }}</loc>
+    {% for alt in site.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ alt.locale }}" href="{{ ('/' + alt.id + '/blog/') | canonicalUrl(site.url) }}"/>
+    {% endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/blog/') | canonicalUrl(site.url) }}"/>
+  </url>
+{% endfor %}
+{% for post in collections.blog_all %}
+  <url>
+    <loc>{{ post.url | canonicalUrl(site.url) }}</loc>
+    <lastmod>{{ post.date | htmlDateString }}</lastmod>
   </url>
 {% endfor %}
 </urlset>

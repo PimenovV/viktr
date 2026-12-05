@@ -18,7 +18,8 @@
     "menu": "Open menu",
     "close": "Close menu",
     "language": "Language",
-    "primary": "On this page"
+    "primary": "On this page",
+    "blog": "Blog"
   },
   "hero": {
     "eyebrow": "Pardubice, Czech Republic",
@@ -116,9 +117,18 @@
     "intro": "I translate in a computer-assisted translation environment. Trados Studio is the default; Phrase and memoQ when a client already works in them. The full job path is in Process.",
     "preferred": "Preferred",
     "tools": [
-      { "name": "Trados Studio", "preferred": true },
-      { "name": "Phrase", "preferred": false },
-      { "name": "memoQ", "preferred": false }
+      {
+        "name": "Trados Studio",
+        "preferred": true
+      },
+      {
+        "name": "Phrase",
+        "preferred": false
+      },
+      {
+        "name": "memoQ",
+        "preferred": false
+      }
     ],
     "steps_title": "A typical job",
     "steps": [
@@ -176,5 +186,25 @@
     "title": "This page is not here.",
     "body": "The site lives under /en/, /cs/ and /ru/.",
     "home": "English home"
+  },
+  "blog": {
+    "kicker": "Notes",
+    "title": "Blog",
+    "lead": "Short notes on technical translation, terminology, and the work on the desk.",
+    "empty": "First posts are coming soon.",
+    "back": "Back to the blog",
+    "reading_time": "{{n}} min read",
+    "tags_label": "Tags",
+    "newer": "Newer",
+    "older": "Older",
+    "pager_aria": "More posts",
+    "pagination_aria": "Blog pages",
+    "prev_page": "Newer posts",
+    "next_page": "Older posts",
+    "page_of": "Page {{current}} of {{total}}",
+    "feed_title": "Viktor Pimenov — Blog (English)",
+    "feed_subtitle": "Notes on technical translation.",
+    "meta_title": "Blog — Viktor Pimenov",
+    "meta_description": "Notes on technical translation, terminology, and engineering language work."
   }
 }

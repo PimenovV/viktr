@@ -18,7 +18,8 @@
     "menu": "Otevřít menu",
     "close": "Zavřít menu",
     "language": "Jazyk",
-    "primary": "Na této stránce"
+    "primary": "Na této stránce",
+    "blog": "Blog"
   },
   "hero": {
     "eyebrow": "Pardubice, Česko",
@@ -116,9 +117,18 @@
     "intro": "Překládám v prostředí CAT. Výchozí nástroj je Trados Studio; Phrase a memoQ, když v nich klient už pracuje. Celý postup zakázky je v části Postup.",
     "preferred": "Preferovaný",
     "tools": [
-      { "name": "Trados Studio", "preferred": true },
-      { "name": "Phrase", "preferred": false },
-      { "name": "memoQ", "preferred": false }
+      {
+        "name": "Trados Studio",
+        "preferred": true
+      },
+      {
+        "name": "Phrase",
+        "preferred": false
+      },
+      {
+        "name": "memoQ",
+        "preferred": false
+      }
     ],
     "steps_title": "Typická zakázka",
     "steps": [
@@ -176,5 +186,25 @@
     "title": "Tato stránka tu není.",
     "body": "Web je na adresách /en/, /cs/ a /ru/.",
     "home": "Česká úvodní stránka"
+  },
+  "blog": {
+    "kicker": "Poznámky",
+    "title": "Blog",
+    "lead": "Krátké poznámky o technickém překladu, terminologii a práci u stolu.",
+    "empty": "První příspěvky brzy přibudou.",
+    "back": "Zpět na blog",
+    "reading_time": "{{n}} min čtení",
+    "tags_label": "Štítky",
+    "newer": "Novější",
+    "older": "Starší",
+    "pager_aria": "Další příspěvky",
+    "pagination_aria": "Stránky blogu",
+    "prev_page": "Novější příspěvky",
+    "next_page": "Starší příspěvky",
+    "page_of": "Strana {{current}} z {{total}}",
+    "feed_title": "Viktor Pimenov — Blog (čeština)",
+    "feed_subtitle": "Poznámky o technickém překladu.",
+    "meta_title": "Blog — Viktor Pimenov",
+    "meta_description": "Poznámky o technickém překladu, terminologii a jazyce strojírenství."
   }
 }

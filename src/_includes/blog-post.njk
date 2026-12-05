@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-base="{{ '/' | url }}" data-theme="{{ site.theme }}">
+  {% include "head.njk" %}
+  <body id="top" class="blog-page">
+    <a class="skip-link" href="#content">{{ t.skip }}</a>
+    <div class="page-glow" aria-hidden="true"></div>
+    {% include "header.njk" %}
+    <main id="content">
+      <article class="article">
+        <p class="article-back"><a href="{{ ('/' + lang + '/blog/') | url }}">{{ t.blog.back }}</a></p>
+        {% set topicTags = tags | topicTags %}
+        {% if topicTags.length %}
+        <ul class="article-tags" aria-label="{{ t.blog.tags_label }}">
+          {% for tag in topicTags %}
+          <li>{{ tag }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <header class="article-hero">
+          <p class="kicker">{{ t.blog.kicker }}</p>
+          <h1>{{ title }}</h1>
+          <p class="article-meta">
+            <time datetime="{{ page.date | htmlDateString }}">{{ page.date | localizedDate(lang) }}</time>
+            <span aria-hidden="true">·</span>
+            <span>{{ content | readingTime | readingTimeLabel(t) }}</span>
+          </p>
+          {% if description %}
+          <p class="lead article-dek">{{ description }}</p>
+          {% endif %}
+        </header>
+        {% if cover %}
+        <figure class="article-cover">
+          <img src="{{ cover | blogCover }}" alt="{{ coverAlt or title }}" width="1600" height="900">
+        </figure>
+        {% endif %}
+        <div class="article-body">
+          {{ content | safe }}
+        </div>
+        {% if prevPost or nextPost %}
+        <nav class="article-pager" aria-label="{{ t.blog.pager_aria }}">
+          {% if nextPost %}
+          <a class="article-pager-link" href="{{ nextPost.url | url }}">
+            <span>{{ t.blog.newer }}</span>
+            <strong>{{ nextPost.data.title }}</strong>
+          </a>
+          {% else %}
+          <span></span>
+          {% endif %}
+          {% if prevPost %}
+          <a class="article-pager-link article-pager-next" href="{{ prevPost.url | url }}">
+            <span>{{ t.blog.older }}</span>
+            <strong>{{ prevPost.data.title }}</strong>
+          </a>
+          {% endif %}
+        </nav>
+        {% endif %}
+      </article>
+    </main>
+    {% include "footer.njk" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ title | dump | safe }},
+      "description": {{ (description or "") | dump | safe }},
+      "datePublished": {{ page.date | isoDate | dump | safe }},
+      "inLanguage": {{ lang | dump | safe }},
+      "author": {
+        "@type": "Person",
+        "name": {{ site.name | dump | safe }},
+        "url": {{ (site.url + "/" + lang + "/") | dump | safe }}
+      },
+      "mainEntityOfPage": {{ page.url | canonicalUrl(site.url) | dump | safe }},
+      "url": {{ page.url | canonicalUrl(site.url) | dump | safe }}
+    }
+    </script>
+  </body>
+</html>

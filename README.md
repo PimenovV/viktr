@@ -52,6 +52,7 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 | Layout / section order | `src/_includes/page.njk` |
 | Shared layout CSS | `src/assets/css/style.css` |
 | Visual themes | `src/assets/css/themes/*.css` |
+| Blog posts (how to publish) | [`BLOG.md`](BLOG.md) — Markdown in `src/blog/en/`, `src/blog/cs/`, `src/blog/ru/` |
 
 When you add a sentence in one language, add it in the other two files as well, using the same JSON keys. Language pairs are the exception: edit `pairs.json` once. Each pair has `code` plus `left` / `right` labels for `en`, `cs` and `ru`.
 

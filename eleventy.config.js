@@ -1,3 +1,14 @@
+import { HtmlBasePlugin } from "@11ty/eleventy";
+import pluginRss from "@11ty/eleventy-plugin-rss";
+import markdownIt from "markdown-it";
+import markdownItMultimdTable from "markdown-it-multimd-table";
+
+const DATE_LOCALES = {
+  en: "en-GB",
+  cs: "cs-CZ",
+  ru: "ru-RU",
+};
+
 function normalizePathPrefix(value) {
   // Project site (PimenovV/viktr) is served at https://pimenovv.github.io/viktr/
   // Unset PATH_PREFIX defaults to /viktr/. An explicit "/" stays root
@@ -24,18 +35,183 @@ function normalizeSiteUrl(value) {
     .replace(/\/+$/, "");
 }
 
+const PATH_PREFIX = normalizePathPrefix(process.env.PATH_PREFIX);
+
+function joinUrl(base, pathname) {
+  const origin = normalizeSiteUrl(base);
+  const pathPart = String(pathname || "/");
+  if (/^https?:\/\//i.test(pathPart)) {
+    return pathPart;
+  }
+  const suffix = pathPart.startsWith("/") ? pathPart : `/${pathPart}`;
+  return `${origin}${suffix}`;
+}
+
+function withPathPrefix(href) {
+  if (!href || /^https?:\/\//i.test(href) || href.startsWith("mailto:") || href.startsWith("#") || href.startsWith("data:")) {
+    return href;
+  }
+  const prefix = PATH_PREFIX.endsWith("/") ? PATH_PREFIX.slice(0, -1) : PATH_PREFIX;
+  if (!prefix) {
+    return href.startsWith("/") ? href : `/${href}`;
+  }
+  if (href === prefix || href.startsWith(`${prefix}/`)) {
+    return href;
+  }
+  if (href.startsWith("/")) {
+    return `${prefix}${href}`;
+  }
+  return `${prefix}/${href}`;
+}
+
+function wordsIn(text) {
+  return String(text || "")
+    .replace(/<[^>]+>/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     "src/assets": "assets",
     "src/.nojekyll": ".nojekyll",
   });
-  eleventyConfig.addWatchTarget("src/assets/cv");
+  eleventyConfig.addWatchTarget("src/assets");
+  eleventyConfig.addWatchTarget("src/blog");
 
-  eleventyConfig.addFilter("absoluteUrl", (path, base) => {
-    const root = normalizeSiteUrl(base);
-    const suffix = path.startsWith("/") ? path : `/${path}`;
-    return `${root}${suffix}`;
+  eleventyConfig.setTemplateFormats(["njk", "html", "md"]);
+  eleventyConfig.ignores.add("src/blog/**/_*.md");
+  eleventyConfig.ignores.add("src/assets/**/*.md");
+
+  eleventyConfig.addPreprocessor("drafts", "md", (data) => {
+    if (data.draft === true) {
+      return false;
+    }
   });
+
+  const md = markdownIt({
+    html: true,
+    linkify: true,
+    typographer: true,
+  }).use(markdownItMultimdTable, {
+    multiline: true,
+    rowspan: true,
+    headerless: false,
+  });
+
+  const defaultImage = md.renderer.rules.image || function (tokens, idx, options, env, self) {
+    return self.renderToken(tokens, idx, options);
+  };
+  md.renderer.rules.image = (tokens, idx, options, env, self) => {
+    const token = tokens[idx];
+    const srcIndex = token.attrIndex("src");
+    if (srcIndex >= 0) {
+      token.attrs[srcIndex][1] = withPathPrefix(token.attrs[srcIndex][1]);
+    }
+    return defaultImage(tokens, idx, options, env, self);
+  };
+
+  const defaultLink = md.renderer.rules.link_open || function (tokens, idx, options, env, self) {
+    return self.renderToken(tokens, idx, options);
+  };
+  md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+    const token = tokens[idx];
+    const hrefIndex = token.attrIndex("href");
+    if (hrefIndex >= 0) {
+      const href = token.attrs[hrefIndex][1];
+      if (href && (href.startsWith("/") || href.startsWith("./") || href.startsWith("../"))) {
+        token.attrs[hrefIndex][1] = withPathPrefix(href);
+      }
+    }
+    return defaultLink(tokens, idx, options, env, self);
+  };
+
+  eleventyConfig.setLibrary("md", md);
+
+  eleventyConfig.addFilter("withPrefix", (href) => withPathPrefix(href));
+  eleventyConfig.addShortcode("img", (src, alt = "", extraClass = "") => {
+    const url = withPathPrefix(src);
+    const cls = extraClass ? ` class="${extraClass}"` : "";
+    const altText = String(alt || "").replace(/"/g, "&quot;");
+    return `<img src="${url}" alt="${altText}"${cls} loading="lazy" decoding="async">`;
+  });
+
+  // Do not name this `absoluteUrl`: the RSS plugin overwrites that filter after
+  // this config function returns (plugins run last) and drops the /viktr prefix.
+  eleventyConfig.addFilter("canonicalUrl", (href, base) => joinUrl(base, href || "/"));
+
+  // RSS plugin also installs HtmlBase, which would double-apply pathPrefix on
+  // `| url`. Register a no-op HtmlBase first (unique plugin, first add wins).
+  eleventyConfig.addPlugin(HtmlBasePlugin, { baseHref: "/" });
+  eleventyConfig.addPlugin(pluginRss);
+
+  eleventyConfig.addFilter("isoDate", (value) => {
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toISOString();
+  });
+
+  eleventyConfig.addFilter("localizedDate", (value, lang = "en") => {
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    const locale = DATE_LOCALES[lang] || DATE_LOCALES.en;
+    return new Intl.DateTimeFormat(locale, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }).format(d);
+  });
+
+  eleventyConfig.addFilter("readingTime", (content) => {
+    return Math.max(1, Math.round(wordsIn(content) / 200));
+  });
+
+  eleventyConfig.addFilter("readingTimeLabel", (minutes, t) => {
+    const n = Number(minutes) || 1;
+    const template = t?.blog?.reading_time || "{{n}} min read";
+    return template.replace("{{n}}", String(n));
+  });
+
+  eleventyConfig.addFilter("htmlDateString", (value) => {
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toISOString().slice(0, 10);
+  });
+
+  eleventyConfig.addFilter("blogCover", (cover) => {
+    if (!cover) return "";
+    return withPathPrefix(cover);
+  });
+
+  eleventyConfig.addFilter("blogPosts", (collections, lang) => {
+    return collections[`blog_${lang}`] || [];
+  });
+
+  eleventyConfig.addFilter("topicTags", (tags) => {
+    if (!tags) return [];
+    const list = Array.isArray(tags) ? tags : [tags];
+    return list.filter((tag) => typeof tag === "string" && !tag.startsWith("blog_"));
+  });
+
+  const BLOG_LANGS = ["en", "cs", "ru"];
+  for (const lang of BLOG_LANGS) {
+    eleventyConfig.addCollection(`blog_${lang}`, (collectionApi) => {
+      return collectionApi
+        .getFilteredByGlob(`src/blog/${lang}/*.md`)
+        .filter((item) => item.data.draft !== true)
+        .sort((a, b) => b.date - a.date);
+    });
+  }
+
+  eleventyConfig.addCollection("blog_all", (collectionApi) => {
+    return collectionApi
+      .getFilteredByGlob("src/blog/**/*.md")
+      .filter((item) => item.data.draft !== true)
+      .sort((a, b) => b.date - a.date);
+  });
+
+  eleventyConfig.addGlobalData("pathPrefix", PATH_PREFIX);
 
   eleventyConfig.setServerOptions({
     port: 43123,
@@ -43,7 +219,7 @@ export default function (eleventyConfig) {
   });
 
   return {
-    pathPrefix: normalizePathPrefix(process.env.PATH_PREFIX),
+    pathPrefix: PATH_PREFIX,
     dir: {
       input: "src",
       includes: "_includes",
@@ -52,6 +228,6 @@ export default function (eleventyConfig) {
     },
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",
-    templateFormats: ["njk", "html"],
+    dataTemplateEngine: "njk",
   };
 }

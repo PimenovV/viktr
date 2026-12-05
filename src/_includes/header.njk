@@ -1,0 +1,51 @@
+{% set homeUrl = ('/' + lang + '/') | url %}
+{% set blogUrl = ('/' + lang + '/blog/') | url %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="{{ homeUrl }}">
+      <span class="wordmark-mark" aria-hidden="true">VP</span>
+      <span class="wordmark-text">
+        <span class="wordmark-name">{{ site.name }}</span>
+        <span class="wordmark-role">{{ t.brand.role }}</span>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-controls="site-nav"
+      aria-expanded="false"
+      data-nav-toggle
+    >
+      <span class="nav-toggle-open">{{ t.nav.menu }}</span>
+      <span class="nav-toggle-close">{{ t.nav.close }}</span>
+    </button>
+
+    <div class="header-tools" id="site-nav" data-nav-panel>
+      <nav class="site-nav" aria-label="{{ t.nav.primary }}">
+        <ul>
+          <li><a href="{% if isHome %}#services{% else %}{{ homeUrl }}#services{% endif %}">{{ t.nav.services }}</a></li>
+          <li><a href="{% if isHome %}#process{% else %}{{ homeUrl }}#process{% endif %}">{{ t.nav.process }}</a></li>
+          <li><a href="{% if isHome %}#work{% else %}{{ homeUrl }}#work{% endif %}">{{ t.nav.portfolio }}</a></li>
+          <li><a href="{% if isHome %}#specializations{% else %}{{ homeUrl }}#specializations{% endif %}">{{ t.nav.specializations }}</a></li>
+          <li><a href="{% if isHome %}#about{% else %}{{ homeUrl }}#about{% endif %}">{{ t.nav.about }}</a></li>
+          <li><a href="{% if isHome %}#tools{% else %}{{ homeUrl }}#tools{% endif %}">{{ t.nav.tools }}</a></li>
+          <li><a href="{{ blogUrl }}" {% if isBlog %}aria-current="page"{% endif %}>{{ t.nav.blog }}</a></li>
+          <li><a href="{% if isHome %}#contact{% else %}{{ homeUrl }}#contact{% endif %}">{{ t.nav.contact }}</a></li>
+        </ul>
+      </nav>
+
+      <nav class="lang-switch" aria-label="{{ t.nav.language }}">
+        {% for language in site.languages %}
+          <a
+            href="{{ (langSwitch[language.id] if langSwitch else ('/' + language.id + '/')) | url }}"
+            lang="{{ language.locale }}"
+            hreflang="{{ language.locale }}"
+            data-lang-switch
+            {% if language.id == lang %}aria-current="page"{% endif %}
+          >{{ language.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
+</header>

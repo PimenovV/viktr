@@ -10,11 +10,11 @@ eleventyExcludeFromCollections: true
     {% include "theme-boot.njk" %}
     <title>{{ copy.en.meta.title }}</title>
     <meta name="description" content="{{ copy.en.meta.description }}">
-    <link rel="canonical" href="{{ ('/' + site.defaultLang + '/') | absoluteUrl(site.url) }}">
+    <link rel="canonical" href="{{ ('/' + site.defaultLang + '/') | canonicalUrl(site.url) }}">
     {% for language in site.languages %}
-    <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | absoluteUrl(site.url) }}">
+    <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | canonicalUrl(site.url) }}">
     {% endfor %}
-    <link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | absoluteUrl(site.url) }}">
+    <link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | canonicalUrl(site.url) }}">
     <meta http-equiv="refresh" content="0; url={{ ('/' + site.defaultLang + '/') | url }}">
     <link rel="icon" href="{{ '/assets/img/favicon.svg' | url }}" type="image/svg+xml">
     <script>
