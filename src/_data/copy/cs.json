@@ -97,7 +97,53 @@
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Typické formáty a další soubory, které jdou otevřít v CAT nástroji.",
     "nda_title": "Důvěrnost",
-    "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu."
+    "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu.",
+    "you_get": "Dostanete",
+    "on_request": "Na vyžádání",
+    "details": "Podrobnosti",
+    "details_hint": "Úplné popisy kroků",
+    "loop": "TM a terminologická databáze se aktualizují pro vaši další zakázku",
+    "progress_of": "%current% z %total%",
+    "phases": {
+      "prepare": {
+        "title": "Příprava",
+        "summary": "Zanalyzuji soubory, ozvu se s cenovou nabídkou a reálným termínem a načtu vaši terminologii."
+      },
+      "translate": {
+        "title": "Překlad",
+        "summary": "Zakázka běží v CAT nástroji; tagy, čísla a stávající shody z TM se využijí."
+      },
+      "check": {
+        "title": "Kontrola",
+        "summary": "Automatické QA je standard; LQA a kontrolu sazby přidávám, když to zadání vyžaduje."
+      },
+      "deliver": {
+        "title": "Předání",
+        "summary": "Dostanete soubory v původním formátu a TM se aktualizuje pro další práci."
+      }
+    },
+    "journey": {
+      "source": {
+        "title": "Zdrojové soubory",
+        "line": "Pošlete soubory; zkontroluji formáty a ozvu se s cenovou nabídkou."
+      },
+      "terms": {
+        "title": "Terminologie",
+        "line": "Načtu glosáře a TM, nebo sestavím pracovní seznam termínů."
+      },
+      "cat": {
+        "title": "Překlad",
+        "line": "Dvojjazyčná práce v Trados, Phrase nebo memoQ; tagy a shody zůstanou."
+      },
+      "qa": {
+        "title": "Kontrola kvality",
+        "line": "Automatické QA, LQA a kontrolu sazby na vyžádání."
+      },
+      "done": {
+        "title": "Předání",
+        "line": "Čisté nebo dvojjazyčné soubory, aktualizovaná TM a úpravy v terminologické databázi."
+      }
+    }
   },
   "portfolio": {
     "kicker": "Ukázky",

@@ -1,5 +1,14 @@
 {
-  "formats": ["DOCX", "XLSX", "PPTX", "PDF", "XML", "XLIFF", "HTML", "CSV"],
+  "formats": [
+    "DOCX",
+    "XLSX",
+    "PPTX",
+    "PDF",
+    "XML",
+    "XLIFF",
+    "HTML",
+    "CSV"
+  ],
   "steps": [
     {
       "title": {
@@ -11,6 +20,18 @@
         "en": "You send the files, language pair and deadline. I check formats, estimate the word count, flag anything that will not open cleanly in a CAT tool, and reply with a quote and a realistic date.",
         "cs": "Pošlete soubory, jazykovou kombinaci a termín. Zkontroluji formáty, odhadnu rozsah, upozorním na soubory, které se v CAT nástroji neotevřou bez potíží, a ozvu se s cenovou nabídkou a reálným termínem.",
         "ru": "Вы присылаете файлы и сообщаете языковую пару и срок. Я проверяю форматы, оцениваю объём, отмечаю файлы, которые некорректно откроются в CAT-системе, и отвечаю расчётом стоимости и реалистичным сроком."
+      },
+      "icon": "inbox",
+      "optional": false,
+      "deliverable": {
+        "en": "Quote and deadline",
+        "cs": "Cenová nabídka a termín",
+        "ru": "Расчёт стоимости и срок"
+      },
+      "lead": {
+        "en": "You send the files, language pair and deadline. I check formats and reply with a quote and a realistic date.",
+        "cs": "Pošlete soubory, jazykovou kombinaci a termín. Zkontroluji formáty a ozvu se s cenovou nabídkou a reálným termínem.",
+        "ru": "Вы присылаете файлы, языковую пару и срок. Я проверяю форматы и отвечаю расчётом стоимости и реалистичным сроком."
       }
     },
     {
@@ -23,6 +44,18 @@
         "en": "Client glossaries, translation memories (TM), style guides and termbases are loaded first. If you have none, I extract a working term list from the source and any reference material you already use.",
         "cs": "Nejdřív do projektu načtu vaše glosáře, překladové paměti (TM), stylistické příručky a terminologické databáze. Pokud nic z toho nemáte, sestavím pracovní seznam termínů ze zdrojového textu a z referenčních materiálů, které už používáte.",
         "ru": "Сначала подключаю ваши глоссарии, память переводов (TM), руководства по стилю и терминологические базы. Если их нет, составляю рабочий список терминов по исходному тексту и справочным материалам, которыми вы уже пользуетесь."
+      },
+      "icon": "tags",
+      "optional": false,
+      "deliverable": {
+        "en": "Glossary",
+        "cs": "Glosář",
+        "ru": "Глоссарий"
+      },
+      "lead": {
+        "en": "Glossaries, TMs and termbases are loaded first. If you have none, I extract a working term list from the source.",
+        "cs": "Nejdřív načtu glosáře, TM a terminologické databáze. Pokud nic z toho nemáte, sestavím pracovní seznam termínů.",
+        "ru": "Сначала подключаю глоссарии, TM и терминологические базы. Если их нет, составляю рабочий список терминов."
       }
     },
     {
@@ -35,6 +68,18 @@
         "en": "The job runs in Trados Studio by default, or in Phrase or memoQ when that is the environment you already work in. Tags and numbers are preserved, and existing TM matches are reused.",
         "cs": "Zakázku zpracovávám standardně v nástroji Trados Studio, případně v Phrase nebo memoQ, pokud v nich už pracujete. Tagy a čísla zůstávají zachovány a stávající shody z TM se využijí.",
         "ru": "По умолчанию работаю в Trados Studio, а если вы уже работаете в Phrase или memoQ — в них. Теги и числа сохраняются, совпадения из TM используются повторно."
+      },
+      "icon": "languages",
+      "optional": false,
+      "deliverable": {
+        "en": "Bilingual file",
+        "cs": "Dvojjazyčný soubor",
+        "ru": "Двуязычный файл"
+      },
+      "lead": {
+        "en": "The job runs in Trados Studio by default, or in Phrase or memoQ when that is the environment you already work in.",
+        "cs": "Zakázku zpracovávám standardně v nástroji Trados Studio, případně v Phrase nebo memoQ, pokud v nich už pracujete.",
+        "ru": "По умолчанию работаю в Trados Studio, а если вы уже работаете в Phrase или memoQ — в них."
       }
     },
     {
@@ -47,6 +92,18 @@
         "en": "A second pass in the CAT tool: terminology against the termbase, number and unit checks, tag integrity, and consistency across the file set.",
         "cs": "Druhé čtení v CAT nástroji: terminologie podle terminologické databáze, kontrola čísel a jednotek, integrita tagů a jednotnost napříč všemi soubory zakázky.",
         "ru": "Второй проход в CAT-системе: соответствие терминологической базе, проверка чисел и единиц измерения, целостность тегов и единообразие во всех файлах заказа."
+      },
+      "icon": "checks",
+      "optional": false,
+      "deliverable": {
+        "en": "QA report",
+        "cs": "Zpráva QA",
+        "ru": "Отчёт QA"
+      },
+      "lead": {
+        "en": "A second pass in the CAT tool: terminology, numbers and units, tag integrity, and consistency across the file set.",
+        "cs": "Druhé čtení v CAT nástroji: terminologie, čísla a jednotky, integrita tagů a jednotnost napříč soubory.",
+        "ru": "Второй проход в CAT-системе: терминология, числа и единицы, целостность тегов и единообразие по файлам."
       }
     },
     {
@@ -59,6 +116,18 @@
         "en": "When the brief asks for it, a structured review using DQF-MQM scoring — not a silent rewrite. This step is optional and priced separately.",
         "cs": "Pokud to zadání vyžaduje, strukturovaná revize se skórováním podle DQF-MQM, nikoli nekomentované přepisování textu. Tento krok je volitelný a účtuje se zvlášť.",
         "ru": "Если этого требует бриф — структурированная оценка по DQF-MQM с баллами, а не правка без комментариев. Этот шаг необязательный и оплачивается отдельно."
+      },
+      "icon": "users",
+      "optional": true,
+      "deliverable": {
+        "en": "LQA scorecard",
+        "cs": "Hodnoticí list LQA",
+        "ru": "LQA-карточка"
+      },
+      "lead": {
+        "en": "When the brief asks for it, a structured DQF-MQM review — optional and priced separately.",
+        "cs": "Pokud to zadání vyžaduje, strukturovaná revize DQF-MQM. Krok je volitelný a účtuje se zvlášť.",
+        "ru": "Если этого требует бриф — структурированная оценка DQF-MQM. Шаг необязательный и оплачивается отдельно."
       }
     },
     {
@@ -71,6 +140,18 @@
         "en": "Locale conventions for dates, units and numbers; a layout/DTP check so the text still fits; and, for software strings, a check of string length so labels do not overflow in the interface.",
         "cs": "Místní zvyklosti (locale) pro data, jednotky a čísla; kontrola sazby/DTP, aby se text do rozvržení stále vešel; u softwarových řetězců navíc kontrola délky v rozhraní, aby popisky nepřetékaly.",
         "ru": "Региональные соглашения по записи дат, единиц и чисел; проверка вёрстки/DTP, чтобы текст по-прежнему помещался; для программных строк — проверка длины в интерфейсе, чтобы подписи не вылезали за границы."
+      },
+      "icon": "layout",
+      "optional": true,
+      "deliverable": {
+        "en": "Layout-checked files",
+        "cs": "Soubory po kontrole sazby",
+        "ru": "Файлы после проверки вёрстки"
+      },
+      "lead": {
+        "en": "Locale conventions for dates, units and numbers, plus a layout/DTP check and a pass on UI string length.",
+        "cs": "Místní zvyklosti pro data, jednotky a čísla, kontrola sazby/DTP a délka popisků v rozhraní.",
+        "ru": "Региональные соглашения по датам, единицам и числам, проверка вёрстки/DTP и длины строк в интерфейсе."
       }
     },
     {
@@ -83,6 +164,18 @@
         "en": "You get the files back in the original format, bilingual or clean as agreed. I update the TM and glossary from the job so later files in the same series reuse the agreed terminology.",
         "cs": "Soubory vrátím v původním formátu, dvojjazyčné nebo čisté podle dohody. TM a glosář ze zakázky aktualizuji, aby se v dalších souborech ze stejné řady terminologie opakovala jednotně.",
         "ru": "Вы получаете файлы в исходном формате — двуязычные или чистовые, как договоримся. Память переводов и глоссарий по заказу я обновляю, чтобы в следующих файлах серии терминология повторялась единообразно."
+      },
+      "icon": "send",
+      "optional": false,
+      "deliverable": {
+        "en": "Final files and updated TM",
+        "cs": "Finální soubory a aktualizovaná TM",
+        "ru": "Итоговые файлы и обновлённая TM"
+      },
+      "lead": {
+        "en": "Files come back in the original format, bilingual or clean. I update the TM and glossary from the job.",
+        "cs": "Soubory vrátím v původním formátu, dvojjazyčné nebo čisté. TM a glosář ze zakázky aktualizuji.",
+        "ru": "Файлы возвращаются в исходном формате — двуязычные или чистовые. TM и глоссарий я обновляю."
       }
     },
     {
@@ -95,7 +188,77 @@
         "en": "Comments after delivery are part of the job. I add the preferred terms from your review to the termbase, so they never have to be discussed twice.",
         "cs": "Připomínky po předání patří k zakázce. Preferované termíny z vaší revize zapíšu zpět do terminologické databáze, aby se o nich nemuselo diskutovat podruhé.",
         "ru": "Замечания после сдачи входят в заказ. Предпочтительные термины из вашей проверки я вношу в терминологическую базу, чтобы не обсуждать их дважды."
+      },
+      "icon": "message",
+      "optional": false,
+      "deliverable": {
+        "en": "Revisions in the termbase",
+        "cs": "Úpravy v terminologické databázi",
+        "ru": "Правки в терминологической базе"
+      },
+      "lead": {
+        "en": "Comments after delivery are part of the job. Preferred terms from your review go into the termbase.",
+        "cs": "Připomínky po předání patří k zakázce. Preferované termíny zapíšu do terminologické databáze.",
+        "ru": "Замечания после сдачи входят в заказ. Предпочтительные термины вношу в терминологическую базу."
       }
+    }
+  ],
+  "phases": [
+    {
+      "id": "prepare",
+      "from": 0,
+      "to": 1,
+      "icon": "inbox"
+    },
+    {
+      "id": "translate",
+      "from": 2,
+      "to": 2,
+      "icon": "languages"
+    },
+    {
+      "id": "check",
+      "from": 3,
+      "to": 5,
+      "icon": "checks"
+    },
+    {
+      "id": "deliver",
+      "from": 6,
+      "to": 7,
+      "icon": "send"
+    }
+  ],
+  "journey": [
+    {
+      "id": "source",
+      "from": 0,
+      "to": 0,
+      "kind": "source"
+    },
+    {
+      "id": "terms",
+      "from": 1,
+      "to": 1,
+      "kind": "terms"
+    },
+    {
+      "id": "cat",
+      "from": 2,
+      "to": 2,
+      "kind": "cat"
+    },
+    {
+      "id": "qa",
+      "from": 3,
+      "to": 5,
+      "kind": "qa"
+    },
+    {
+      "id": "done",
+      "from": 6,
+      "to": 7,
+      "kind": "done"
     }
   ]
 }

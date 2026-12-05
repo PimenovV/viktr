@@ -97,7 +97,53 @@
     "formats_label": "Typical file formats",
     "formats_note": "These and other formats that open in a CAT tool.",
     "nda_title": "Confidentiality",
-    "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission."
+    "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission.",
+    "you_get": "You get",
+    "on_request": "On request",
+    "details": "Details",
+    "details_hint": "Full step descriptions",
+    "loop": "TM and termbase updated for your next job",
+    "progress_of": "%current% of %total%",
+    "phases": {
+      "prepare": {
+        "title": "Prepare",
+        "summary": "I analyse the files, reply with a quote and a realistic date, and load your terminology."
+      },
+      "translate": {
+        "title": "Translate",
+        "summary": "The job runs in a CAT tool, with tags, numbers and existing TM matches reused."
+      },
+      "check": {
+        "title": "Check",
+        "summary": "Automated QA as standard; LQA and layout checks when the brief asks for them."
+      },
+      "deliver": {
+        "title": "Deliver",
+        "summary": "You receive the files in the original format, and the TM is updated for later work."
+      }
+    },
+    "journey": {
+      "source": {
+        "title": "Source files",
+        "line": "You send the files; I check formats and reply with a quote."
+      },
+      "terms": {
+        "title": "Terminology",
+        "line": "Glossaries and TMs are loaded, or a working term list is extracted."
+      },
+      "cat": {
+        "title": "Translation",
+        "line": "Bilingual work in Trados, Phrase or memoQ, with tags and matches kept."
+      },
+      "qa": {
+        "title": "Quality checks",
+        "line": "Automated QA, with LQA and layout checks on request."
+      },
+      "done": {
+        "title": "Delivery",
+        "line": "Clean or bilingual files, an updated TM, and revisions folded into the termbase."
+      }
+    }
   },
   "portfolio": {
     "kicker": "Examples",

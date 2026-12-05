@@ -34,9 +34,17 @@
   }
 
   document.querySelectorAll("[data-lang-switch]").forEach((link) => {
-    if (window.location.hash) {
-      link.setAttribute("href", `${link.getAttribute("href")}${window.location.hash}`);
+    const raw = link.getAttribute("href") || "";
+    const pathOnly = raw.split("#")[0].split("?")[0];
+    const params = new URLSearchParams(window.location.search);
+    const layout = params.get("process");
+    const nextParams = new URLSearchParams();
+    if (layout) {
+      nextParams.set("process", layout);
     }
+    const query = nextParams.toString();
+    const hash = window.location.hash;
+    link.setAttribute("href", `${pathOnly}${query ? `?${query}` : ""}${hash}`);
   });
 
   if (!form) {

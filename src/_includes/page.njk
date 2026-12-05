@@ -62,21 +62,9 @@
         </div>
       </section>
 
-      <section class="section" id="process" aria-labelledby="process-title">
-        <div class="section-heading">
-          <p class="kicker">{{ t.process.kicker }}</p>
-          <h2 id="process-title">{{ t.process.title }}</h2>
-          <p>{{ t.process.intro }}</p>
-        </div>
-        <ol class="timeline">
-          {% for step in process.steps %}
-            <li class="card timeline-step">
-              <h3>{{ step.title[lang] }}</h3>
-              <p>{{ step.body[lang] }}</p>
-            </li>
-          {% endfor %}
-        </ol>
-        <div class="process-meta">
+      <section class="section" id="process" aria-labelledby="process-title" data-process-root>
+        {% include "process-v2.njk" %}
+        <div class="process-meta process-meta-slim">
           <div class="card">
             <h3>{{ t.process.formats_label }}</h3>
             <ul class="format-list">

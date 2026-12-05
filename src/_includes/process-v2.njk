@@ -1,0 +1,206 @@
+{% from "icons.njk" import svg %}
+
+{% macro pad2(n) %}{% if n < 10 %}0{{ n }}{% else %}{{ n }}{% endif %}{% endmacro %}
+
+{% macro stepRange(from, to) -%}
+  {%- set a = from + 1 -%}
+  {%- set b = to + 1 -%}
+  {%- if a == b -%}{{ pad2(a) }}
+  {%- else -%}{{ pad2(a) }}–{{ pad2(b) }}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro heading(primary) %}
+  <div class="process-heading">
+    <p class="kicker">{{ t.process.kicker }}</p>
+    <h2{% if primary %} id="process-title"{% endif %}>{{ t.process.title }}</h2>
+    <p>{{ t.process.intro }}</p>
+  </div>
+{% endmacro %}
+
+{% macro docMock(kind) %}
+  <div class="doc-mock doc-mock-{{ kind }}" aria-hidden="true">
+    {% if kind == "source" %}
+      <svg viewBox="0 0 160 200" fill="none">
+        <rect class="doc-sheet" x="28" y="18" width="104" height="164" rx="10"/>
+        <path class="doc-fold" d="M100 18v22h22"/>
+        <rect class="doc-line" x="44" y="56" width="72" height="6" rx="3"/>
+        <rect class="doc-line" x="44" y="76" width="64" height="6" rx="3"/>
+        <rect class="doc-line" x="44" y="96" width="72" height="6" rx="3"/>
+        <rect class="doc-line" x="44" y="116" width="48" height="6" rx="3"/>
+        <rect class="doc-line" x="44" y="136" width="56" height="6" rx="3"/>
+      </svg>
+    {% elif kind == "terms" %}
+      <svg viewBox="0 0 160 200" fill="none">
+        <rect class="doc-sheet" x="28" y="18" width="104" height="164" rx="10"/>
+        <path class="doc-fold" d="M100 18v22h22"/>
+        <rect class="doc-line" x="44" y="56" width="72" height="6" rx="3"/>
+        <rect class="doc-hl" x="44" y="74" width="40" height="10" rx="3"/>
+        <rect class="doc-line" x="90" y="76" width="26" height="6" rx="3"/>
+        <rect class="doc-line" x="44" y="96" width="28" height="6" rx="3"/>
+        <rect class="doc-hl" x="76" y="94" width="40" height="10" rx="3"/>
+        <rect class="doc-line" x="44" y="116" width="72" height="6" rx="3"/>
+        <rect class="doc-hl" x="44" y="134" width="52" height="10" rx="3"/>
+      </svg>
+    {% elif kind == "cat" %}
+      <svg viewBox="0 0 160 200" fill="none">
+        <rect class="doc-sheet" x="18" y="22" width="124" height="156" rx="10"/>
+        <rect class="doc-grid-head" x="18" y="22" width="124" height="22" rx="10"/>
+        <rect class="doc-grid-head" x="18" y="34" width="124" height="10"/>
+        <line class="doc-grid-rule" x1="80" y1="22" x2="80" y2="178"/>
+        <rect class="doc-seg" x="28" y="54" width="44" height="8" rx="2"/>
+        <rect class="doc-seg is-target" x="88" y="54" width="44" height="8" rx="2"/>
+        <rect class="doc-seg" x="28" y="76" width="38" height="8" rx="2"/>
+        <rect class="doc-seg is-target" x="88" y="76" width="42" height="8" rx="2"/>
+        <rect class="doc-seg" x="28" y="98" width="44" height="8" rx="2"/>
+        <rect class="doc-seg is-target" x="88" y="98" width="36" height="8" rx="2"/>
+        <rect class="doc-seg" x="28" y="120" width="30" height="8" rx="2"/>
+        <rect class="doc-seg is-target" x="88" y="120" width="44" height="8" rx="2"/>
+        <rect class="doc-seg" x="28" y="142" width="44" height="8" rx="2"/>
+        <rect class="doc-seg is-target" x="88" y="142" width="28" height="8" rx="2"/>
+      </svg>
+    {% elif kind == "qa" %}
+      <svg viewBox="0 0 160 200" fill="none">
+        <rect class="doc-sheet" x="18" y="22" width="124" height="156" rx="10"/>
+        <rect class="doc-seg" x="32" y="46" width="70" height="8" rx="2"/>
+        <path class="doc-ok" d="m112 46 4 4 8-9"/>
+        <rect class="doc-seg" x="32" y="72" width="62" height="8" rx="2"/>
+        <path class="doc-bad" d="m112 72 10 10M122 72l-10 10"/>
+        <rect class="doc-seg" x="32" y="98" width="70" height="8" rx="2"/>
+        <path class="doc-ok" d="m112 98 4 4 8-9"/>
+        <rect class="doc-seg" x="32" y="124" width="54" height="8" rx="2"/>
+        <path class="doc-ok" d="m112 124 4 4 8-9"/>
+        <rect class="doc-seg" x="32" y="150" width="66" height="8" rx="2"/>
+        <path class="doc-ok" d="m112 150 4 4 8-9"/>
+      </svg>
+    {% elif kind == "done" %}
+      <svg viewBox="0 0 160 200" fill="none">
+        <rect class="doc-sheet" x="18" y="28" width="88" height="140" rx="10"/>
+        <path class="doc-fold" d="M78 28v20h20"/>
+        <rect class="doc-line" x="32" y="64" width="60" height="6" rx="3"/>
+        <rect class="doc-line" x="32" y="82" width="52" height="6" rx="3"/>
+        <rect class="doc-line" x="32" y="100" width="60" height="6" rx="3"/>
+        <rect class="doc-line" x="32" y="118" width="40" height="6" rx="3"/>
+        <g class="tm-glyph">
+          <ellipse cx="126" cy="86" rx="18" ry="8"/>
+          <path d="M108 86v28c0 4.4 8 8 18 8s18-3.6 18-8V86"/>
+          <path d="M108 100c0 4.4 8 8 18 8s18-3.6 18-8"/>
+        </g>
+      </svg>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+<div class="process-layout" data-process-layout="d">
+  <div class="process-story">
+    <aside class="process-story-sticky">
+      {{ heading(true) }}
+      <div class="process-progress" data-process-progress aria-live="polite">
+        <p class="process-progress-num" data-progress-num>01</p>
+        <p class="process-progress-meta" data-progress-meta>{{ t.process.progress_of | replace("%current%", "01") | replace("%total%", "08") }}</p>
+        <ol class="process-progress-dots">
+          {% for step in process.steps %}
+            <li{% if loop.first %} class="is-current"{% endif %} data-progress-dot="{{ loop.index0 }}">
+              <span>{{ pad2(loop.index) }}</span>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </aside>
+    <ol class="process-story-steps" data-story-list>
+      <li class="process-story-rail" aria-hidden="true">
+        <span class="process-story-rail-fill" data-story-fill></span>
+      </li>
+      {% for step in process.steps %}
+        <li
+          class="process-story-step{% if step.optional %} is-optional{% endif %}"
+          id="process-step-{{ loop.index }}"
+          data-story-step
+          data-step-index="{{ loop.index0 }}"
+        >
+          <p class="process-story-index" aria-hidden="true">{{ pad2(loop.index) }}</p>
+          <div class="process-story-copy">
+            <div class="process-story-top">
+              <span class="process-story-icon">{{ svg(step.icon) }}</span>
+              {% if step.optional %}
+                <span class="process-tag">{{ t.process.on_request }}</span>
+              {% endif %}
+            </div>
+            <h3>{{ step.title[lang] }}</h3>
+            <p>{{ step.lead[lang] }}</p>
+            <p class="process-chip">
+              <span>{{ t.process.you_get }}</span>
+              {{ step.deliverable[lang] }}
+            </p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+
+<div class="process-layout" data-process-layout="e" hidden>
+  {{ heading() }}
+  <ol class="process-phases">
+    {% for phase in process.phases %}
+      <li class="process-phase-card">
+        {% if not loop.last %}
+          <span class="process-phase-arrow" aria-hidden="true"></span>
+        {% endif %}
+        <p class="process-phase-num" aria-hidden="true">{{ pad2(loop.index) }}</p>
+        <span class="process-phase-icon">{{ svg(phase.icon) }}</span>
+        <h3>{{ t.process.phases[phase.id].title }}</h3>
+        <p class="process-phase-summary">{{ t.process.phases[phase.id].summary }}</p>
+        <ul class="process-check">
+          {% for step in process.steps %}
+            {% if loop.index0 >= phase.from and loop.index0 <= phase.to %}
+              <li{% if step.optional %} class="is-optional"{% endif %}>
+                <span class="process-check-mark">{{ svg("check") }}</span>
+                <span>
+                  {{ step.title[lang] }}
+                  {% if step.optional %}
+                    <span class="process-tag">{{ t.process.on_request }}</span>
+                  {% endif %}
+                </span>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        {% if loop.last %}
+          <p class="process-loop-note">{{ t.process.loop }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</div>
+
+<div class="process-layout" data-process-layout="f" hidden>
+  {{ heading() }}
+  <ol class="process-journey">
+    {% for stage in process.journey %}
+      <li class="process-journey-stage">
+        {{ docMock(stage.kind) }}
+        <p class="process-journey-num">{{ stepRange(stage.from, stage.to) }}</p>
+        <h3>{{ t.process.journey[stage.id].title }}</h3>
+        <p>{{ t.process.journey[stage.id].line }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+  <details class="process-details">
+    <summary>
+      <span>{{ t.process.details }}</span>
+      <span class="process-details-hint">{{ t.process.details_hint }}</span>
+    </summary>
+    <ol class="process-details-list">
+      {% for step in process.steps %}
+        <li>
+          <p class="process-details-num">{{ pad2(loop.index) }}</p>
+          <div>
+            <h3>{{ step.title[lang] }}{% if step.optional %} <span class="process-tag">{{ t.process.on_request }}</span>{% endif %}</h3>
+            <p>{{ step.body[lang] }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </details>
+</div>
