@@ -68,14 +68,7 @@
           <h2 id="process-title">{{ t.process.title }}</h2>
           <p>{{ t.process.intro }}</p>
         </div>
-        <ol class="timeline">
-          {% for step in process.steps %}
-            <li class="card timeline-step">
-              <h3>{{ step.title[lang] }}</h3>
-              <p>{{ step.body[lang] }}</p>
-            </li>
-          {% endfor %}
-        </ol>
+        {% include "process-viz.njk" %}
         <div class="process-meta">
           <div class="card">
             <h3>{{ t.process.formats_label }}</h3>

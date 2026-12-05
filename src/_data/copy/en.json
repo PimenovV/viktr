@@ -97,7 +97,30 @@
     "formats_label": "Typical file formats",
     "formats_note": "These and other formats that open in a CAT tool.",
     "nda_title": "Confidentiality",
-    "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission."
+    "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission.",
+    "optional": "Optional",
+    "loop": "TM and termbase updated for the next job",
+    "tm_center": "Translation memory and termbase",
+    "tm_center_note": "Every finished job feeds the next one.",
+    "detail_label": "Step detail",
+    "preview_label": "Layout preview",
+    "preview_hint": "Three layouts of this section. Use the tabs, or add ?process=a, ?process=b or ?process=c to the URL.",
+    "preview_a": "Flow",
+    "preview_b": "Swimlane",
+    "preview_c": "Cycle",
+    "lane_client": "Client",
+    "lane_translator": "Translator",
+    "handoff_files": "Files and brief",
+    "handoff_quote": "Quote",
+    "handoff_reference": "Reference material",
+    "handoff_delivery": "Delivery",
+    "handoff_feedback": "Feedback",
+    "phases": {
+      "prepare": "Prepare",
+      "translate": "Translate",
+      "quality": "Quality",
+      "deliver": "Deliver"
+    }
   },
   "portfolio": {
     "kicker": "Examples",

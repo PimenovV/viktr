@@ -97,7 +97,30 @@
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Typické formáty a další soubory, které jdou otevřít v CAT nástroji.",
     "nda_title": "Důvěrnost",
-    "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu."
+    "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu.",
+    "optional": "Volitelné",
+    "loop": "TM a terminologická databáze se aktualizují pro další zakázku",
+    "tm_center": "Překladová paměť a terminologická databáze",
+    "tm_center_note": "Každá hotová zakázka živí tu další.",
+    "detail_label": "Detail kroku",
+    "preview_label": "Náhled rozložení",
+    "preview_hint": "Tři rozložení této části. Přepínejte záložkami, nebo doplňte do adresy ?process=a, ?process=b nebo ?process=c.",
+    "preview_a": "Tok",
+    "preview_b": "Dráhy",
+    "preview_c": "Cyklus",
+    "lane_client": "Klient",
+    "lane_translator": "Překladatel",
+    "handoff_files": "Soubory a zadání",
+    "handoff_quote": "Cenová nabídka",
+    "handoff_reference": "Referenční materiály",
+    "handoff_delivery": "Předání",
+    "handoff_feedback": "Zpětná vazba",
+    "phases": {
+      "prepare": "Příprava",
+      "translate": "Překlad",
+      "quality": "Kvalita",
+      "deliver": "Předání"
+    }
   },
   "portfolio": {
     "kicker": "Ukázky",

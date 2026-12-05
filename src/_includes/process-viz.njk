@@ -1,0 +1,171 @@
+{% from "icons.njk" import svg %}
+{% set first = process.steps[0] %}
+
+<div class="process-preview" data-process-preview>
+  <p class="process-preview-label">{{ t.process.preview_label }}</p>
+  <div class="process-preview-tabs" aria-label="{{ t.process.preview_label }}">
+    <a class="process-preview-tab" href="?process=a#process" data-process-tab="a" aria-current="page">{{ t.process.preview_a }}</a>
+    <a class="process-preview-tab" href="?process=b#process" data-process-tab="b">{{ t.process.preview_b }}</a>
+    <a class="process-preview-tab" href="?process=c#process" data-process-tab="c">{{ t.process.preview_c }}</a>
+  </div>
+  <p class="hint process-preview-hint">{{ t.process.preview_hint }}</p>
+</div>
+
+{# A — horizontal / vertical flow #}
+<div class="process-viz" data-process-viz="a">
+  <div class="process-flow">
+    <div class="process-flow-track" role="tablist" aria-label="{{ t.process.kicker }}">
+      {% for phase in process.phases %}
+      <div class="process-phase" data-phase="{{ phase.id }}">
+        <p class="process-phase-label">{{ t.process.phases[phase.id] }}</p>
+        <ol class="process-phase-steps">
+          {% for step in process.steps %}
+            {% if loop.index0 >= phase.from and loop.index0 <= phase.to %}
+            {% if loop.index0 > phase.from %}
+            <li class="process-connector-wrap" aria-hidden="true"><span class="process-connector"></span></li>
+            {% endif %}
+            <li class="process-step-item">
+              <button
+                type="button"
+                class="process-node{% if step.optional %} is-optional{% endif %}"
+                role="tab"
+                id="process-a-tab-{{ loop.index0 }}"
+                aria-selected="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"
+                aria-controls="process-detail-a"
+                data-step-index="{{ loop.index0 }}"
+                data-step-title="{{ step.title[lang] }}"
+                data-step-body="{{ step.body[lang] }}"
+                data-step-optional="{{ 'true' if step.optional else 'false' }}"
+              >
+                <span class="process-node-icon">{{ svg(step.icon) }}</span>
+                <span class="process-node-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+                <span class="process-node-title">{{ step.title[lang] }}</span>
+                {% if step.optional %}
+                <span class="process-optional">{{ t.process.optional }}</span>
+                {% endif %}
+              </button>
+            </li>
+            {% endif %}
+          {% endfor %}
+        </ol>
+      </div>
+      {% if not loop.last %}
+      <span class="process-phase-arrow" aria-hidden="true"></span>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <p class="process-loop">
+      <span class="process-loop-arrow" aria-hidden="true"></span>
+      <span>{{ t.process.loop }}</span>
+    </p>
+  </div>
+  <div class="process-detail card" id="process-detail-a" role="tabpanel" aria-label="{{ t.process.detail_label }}">
+    <p class="process-detail-meta">
+      <span class="process-node-num">01</span>
+      <span class="kicker">{{ t.process.phases.prepare }}</span>
+    </p>
+    <h3>{{ first.title[lang] }}</h3>
+    <p>{{ first.body[lang] }}</p>
+  </div>
+</div>
+
+{# B — swimlane / pipeline #}
+<div class="process-viz" data-process-viz="b" hidden>
+  <div class="process-swim" role="tablist" aria-label="{{ t.process.kicker }}">
+    <div class="process-swim-lane-label process-swim-client-label">{{ t.process.lane_client }}</div>
+    <div class="process-swim-lane process-swim-client">
+      <div class="process-handoff" data-col="0">
+        <span class="process-handoff-in">{{ t.process.handoff_files }}</span>
+        <span class="process-handoff-out">{{ t.process.handoff_quote }}</span>
+      </div>
+      <div class="process-handoff" data-col="1">
+        <span class="process-handoff-in">{{ t.process.handoff_reference }}</span>
+      </div>
+      <div class="process-handoff-rail" data-col="2" aria-hidden="true"></div>
+      <div class="process-handoff-rail" data-col="3" aria-hidden="true"></div>
+      <div class="process-handoff-rail" data-col="4" aria-hidden="true"></div>
+      <div class="process-handoff-rail" data-col="5" aria-hidden="true"></div>
+      <div class="process-handoff" data-col="6">
+        <span class="process-handoff-out">{{ t.process.handoff_delivery }}</span>
+      </div>
+      <div class="process-handoff" data-col="7">
+        <span class="process-handoff-in">{{ t.process.handoff_feedback }}</span>
+      </div>
+    </div>
+    <div class="process-swim-lane-label process-swim-translator-label">{{ t.process.lane_translator }}</div>
+    <div class="process-swim-lane process-swim-translator">
+      {% for step in process.steps %}
+      <div class="process-swim-cell">
+        <button
+          type="button"
+          class="process-node{% if step.optional %} is-optional{% endif %}"
+          role="tab"
+          id="process-b-tab-{{ loop.index0 }}"
+          aria-selected="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"
+          aria-controls="process-detail-b"
+          data-step-index="{{ loop.index0 }}"
+          data-step-title="{{ step.title[lang] }}"
+          data-step-body="{{ step.body[lang] }}"
+          data-step-optional="{{ 'true' if step.optional else 'false' }}"
+        >
+          <span class="process-node-icon">{{ svg(step.icon) }}</span>
+          <span class="process-node-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+          <span class="process-node-title">{{ step.title[lang] }}</span>
+          {% if step.optional %}
+          <span class="process-optional">{{ t.process.optional }}</span>
+          {% endif %}
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="process-detail card" id="process-detail-b" role="tabpanel" aria-label="{{ t.process.detail_label }}">
+    <p class="process-detail-meta">
+      <span class="process-node-num">01</span>
+    </p>
+    <h3>{{ first.title[lang] }}</h3>
+    <p>{{ first.body[lang] }}</p>
+  </div>
+</div>
+
+{# C — circular cycle #}
+<div class="process-viz" data-process-viz="c" hidden>
+  <div class="process-cycle-layout">
+    <div class="process-cycle" role="tablist" aria-label="{{ t.process.kicker }}">
+      <div class="process-cycle-core">
+        <span class="process-cycle-core-icon">{{ svg("database") }}</span>
+        <strong>{{ t.process.tm_center }}</strong>
+        <span>{{ t.process.tm_center_note }}</span>
+      </div>
+      {% for step in process.steps %}
+      <button
+        type="button"
+        class="process-node process-cycle-node{% if step.optional %} is-optional{% endif %}"
+        style="--i: {{ loop.index0 }}"
+        role="tab"
+        id="process-c-tab-{{ loop.index0 }}"
+        aria-selected="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"
+        aria-controls="process-detail-c"
+        data-step-index="{{ loop.index0 }}"
+        data-step-title="{{ step.title[lang] }}"
+        data-step-body="{{ step.body[lang] }}"
+        data-step-optional="{{ 'true' if step.optional else 'false' }}"
+      >
+        <span class="process-node-icon">{{ svg(step.icon) }}</span>
+        <span class="process-node-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+        <span class="process-node-title">{{ step.title[lang] }}</span>
+        {% if step.optional %}
+        <span class="process-optional">{{ t.process.optional }}</span>
+        {% endif %}
+      </button>
+      {% endfor %}
+    </div>
+    <div class="process-detail card" id="process-detail-c" role="tabpanel" aria-label="{{ t.process.detail_label }}">
+      <p class="process-detail-meta">
+        <span class="process-node-num">01</span>
+      </p>
+      <h3>{{ first.title[lang] }}</h3>
+      <p>{{ first.body[lang] }}</p>
+    </div>
+  </div>
+</div>

@@ -1,7 +1,15 @@
 {
   "formats": ["DOCX", "XLSX", "PPTX", "PDF", "XML", "XLIFF", "HTML", "CSV"],
+  "phases": [
+    { "id": "prepare", "from": 0, "to": 1 },
+    { "id": "translate", "from": 2, "to": 2 },
+    { "id": "quality", "from": 3, "to": 5 },
+    { "id": "deliver", "from": 6, "to": 7 }
+  ],
   "steps": [
     {
+      "icon": "inbox",
+      "optional": false,
       "title": {
         "en": "Request and file analysis",
         "cs": "Poptávka a analýza souborů",
@@ -14,6 +22,8 @@
       }
     },
     {
+      "icon": "tags",
+      "optional": false,
       "title": {
         "en": "Terminology and reference preparation",
         "cs": "Příprava terminologie a referenčních materiálů",
@@ -26,6 +36,8 @@
       }
     },
     {
+      "icon": "languages",
+      "optional": false,
       "title": {
         "en": "Translation in a CAT tool",
         "cs": "Překlad v CAT nástroji",
@@ -38,6 +50,8 @@
       }
     },
     {
+      "icon": "checks",
+      "optional": false,
       "title": {
         "en": "Self-review and automated QA",
         "cs": "Vlastní kontrola a automatické QA",
@@ -50,6 +64,8 @@
       }
     },
     {
+      "icon": "users",
+      "optional": true,
       "title": {
         "en": "Second-linguist review / LQA",
         "cs": "Revize druhým lingvistou / LQA",
@@ -62,6 +78,8 @@
       }
     },
     {
+      "icon": "layout",
+      "optional": true,
       "title": {
         "en": "Localisation specifics",
         "cs": "Lokalizační specifika",
@@ -74,6 +92,8 @@
       }
     },
     {
+      "icon": "send",
+      "optional": false,
       "title": {
         "en": "Delivery and TM update",
         "cs": "Předání a aktualizace TM",
@@ -86,6 +106,8 @@
       }
     },
     {
+      "icon": "message",
+      "optional": false,
       "title": {
         "en": "Feedback and revisions",
         "cs": "Zpětná vazba a úpravy",
