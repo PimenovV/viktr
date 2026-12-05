@@ -23,7 +23,6 @@
             <img src="{{ ('/' + site.portrait) | url }}" width="640" height="800" alt="{{ site.name }}">
           {% else %}
             <img src="{{ '/assets/img/portrait-placeholder.svg' | url }}" width="640" height="800" alt="{{ t.about.photo_alt }}">
-            <figcaption class="todo-caption">{{ t.about.photo_todo }}</figcaption>
           {% endif %}
         </figure>
       </section>
@@ -124,11 +123,6 @@
               </p>
               {% if item.sample %}
                 <a class="button button-ghost" href="{{ ('/' + item.sample) | url }}">{{ t.portfolio.sample_label }}</a>
-              {% else %}
-                <p class="sample-todo">
-                  <strong>{{ t.portfolio.sample_missing }}</strong>
-                  {{ t.portfolio.sample_todo }}
-                </p>
               {% endif %}
             </li>
           {% endfor %}
@@ -200,11 +194,12 @@
           {% endfor %}
         </ul>
 
+        {% if site.rates %}
         <aside class="rates card" aria-labelledby="rates-title">
           <h3 id="rates-title">{{ t.rates.title }}</h3>
-          <p class="rates-body">{{ t.rates.body }}</p>
-          <p class="hint">{{ t.rates.note }}</p>
+          <p class="rates-body">{% if site.rates == true %}{{ t.rates.body }}{% else %}{{ site.rates }}{% endif %}</p>
         </aside>
+        {% endif %}
       </section>
 
       <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -221,22 +216,18 @@
               <span class="detail-label">{{ t.contact.email_label }}</span>
               <a href="mailto:{{ site.email }}">{{ site.email }}</a>
             </li>
+            {% if site.linkedin %}
             <li>
               <span class="detail-label">{{ t.contact.linkedin_label }}</span>
-              {% if site.linkedin %}
-                <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedin }}</a>
-              {% else %}
-                <span>{{ t.contact.todo_link }}</span>
-              {% endif %}
+              <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedin }}</a>
             </li>
+            {% endif %}
+            {% if site.proz %}
             <li>
               <span class="detail-label">{{ t.contact.proz_label }}</span>
-              {% if site.proz %}
-                <a href="{{ site.proz }}" target="_blank" rel="noopener">{{ site.proz }}</a>
-              {% else %}
-                <span>{{ t.contact.todo_link }}</span>
-              {% endif %}
+              <a href="{{ site.proz }}" target="_blank" rel="noopener">{{ site.proz }}</a>
             </li>
+            {% endif %}
             {% if site.cvFiles[lang] %}
             <li>
               <span class="detail-label">{{ t.contact.cv_label }}</span>

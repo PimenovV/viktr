@@ -76,6 +76,12 @@ export default {
    */
   formspree: "",
   /**
+   * Rates block in the Tools section. Leave empty to hide it.
+   * Set a non-empty string to show that note in every language, or `true`
+   * to use `rates.body` from the EN/CS/RU copy files.
+   */
+  rates: "",
+  /**
    * Download CV button. Default off; also hidden per language when the PDF
    * is missing at build time. Filenames: Viktor-Pimenov-CV-{en|cs|ru}.pdf
    */

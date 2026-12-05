@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import markdownIt from "markdown-it";
@@ -78,6 +80,24 @@ export default function (eleventyConfig) {
     "src/.nojekyll": ".nojekyll",
   });
   eleventyConfig.addWatchTarget("src/assets");
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    const assetsDir = path.join(dir.output, "assets");
+    const stack = [assetsDir];
+    while (stack.length) {
+      const current = stack.pop();
+      if (!fs.existsSync(current)) {
+        continue;
+      }
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        const full = path.join(current, entry.name);
+        if (entry.isDirectory()) {
+          stack.push(full);
+        } else if (entry.name.toLowerCase().endsWith(".md")) {
+          fs.unlinkSync(full);
+        }
+      }
+    }
+  });
   eleventyConfig.addWatchTarget("src/blog");
 
   eleventyConfig.setTemplateFormats(["njk", "html", "md"]);
