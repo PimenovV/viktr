@@ -29,6 +29,7 @@ export default function (eleventyConfig) {
     "src/assets": "assets",
     "src/.nojekyll": ".nojekyll",
   });
+  eleventyConfig.addWatchTarget("src/assets/cv");
 
   eleventyConfig.addFilter("absoluteUrl", (path, base) => {
     const root = normalizeSiteUrl(base);

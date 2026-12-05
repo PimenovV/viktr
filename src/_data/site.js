@@ -1,3 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 /**
  * Site-wide settings and placeholders.
  *
@@ -8,6 +12,33 @@
  * Fill in the remaining TODO fields before going live.
  */
 const DEFAULT_URL = "https://pimenovv.github.io/viktr";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const cvDir = path.resolve(here, "../assets/cv");
+const CV_LANGS = ["en", "cs", "ru"];
+
+/**
+ * Master switch for the Download CV button. Leave false until the
+ * per-language PDFs exist at src/assets/cv/Viktor-Pimenov-CV-{en|cs|ru}.pdf.
+ * Even when true, a language with a missing file still hides its button.
+ */
+const CV_ENABLED = false;
+
+function cvFilename(lang) {
+  return `Viktor-Pimenov-CV-${lang}.pdf`;
+}
+
+function cvAvailable(lang) {
+  if (!CV_ENABLED) {
+    return false;
+  }
+
+  return fs.existsSync(path.join(cvDir, cvFilename(lang)));
+}
+
+const cvFiles = Object.fromEntries(CV_LANGS.map((lang) => [lang, cvAvailable(lang)]));
+const cvHref = Object.fromEntries(
+  CV_LANGS.map((lang) => [lang, `assets/cv/${cvFilename(lang)}`]),
+);
 
 const THEMES = ["indigo", "dark", "editorial", "blueprint", "gradient"];
 const requestedTheme = (process.env.THEME || "indigo").trim();
@@ -32,10 +63,7 @@ export default {
    * TODO: Replace with your real inbox.
    */
   email: "contact@example.com",
-  /**
-   * TODO: Full LinkedIn profile URL, or leave empty.
-   */
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/viktrpi/",
   /**
    * TODO: Full ProZ profile URL, or leave empty.
    */
@@ -50,6 +78,13 @@ export default {
    * When empty, the contact form opens a mailto: draft instead.
    */
   formspree: "",
+  /**
+   * Download CV button. Default off; also hidden per language when the PDF
+   * is missing at build time. Filenames: Viktor-Pimenov-CV-{en|cs|ru}.pdf
+   */
+  cv: CV_ENABLED,
+  cvFiles,
+  cvHref,
   /**
    * Visual theme. Default `indigo` is A+B combined:
    * light = indigo studio, dark = teal glass, via prefers-color-scheme.

@@ -86,7 +86,8 @@
     "education_label": "Vzdělání",
     "education": "Mgr. strojní inženýrství, Charkovský polytechnický institut (2014)",
     "photo_todo": "TODO: doplňte portrét — nahraďte assets/img/portrait-placeholder.svg, nebo nastavte site.portrait v src/_data/site.js",
-    "photo_alt": "Zástupný obrázek portrétu Viktora Pimenova"
+    "photo_alt": "Zástupný obrázek portrétu Viktora Pimenova",
+    "cv": "Stáhnout CV"
   },
   "process": {
     "kicker": "Postup",
@@ -151,6 +152,8 @@
     "email_label": "E-mail",
     "linkedin_label": "LinkedIn",
     "proz_label": "ProZ",
+    "cv_label": "CV",
+    "cv": "Stáhnout CV",
     "todo_link": "TODO: doplňte URL v src/_data/site.js",
     "email_todo": "TODO: nahraďte contact@example.com v src/_data/site.js",
     "form": {

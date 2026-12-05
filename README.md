@@ -48,7 +48,7 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 | Language pairs (all languages) | `src/_data/pairs.json` |
 | Translation process steps | `src/_data/process.json` |
 | Portfolio / example cards | `src/_data/portfolio.json` |
-| Email, LinkedIn, ProZ, photo, Formspree, **theme** | `src/_data/site.js` |
+| Email, LinkedIn, ProZ, photo, Formspree, CV, **theme** | `src/_data/site.js` |
 | Layout / section order | `src/_includes/page.njk` |
 | Shared layout CSS | `src/assets/css/style.css` |
 | Visual themes | `src/assets/css/themes/*.css` |
@@ -69,13 +69,14 @@ All of these are marked `TODO` in the source. Search the repo for `TODO` if you 
 
 1. **Email** — `src/_data/site.js` → `email` (currently `contact@example.com`).
 2. **Portrait** — add `src/assets/img/portrait.jpg` (or `.webp` / `.png`), then set `portrait: "assets/img/portrait.jpg"` in `site.js`. A 4:5 photograph around 800×1000 px works well.
-3. **LinkedIn** — `site.js` → `linkedin` (full URL).
+3. **LinkedIn** — already set to [https://www.linkedin.com/in/viktrpi/](https://www.linkedin.com/in/viktrpi/).
 4. **ProZ** — `site.js` → `proz` (full URL).
 5. **Rates** — the Rates block in `src/_data/copy/en.json`, `cs.json` and `ru.json` (`rates.body`).
 6. **Live URL** — already defaults to `https://pimenovv.github.io/viktr`. GitHub Actions also sets `SITE_URL` from Pages. Override only if you add a custom domain and want that hostname in canonical / Open Graph tags during local builds.
 7. **Formspree (optional)** — `site.js` → `formspree`, e.g. `https://formspree.io/f/xxxxxxxx`.
 8. **Open Graph image (optional)** — replace `src/assets/img/og-image.png` with a 1200×630 image.
 9. **Portfolio sample PDFs** — put NDA-safe files in `src/assets/samples/` and set `sample` on a card in `src/_data/portfolio.json`.
+10. **CV PDFs (optional)** — add `src/assets/cv/Viktor-Pimenov-CV-en.pdf` (and `-cs`, `-ru`), then set `CV_ENABLED` / `cv` to `true` in `src/_data/site.js`. The button stays hidden until both the flag is on and that language’s file exists.
 
 Until those are filled, the site still builds and the placeholders stay visible on purpose.
 

@@ -50,7 +50,8 @@
           "addressLocality": {{ site.city | dump | safe }},
           "addressCountry": {{ site.countryCode | dump | safe }}
         },
-        "knowsLanguage": ["en", "cs", "ru", "uk"]
+        "knowsLanguage": ["en", "cs", "ru", "uk"]{% if site.linkedin %},
+        "sameAs": [{{ site.linkedin | dump | safe }}]{% endif %}
       }
     </script>
   </head>
@@ -273,6 +274,11 @@
               <dt>{{ t.about.education_label }}</dt>
               <dd>{{ t.about.education }}</dd>
             </div>
+            {% if site.cvFiles[lang] %}
+            <div class="about-cv">
+              <a class="button button-ghost" href="{{ ('/' + site.cvHref[lang]) | url }}" download>{{ t.about.cv }}</a>
+            </div>
+            {% endif %}
           </dl>
         </div>
       </section>
@@ -320,7 +326,7 @@
             <li>
               <span class="detail-label">{{ t.contact.linkedin_label }}</span>
               {% if site.linkedin %}
-                <a href="{{ site.linkedin }}" rel="noopener noreferrer">{{ site.linkedin }}</a>
+                <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedin }}</a>
               {% else %}
                 <span>{{ t.contact.todo_link }}</span>
               {% endif %}
@@ -328,11 +334,17 @@
             <li>
               <span class="detail-label">{{ t.contact.proz_label }}</span>
               {% if site.proz %}
-                <a href="{{ site.proz }}" rel="noopener noreferrer">{{ site.proz }}</a>
+                <a href="{{ site.proz }}" target="_blank" rel="noopener">{{ site.proz }}</a>
               {% else %}
                 <span>{{ t.contact.todo_link }}</span>
               {% endif %}
             </li>
+            {% if site.cvFiles[lang] %}
+            <li>
+              <span class="detail-label">{{ t.contact.cv_label }}</span>
+              <a class="button button-ghost" href="{{ ('/' + site.cvHref[lang]) | url }}" download>{{ t.contact.cv }}</a>
+            </li>
+            {% endif %}
           </ul>
 
           <form
