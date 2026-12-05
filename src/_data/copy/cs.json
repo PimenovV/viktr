@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Viktor Pimenov — technický překladatel (EN, CS, RU, UK)",
-    "description": "Technické překlady pro strojírenství a energetiku. Angličtina, čeština, ruština a ukrajinština. Pardubice. Překládá inženýr, který oboru rozumí."
+    "title": "Viktor Pimenov – technický překladatel (EN, CS, RU, UK)",
+    "description": "Technické překlady pro strojírenství a energetiku mezi angličtinou, češtinou, ruštinou a ukrajinštinou. Působím v Pardubicích."
   },
   "skip": "Přeskočit na obsah",
   "brand": {
@@ -10,112 +10,112 @@
   "nav": {
     "services": "Služby",
     "specializations": "Specializace",
-    "about": "O mně",
+    "about": "O mně",
     "process": "Postup",
-    "portfolio": "Práce",
+    "portfolio": "Ukázky",
     "tools": "Nástroje",
     "contact": "Kontakt",
     "menu": "Otevřít menu",
     "close": "Zavřít menu",
     "language": "Jazyk",
-    "primary": "Na této stránce",
+    "primary": "Hlavní nabídka",
     "blog": "Blog"
   },
   "hero": {
     "eyebrow": "Pardubice, Česko",
     "title": "Technický překlad od inženýra, který oboru rozumí.",
-    "lead": "Překládám strojírenské a energetické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou. Liším se tím, odkud k textu přicházím: mám inženýrský titul ve strojírenství — takže názvosloví v manuálech, SOP a bezpečnostních dokumentech si nedomýšlím.",
-    "cta_contact": "Napsat",
+    "lead": "Překládám strojírenské a energetické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou. K textu přistupuji jako inženýr s magisterským titulem ve strojním inženýrství, takže terminologie v manuálech, SOP a bezpečnostních dokumentech nestojí na dohadech.",
+    "cta_contact": "Napište mi",
     "cta_services": "Přehled služeb"
   },
   "services": {
     "kicker": "Služby",
-    "title": "Překlad, revize a přehledný seznam kombinací.",
-    "intro": "Věcná jazyková práce v technice. Níže jsou jazykové kombinace, které nabízím — seznam je záměrně jednoduchý, ať se dá snadno upravit.",
+    "title": "Technický překlad a hodnocení kvality.",
+    "intro": "Překládám technickou dokumentaci a provádím revize hotových překladů. Jazykové kombinace, které nabízím, najdete níže.",
     "translation": {
       "title": "Překlad",
-      "body": "Překlad technické dokumentace s jednotnou terminologií v rámci zakázky. Standardně pracuji v Trados Studio; Phrase a memoQ tehdy, když to projekt vyžaduje."
+      "body": "Překlad technické dokumentace s jednotnou terminologií v celé zakázce. Standardně pracuji v nástroji Trados Studio, případně v Phrase nebo memoQ, pokud to projekt vyžaduje."
     },
     "lqa": {
-      "title": "Revize / LQA",
-      "body": "Jazyková kontrola kvality hotových překladů podle modelu DQF-MQM. Hodí se tam, kde potřebujete strukturovanou revizi, nikoli nový překlad."
+      "title": "Revize kvality (LQA)",
+      "body": "Strukturované jazykové hodnocení kvality hotových překladů podle modelu DQF-MQM. Hodí se, když potřebujete bodované hodnocení, nikoli nový překlad."
     },
     "pairs_title": "Jazykové kombinace",
-    "pairs_note": "Nabízené kombinace — seznam je záměrně krátký a snadno se udržuje."
+    "pairs_note": "Jazykové kombinace, které aktuálně nabízím."
   },
   "specializations": {
     "kicker": "Obory",
-    "title": "Beru texty z oborů, které znám i jako inženýr.",
-    "intro": "Jako překladatel se držím strojírenství a energetiky — oborů, ve kterých mám inženýrské vzdělání.",
+    "title": "Překládám texty z oborů, které znám jako inženýr.",
+    "intro": "Soustředím se na strojírenství a energetiku, tedy na obory mého inženýrského zázemí.",
     "items": [
       {
         "title": "Strojírenství",
-        "body": "Výkresy, specifikace a jazyk strojů a průmyslového zařízení."
+        "body": "Výkresy, specifikace a jazyk strojů a průmyslového zařízení."
       },
       {
         "title": "Energetika",
-        "body": "Dokumentace pro energetiku: zařízení, soustavy a jazyk oboru."
+        "body": "Dokumentace pro energetiku: zařízení, systémy a terminologie oboru."
       },
       {
         "title": "Technická dokumentace",
-        "body": "Strukturované technické soubory, kde jednotnost termínů váží stejně jako plynulost."
+        "body": "Strukturovaná technická dokumentace, u které záleží na jednotnosti termínů stejně jako na plynulosti textu."
       },
       {
-        "title": "SOP a bezpečnostní dokumenty",
-        "body": "Postupy a bezpečnostní texty, které při použití nesmějí zůstat dvojznačné."
+        "title": "SOP a bezpečnostní dokumenty",
+        "body": "Postupy a bezpečnostní texty, které musejí být v praxi jednoznačné."
       },
       {
         "title": "Manuály",
-        "body": "Provozní, servisní a montážní příručky k zařízení a technologii."
+        "body": "Provozní, servisní a montážní příručky k zařízením a systémům."
       },
       {
         "title": "Patenty (příležitostně)",
-        "body": "Patentové překlady občas, nikoli jako samostatná patentová praxe."
+        "body": "Příležitostné patentové překlady, nikoli hlavní specializace."
       }
     ]
   },
   "about": {
-    "kicker": "O mně",
-    "title": "Inženýr z Ukrajiny, překlady z Pardubic.",
+    "kicker": "O mně",
+    "title": "Inženýr z Ukrajiny, překlady z Pardubic.",
     "paragraphs": [
-      "Jsem nezávislý technický překladatel. Žiji v Pardubicích, původem jsem z Ukrajiny.",
-      "V roce 2014 jsem dokončil magisterské studium strojního inženýrství na Charkovském polytechnickém institutu. Strojírenství a energetika jsou také tematika mé překladatelské praxe.",
-      "Právě to je jádro praxe: překlady od člověka, který výkresy, provozní předpisy i bezpečnostní pravidla čte jako inženýr, nejen jako jazykový odborník."
+      "Jsem technický překladatel na volné noze, žiji v Pardubicích. Původem jsem z Ukrajiny.",
+      "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil magisterské studium strojního inženýrství. Strojírenství a energetika jsou také obory, které překládám.",
+      "V tom spočívá smysl mé práce: překlady od člověka, který výkresy, provozní předpisy i bezpečnostní pravidla čte jako inženýr, nejen jako překladatel."
     ],
     "languages_label": "Pracovní jazyky",
     "languages": "angličtina, čeština, ruština, ukrajinština",
     "education_label": "Vzdělání",
-    "education": "Mgr. strojní inženýrství, Charkovský polytechnický institut (2014)",
-    "photo_todo": "TODO: doplňte portrét — nahraďte assets/img/portrait-placeholder.svg, nebo nastavte site.portrait v src/_data/site.js",
+    "education": "Magisterské studium strojního inženýrství, Charkovský polytechnický institut (2014)",
+    "photo_todo": "TODO: doplňte portrét – nahraďte assets/img/portrait-placeholder.svg, nebo nastavte site.portrait v src/_data/site.js",
     "photo_alt": "Zástupný obrázek portrétu Viktora Pimenova",
-    "cv": "Stáhnout CV"
+    "cv": "Stáhnout životopis"
   },
   "process": {
     "kicker": "Postup",
     "title": "Od prvních souborů po aktualizovanou překladovou paměť.",
-    "intro": "Jedna opakovatelná cesta. LQA a kontrola sazby se zařazují, když to zadání potřebuje — ne jako divadlo u každé zakázky.",
+    "intro": "Jeden opakovatelný postup. Další kroky, například LQA nebo kontrolu sazby, přidávám, když to zadání vyžaduje, ne automaticky u každé zakázky.",
     "formats_label": "Běžné formáty souborů",
-    "formats_note": "DOCX, XLSX, PPTX, PDF, XML, XLIFF, HTML, CSV a další strukturované formáty, které jdou otevřít v CAT nástroji.",
+    "formats_note": "Typické formáty a další soubory, které jdou otevřít v CAT nástroji.",
     "nda_title": "Důvěrnost",
-    "nda_body": "Soubory zůstávají důvěrné. Pracuji pod NDA, když ho potřebujete, včetně vaší standardní smlouvy. Nic ze zakázky nejde ven jako veřejný vzorek bez písemného souhlasu."
+    "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu."
   },
   "portfolio": {
-    "kicker": "Práce",
-    "title": "Anonymizované příklady — bez jmen klientů, log a objemů.",
-    "intro": "Karty popisují typy práce, které skutečně dělám. Samotné soubory jsou pod NDA, proto tu nejsou identifikovatelní klienti.",
+    "kicker": "Ukázky",
+    "title": "Anonymizované ukázky – bez jmen klientů, log a objemů.",
+    "intro": "Karty popisují druhy práce, kterou dělám. Samotné soubory jsou důvěrné, proto zde nelze klienty identifikovat.",
     "domain_label": "Obor",
     "pair_label": "Jazyková kombinace",
     "type_label": "Typ dokumentu",
-    "tools_label": "Nástroje",
+    "tools_label": "Nástroje a standardy",
     "sample_label": "Vzorové PDF",
-    "sample_todo": "TODO: vložte ke stažení NDA-bezpečné vzorové PDF do src/assets/samples/ a doplňte cestu u karty v src/_data/portfolio.json.",
+    "sample_todo": "TODO: vložte ke stažení vzorové PDF bez důvěrných údajů do src/assets/samples/ a doplňte cestu u karty v src/_data/portfolio.json.",
     "sample_missing": "Veřejný vzorek zatím chybí"
   },
   "tools": {
-    "kicker": "Nástroje a postup",
-    "title": "Nejdřív CAT, aby terminologie držela v celém souboru.",
-    "intro": "Překládám v prostředí CAT. Výchozí nástroj je Trados Studio; Phrase a memoQ, když v nich klient už pracuje. Celý postup zakázky je v části Postup.",
-    "preferred": "Preferovaný",
+    "kicker": "Nástroje",
+    "title": "CAT nástroje drží terminologii jednotnou v celém projektu.",
+    "intro": "Překládám v CAT nástrojích (computer-assisted translation). Hlavním nástrojem je Trados Studio, dále Phrase a memoQ, pokud v nich už klient pracuje. Celý postup najdete v části Postup.",
+    "preferred": "Hlavní",
     "tools": [
       {
         "name": "Trados Studio",
@@ -134,76 +134,76 @@
     "steps": [
       {
         "title": "Zadání",
-        "body": "Soubory, jazyková kombinace, termín a případná termínová databáze nebo referenční materiály."
+        "body": "Soubory, jazyková kombinace, termín a případná terminologická databáze nebo referenční materiály."
       },
       {
         "title": "Překlad",
-        "body": "V Trados Studio, pokud nepožadujete jiný nástroj. Nejasné termíny konzultuji včas."
+        "body": "V nástroji Trados Studio, pokud nepožadujete jiný. Nejasné termíny konzultuji včas."
       },
       {
         "title": "Kontrola",
-        "body": "QA v CAT nástroji. Volitelně LQA podle DQF-MQM, pokud potřebujete skórovanou revizi."
+        "body": "QA v CAT nástroji. Volitelně LQA podle DQF-MQM, pokud potřebujete bodované hodnocení."
       },
       {
         "title": "Předání",
-        "body": "Bilingvní nebo čisté soubory ve formátu, který používáte."
+        "body": "Dvojjazyčné nebo čisté soubory ve formátu, který používáte."
       }
     ]
   },
   "rates": {
     "title": "Sazby",
-    "body": "TODO: doplňte sazby, nebo krátkou poznámku, například „Sazby na vyžádání, podle rozsahu a kombinace.“",
-    "note": "Tento blok je zástupný. Upravte sazby v src/_data/copy/cs.json (a v EN/RU souborech)."
+    "body": "TODO: doplňte sazby, nebo krátkou poznámku, například „Sazby na vyžádání podle rozsahu a jazykové kombinace“.",
+    "note": "Tento blok je zástupný. Upravte sazby v src/_data/copy/cs.json (a v EN/RU souborech)."
   },
   "contact": {
     "kicker": "Kontakt",
-    "title": "Napište kombinaci, soubory a orientační termín.",
-    "intro": "U nové zakázky uveďte jazykovou kombinaci, typ souborů a kdy text potřebujete. Ozvu se s dostupností.",
+    "title": "Napište mi jazykovou kombinaci, soubory a termín.",
+    "intro": "U nové zakázky uveďte jazykovou kombinaci, typ souborů a kdy text potřebujete. Odpovím, kdy se zakázce můžu věnovat.",
     "email_label": "E-mail",
     "linkedin_label": "LinkedIn",
     "proz_label": "ProZ",
-    "cv_label": "CV",
-    "cv": "Stáhnout CV",
-    "todo_link": "TODO: doplňte URL v src/_data/site.js",
+    "cv_label": "Životopis",
+    "cv": "Stáhnout životopis",
+    "todo_link": "TODO: doplňte URL v src/_data/site.js",
     "form": {
       "name": "Jméno",
       "email": "Váš e-mail",
       "pair": "Jazyková kombinace",
-      "pair_placeholder": "např. EN→CS",
+      "pair_placeholder": "např. EN→CS",
       "message": "Zpráva",
-      "submit": "Otevřít v e-mailovém programu",
-      "subject": "Poptávka překladu — Viktor Pimenov",
-      "note": "Formulář nic neodesílá ze webu — otevře zprávu ve vašem e-mailovém programu na adresu uvedenou na této stránce. Chcete-li zprávy sbírat na webu, doplňte Formspree do src/_data/site.js (viz README).",
-      "formspree_note": "Formulář odesílá na Formspree. Nové zprávy hledejte ve schránce Formspree."
+      "submit": "Otevřít v e-mailovém programu",
+      "subject": "Poptávka překladu – Viktor Pimenov",
+      "note": "Formulář neodesílá zprávy přímo z webu. Otevře koncept zprávy ve vašem e-mailovém programu, adresovaný na kontaktní adresu uvedenou na této stránce.",
+      "formspree_note": "Zpráva se odešle přímo z této stránky."
     }
   },
   "footer": {
-    "blurb": "Nezávislý technický překladatel · Pardubice, Česko",
+    "blurb": "Technický překladatel na volné noze · Pardubice, Česko",
     "top": "Zpět nahoru"
   },
   "notfound": {
-    "title": "Tato stránka tu není.",
-    "body": "Web je na adresách /en/, /cs/ a /ru/.",
-    "home": "Česká úvodní stránka"
+    "title": "Stránka nebyla nalezena.",
+    "body": "Web je dostupný na adresách /en/, /cs/ a /ru/.",
+    "home": "Česká verze"
   },
   "blog": {
     "kicker": "Poznámky",
     "title": "Blog",
-    "lead": "Krátké poznámky o technickém překladu, terminologii a práci u stolu.",
+    "lead": "Krátké poznámky o technickém překladu, terminologii a praktické stránce překladatelské práce.",
     "empty": "První příspěvky brzy přibudou.",
     "back": "Zpět na blog",
-    "reading_time": "{{n}} min čtení",
+    "reading_time": "{{n}} min čtení",
     "tags_label": "Štítky",
-    "newer": "Novější",
-    "older": "Starší",
+    "newer": "Novější příspěvek",
+    "older": "Starší příspěvek",
     "pager_aria": "Další příspěvky",
     "pagination_aria": "Stránky blogu",
     "prev_page": "Novější příspěvky",
     "next_page": "Starší příspěvky",
-    "page_of": "Strana {{current}} z {{total}}",
-    "feed_title": "Viktor Pimenov — Blog (čeština)",
-    "feed_subtitle": "Poznámky o technickém překladu.",
-    "meta_title": "Blog — Viktor Pimenov",
-    "meta_description": "Poznámky o technickém překladu, terminologii a jazyce strojírenství."
+    "page_of": "Strana {{current}} z {{total}}",
+    "feed_title": "Viktor Pimenov – Blog (čeština)",
+    "feed_subtitle": "Poznámky o technickém překladu.",
+    "meta_title": "Blog – Viktor Pimenov",
+    "meta_description": "Poznámky o technickém překladu, terminologii a jazyce techniky."
   }
 }

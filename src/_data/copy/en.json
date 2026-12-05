@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Viktor Pimenov — Technical Translator (EN, CS, RU, UK)",
-    "description": "Technical translation for mechanical and power engineering. English, Czech, Russian and Ukrainian. Based in Pardubice. Translated by an engineer who knows the subject."
+    "description": "Technical translation for mechanical and power engineering between English, Czech, Russian and Ukrainian. Based in Pardubice, Czech Republic."
   },
   "skip": "Skip to content",
   "brand": {
@@ -9,52 +9,52 @@
   },
   "nav": {
     "services": "Services",
-    "specializations": "Specializations",
+    "specializations": "Specialisations",
     "about": "About",
     "process": "Process",
-    "portfolio": "Work",
+    "portfolio": "Examples",
     "tools": "Tools",
     "contact": "Contact",
     "menu": "Open menu",
     "close": "Close menu",
     "language": "Language",
-    "primary": "On this page",
+    "primary": "Main menu",
     "blog": "Blog"
   },
   "hero": {
     "eyebrow": "Pardubice, Czech Republic",
     "title": "Technical translation by an engineer who knows the subject.",
-    "lead": "I translate mechanical and power-engineering documents between English, Czech, Russian and Ukrainian. The difference is the desk I come from: a Master’s in mechanical engineering — so the terminology in your manuals, SOPs and safety files is not guessed at.",
+    "lead": "I translate mechanical and power-engineering documents between English, Czech, Russian and Ukrainian. I come to a text as an engineer, with a master’s degree in mechanical engineering, so the terminology in your manuals, SOPs and safety documents is not guesswork.",
     "cta_contact": "Get in touch",
     "cta_services": "See services"
   },
   "services": {
     "kicker": "Services",
-    "title": "Translation, review, and a clear list of pairs.",
-    "intro": "Straightforward technical language work. The language pairs below are the combinations I offer — the list is kept simple so it stays easy to update.",
+    "title": "Technical translation and quality review.",
+    "intro": "I translate technical documentation and review existing translations. The language pairs I offer are listed below.",
     "translation": {
       "title": "Translation",
-      "body": "Source-to-target translation of technical documentation, with terminology held steady across a job. I work in Trados Studio by default; Phrase and memoQ when a project requires them."
+      "body": "Translation of technical documentation with consistent terminology throughout a project. I work in Trados Studio by default, and in Phrase or memoQ when a project requires it."
     },
     "lqa": {
-      "title": "Review / LQA",
-      "body": "Linguistic quality assurance of existing translations, scored with the DQF-MQM model. Use this when you need a structured review rather than a fresh translation."
+      "title": "Quality review (LQA)",
+      "body": "Structured assessment of existing translations, scored with the DQF-MQM model. Choose this when you need a scored quality report rather than a new translation."
     },
     "pairs_title": "Language pairs",
-    "pairs_note": "Offered combinations — the list is short on purpose, and easy to keep current."
+    "pairs_note": "Language pairs I currently offer."
   },
   "specializations": {
     "kicker": "Subject matter",
-    "title": "The texts I take on sit in the fields I trained in as an engineer.",
-    "intro": "I keep to mechanical and power-engineering subject matter, because that is also my engineering background.",
+    "title": "I translate in the fields I know as an engineer.",
+    "intro": "I focus on mechanical and power engineering, which is also my engineering background.",
     "items": [
       {
         "title": "Mechanical engineering",
         "body": "Drawings, specifications, and the language of machines and industrial equipment."
       },
       {
-        "title": "Power engineering & energy",
-        "body": "Power and energy-engineering documents: equipment, systems, and the language of the energy industry."
+        "title": "Power engineering",
+        "body": "Documentation for the power and energy industry: equipment, systems and industry terminology."
       },
       {
         "title": "Technical documentation",
@@ -70,7 +70,7 @@
       },
       {
         "title": "Patents (occasional)",
-        "body": "Patent translation from time to time, not as a dedicated patent practice."
+        "body": "Occasional patent translation, not a main specialisation."
       }
     ]
   },
@@ -79,8 +79,8 @@
     "title": "An engineer from Ukraine, translating from Pardubice.",
     "paragraphs": [
       "I am a freelance technical translator based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
-      "I graduated from Kharkiv Polytechnic Institute in 2014 with a Master’s degree in mechanical engineering. Mechanical and power engineering are also the subject matter of the practice.",
-      "That combination is the point of the practice: translations done by someone who reads drawings, operating instructions and safety rules as an engineer, not only as a linguist."
+      "I graduated from Kharkiv Polytechnic Institute in 2014 with a master’s degree in mechanical engineering. Mechanical and power engineering are also the fields I translate.",
+      "That combination is what I offer: translations by someone who reads drawings, operating instructions and safety rules as an engineer, not only as a linguist."
     ],
     "languages_label": "Working languages",
     "languages": "English, Czech, Russian, Ukrainian",
@@ -93,29 +93,29 @@
   "process": {
     "kicker": "Process",
     "title": "From the first files to an updated translation memory.",
-    "intro": "A single, repeatable path. LQA and layout checks are included when the brief needs them — not as theatre on every job.",
+    "intro": "One repeatable workflow. Extra steps such as LQA and layout checks are added when the brief calls for them, not by default on every job.",
     "formats_label": "Typical file formats",
-    "formats_note": "DOCX, XLSX, PPTX, PDF, XML, XLIFF, HTML, CSV and other structured formats that open in a CAT tool.",
+    "formats_note": "These and other formats that open in a CAT tool.",
     "nda_title": "Confidentiality",
-    "nda_body": "Files stay confidential. I work under NDA when you need one, including your standard agreement. Nothing from a job is reused as a public sample without written permission."
+    "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission."
   },
   "portfolio": {
-    "kicker": "Work",
-    "title": "Anonymized examples — no client names, logos or volumes.",
-    "intro": "These cards describe types of work I actually do. The files themselves sit under NDA, so there are no identifiable clients here.",
+    "kicker": "Examples",
+    "title": "Anonymised examples — no client names, logos or volumes.",
+    "intro": "These cards describe the kinds of work I do. The files themselves are confidential, so no client can be identified here.",
     "domain_label": "Domain",
     "pair_label": "Language pair",
     "type_label": "Document type",
-    "tools_label": "Tools",
+    "tools_label": "Tools and standards",
     "sample_label": "Sample PDF",
     "sample_todo": "TODO: add a downloadable, NDA-safe sample PDF in src/assets/samples/ and set the sample path on this card in src/_data/portfolio.json.",
     "sample_missing": "No public sample yet"
   },
   "tools": {
-    "kicker": "Tools & process",
-    "title": "CAT tools first, so terminology holds across a file set.",
-    "intro": "I translate in a computer-assisted translation environment. Trados Studio is the default; Phrase and memoQ when a client already works in them. The full job path is in Process.",
-    "preferred": "Preferred",
+    "kicker": "Tools",
+    "title": "CAT tools keep terminology consistent across a project.",
+    "intro": "I translate in CAT (computer-assisted translation) tools: Trados Studio by default, and Phrase or memoQ when the client already works in them. The full workflow is described under Process.",
+    "preferred": "Main",
     "tools": [
       {
         "name": "Trados Studio",
@@ -157,8 +157,8 @@
   },
   "contact": {
     "kicker": "Contact",
-    "title": "Send the pair, the files, and a sense of the deadline.",
-    "intro": "For a new job, write with the language pair, the file type, and when you need it. I will reply with availability.",
+    "title": "Tell me the language pair, the files and your deadline.",
+    "intro": "For a new job, tell me the language pair, the file type and when you need it. I will reply with my availability.",
     "email_label": "Email",
     "linkedin_label": "LinkedIn",
     "proz_label": "ProZ",
@@ -173,8 +173,8 @@
       "message": "Message",
       "submit": "Open in your email app",
       "subject": "Translation enquiry — Viktor Pimenov",
-      "note": "This form does not send from the website — it opens a message in your email client, addressed to the contact address on this page. To collect messages on the web, add a Formspree endpoint in src/_data/site.js (see README).",
-      "formspree_note": "This form posts to Formspree. Check your Formspree inbox for new messages."
+      "note": "This form does not send messages from the website. It opens a draft in your email app, addressed to the contact address shown on this page.",
+      "formspree_note": "Your message is sent to me directly from this page."
     }
   },
   "footer": {
@@ -182,21 +182,21 @@
     "top": "Back to top"
   },
   "notfound": {
-    "title": "This page is not here.",
-    "body": "The site lives under /en/, /cs/ and /ru/.",
-    "home": "English home"
+    "title": "Page not found.",
+    "body": "The site is available under /en/, /cs/ and /ru/.",
+    "home": "English version"
   },
   "blog": {
     "kicker": "Notes",
     "title": "Blog",
-    "lead": "Short notes on technical translation, terminology, and the work on the desk.",
+    "lead": "Short notes on technical translation, terminology and the practical side of translation work.",
     "empty": "First posts are coming soon.",
     "back": "Back to the blog",
     "reading_time": "{{n}} min read",
     "tags_label": "Tags",
-    "newer": "Newer",
-    "older": "Older",
-    "pager_aria": "More posts",
+    "newer": "Newer post",
+    "older": "Older post",
+    "pager_aria": "Other posts",
     "pagination_aria": "Blog pages",
     "prev_page": "Newer posts",
     "next_page": "Older posts",
@@ -204,6 +204,6 @@
     "feed_title": "Viktor Pimenov — Blog (English)",
     "feed_subtitle": "Notes on technical translation.",
     "meta_title": "Blog — Viktor Pimenov",
-    "meta_description": "Notes on technical translation, terminology, and engineering language work."
+    "meta_description": "Notes on technical translation, terminology and the language of engineering."
   }
 }

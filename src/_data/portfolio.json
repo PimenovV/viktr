@@ -15,13 +15,13 @@
       },
       "type": {
         "en": "SOPs and safety documentation",
-        "cs": "SOP a bezpečnostní dokumentace",
-        "ru": "SOP и документы по охране труда"
+        "cs": "SOP a bezpečnostní dokumentace",
+        "ru": "SOP и документы по технике безопасности"
       },
       "description": {
-        "en": "Technical standard operating procedures and safety files for car-tyre production — shop-floor language that has to stay unambiguous after the transfer into Ukrainian.",
-        "cs": "Technické standardní operační postupy a bezpečnostní dokumentace pro výrobu automobilových pneumatik — provozní jazyk, který po převodu do ukrajinštiny nesmí zůstat dvojznačný.",
-        "ru": "Технические стандартные операционные процедуры и документы по охране труда для производства автомобильных шин — цеховой язык, который после перевода на украинский не должен остаться двусмысленным."
+        "en": "Standard operating procedures and safety documentation for car-tyre production. Shop-floor language that has to stay unambiguous in Ukrainian.",
+        "cs": "Standardní operační postupy a bezpečnostní dokumentace pro výrobu automobilových pneumatik. Provozní jazyk, který musí zůstat v ukrajinštině jednoznačný.",
+        "ru": "Стандартные операционные процедуры и документация по технике безопасности для производства автомобильных шин. Цеховой язык, который в украинском тексте должен оставаться однозначным."
       },
       "tools": ["Trados Studio"],
       "sample": ""
@@ -30,24 +30,24 @@
       "id": "mech-power-docs",
       "domain": {
         "en": "Mechanical and power engineering",
-        "cs": "Strojírenství a energetika",
-        "ru": "Машиностроение и энергетика"
+        "cs": "Strojírenství a energetika",
+        "ru": "Машиностроение и энергетика"
       },
       "pair": {
         "code": "—",
-        "en": "Offered pairs, by brief",
-        "cs": "Nabízené kombinace, podle zadání",
-        "ru": "Предлагаемые пары, по брифу"
+        "en": "Any offered pair, by brief",
+        "cs": "Kombinace ze seznamu, podle zadání",
+        "ru": "Пары из списка, по брифу"
       },
       "type": {
         "en": "Technical documentation and manuals",
-        "cs": "Technická dokumentace a manuály",
-        "ru": "Техническая документация и руководства"
+        "cs": "Technická dokumentace a manuály",
+        "ru": "Техническая документация и руководства"
       },
       "description": {
-        "en": "Operating, maintenance and equipment documentation in mechanical and power engineering. Terminology held across a file set in a CAT tool rather than guessed file by file.",
-        "cs": "Provozní, servisní a strojní dokumentace ve strojírenství a energetice. Terminologie drží v celém souboru dokumentů v CAT nástroji, ne odhad od souboru k souboru.",
-        "ru": "Эксплуатационная, сервисная и машиностроительная документация в машиностроении и энергетике. Терминология держится по комплекту файлов в CAT, а не угадывается файл за файлом."
+        "en": "Operating, maintenance and equipment documentation in mechanical and power engineering, with terminology kept consistent across the whole file set in a CAT tool.",
+        "cs": "Provozní, servisní a technická dokumentace k zařízením ve strojírenství a energetice. Jednotná terminologie v celém souboru dokumentů díky CAT nástroji.",
+        "ru": "Эксплуатационная, сервисная и техническая документация по оборудованию в машиностроении и энергетике. Единая терминология по всему комплекту файлов в CAT-системе."
       },
       "tools": ["Trados Studio", "Phrase", "memoQ"],
       "sample": ""
@@ -63,7 +63,7 @@
         "code": "—",
         "en": "Occasional, by brief",
         "cs": "Příležitostně, podle zadání",
-        "ru": "От случая к случаю, по брифу"
+        "ru": "От случая к случаю, по брифу"
       },
       "type": {
         "en": "Patent translation",
@@ -71,9 +71,9 @@
         "ru": "Патентный перевод"
       },
       "description": {
-        "en": "Occasional patent translation — taken on when the subject sits in mechanical or power engineering, not as a dedicated patent practice.",
-        "cs": "Příležitostný patentový překlad — beru ho, když téma sedí ve strojírenství nebo energetice, ne jako samostatná patentová praxe.",
-        "ru": "Патентный перевод от случая к случаю — берусь, когда тема лежит в машиностроении или энергетике, не как отдельная патентная практика."
+        "en": "Occasional patent translation, taken on when the subject falls within mechanical or power engineering.",
+        "cs": "Příležitostný patentový překlad, který přijímám, když téma spadá do strojírenství nebo energetiky.",
+        "ru": "Патентный перевод от случая к случаю — берусь, когда тема относится к машиностроению или энергетике."
       },
       "tools": ["Trados Studio"],
       "sample": ""
@@ -81,9 +81,9 @@
     {
       "id": "lqa-en-uk",
       "domain": {
-        "en": "Linguistic quality assurance",
-        "cs": "Jazyková kontrola kvality",
-        "ru": "Лингвистический контроль качества"
+        "en": "Linguistic quality assessment",
+        "cs": "Jazykové hodnocení kvality",
+        "ru": "Лингвистическая оценка качества"
       },
       "pair": {
         "code": "EN→UK",
@@ -94,12 +94,12 @@
       "type": {
         "en": "LQA review (DQF-MQM)",
         "cs": "LQA revize (DQF-MQM)",
-        "ru": "LQA-вычитка (DQF-MQM)"
+        "ru": "LQA-проверка (DQF-MQM)"
       },
       "description": {
         "en": "Review of existing English-to-Ukrainian translations with DQF-MQM scoring — a structured quality report, not a fresh translation.",
-        "cs": "Revize hotových překladů z angličtiny do ukrajinštiny se skórováním DQF-MQM — strukturovaná zpráva o kvalitě, nikoli nový překlad.",
-        "ru": "Вычитка готовых переводов с английского на украинский с оценкой DQF-MQM — структурированный отчёт о качестве, а не новый перевод."
+        "cs": "Revize hotových překladů z angličtiny do ukrajinštiny se skórováním DQF-MQM – strukturovaná zpráva o kvalitě, nikoli nový překlad.",
+        "ru": "Оценка готовых переводов с английского на украинский по модели DQF-MQM — структурированный отчёт о качестве, а не новый перевод."
       },
       "tools": ["Trados Studio", "DQF-MQM"],
       "sample": ""

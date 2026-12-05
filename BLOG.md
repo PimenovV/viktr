@@ -101,7 +101,7 @@ draft: false
 Článek v Markdownu.
 ```
 
-5. Soubor **Commit**něte do `main`. GitHub Actions web znovu sestaví a nasadí.
+5. Soubor uložte do větve `main` (tlačítko **Commit changes**). GitHub Actions web znovu sestaví a nasadí.
 
 ### Front matter
 
@@ -114,9 +114,9 @@ draft: false
 | `cover` | ne | Cesta k obrázku, např. `/assets/blog/foto.jpg` |
 | `coverAlt` | ne | Alternativní text obálky |
 | `translationKey` | ne | Stejná hodnota u překladů, aby je jazykový přepínač propojil |
-| `draft` | ne | `true` = nesestaví se. Pro zveřejnění vynechte nebo `false` |
+| `draft` | ne | `true` = příspěvek se nesestaví. Pro zveřejnění pole vynechte nebo nastavte `false` |
 
-Příspěvek může existovat jen v jednom jazyce. Přehled vypisuje jen příspěvky daného jazyka. Má-li překlad stejný `translationKey`, přepínač jazyka na příspěvku na něj odkáže, jinak na přehled blogu v tom jazyce.
+Příspěvek může existovat jen v jednom jazyce. Přehled blogu uvádí jen příspěvky v daném jazyce. Pokud má překlad stejný `translationKey`, odkáže na něj přepínač jazyka u příspěvku, jinak na přehled blogu v daném jazyce.
 
 ### Obrázky
 
@@ -134,12 +134,10 @@ nebo:
 {% img "/assets/blog/moje-foto.jpg", "Alternativní text" %}
 ```
 
-Sestavení samo doplní předponu `/viktr/`. Do cesty `/viktr/` nepište.
+Předponu `/viktr/` doplní sestavení samo, do cesty ji nepište.
 
-Chcete-li stejný obrázek nad článkem a na kartě, přidejte `cover: /assets/blog/moje-foto.jpg`.
+Chcete-li stejný obrázek nad článkem i na kartě v přehledu, přidejte `cover: /assets/blog/moje-foto.jpg`.
 
-### Koncepty
+### Rozpracované příspěvky (drafty)
 
-Dokud upravujete, nechte `draft: true`. Až budete hotovi, nastavte `draft: false` (nebo řádek `draft` smažte) a commitněte.
-
-Workflow GitHub Pages se po commitu spustí sám.
+Dokud text upravujete, nechte `draft: true`. Až bude hotový, nastavte `draft: false` (nebo řádek `draft` smažte) a změnu uložte (commit). Workflow GitHub Pages se po uložení spustí sám.
