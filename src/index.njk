@@ -10,6 +10,9 @@ eleventyExcludeFromCollections: true
     {% include "theme-boot.njk" %}
     <title>{{ copy.en.meta.title }}</title>
     <meta name="description" content="{{ copy.en.meta.description }}">
+    {% if site.preview %}
+    <meta name="robots" content="noindex, nofollow">
+    {% endif %}
     <link rel="canonical" href="{{ '/' | canonicalUrl(site.url) }}">
     {% for language in site.languages %}
     <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | canonicalUrl(site.url) }}">

@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Viktor Pimenov — technical translator (EN, CS, RU, UK)",
+    "description": "Technical translation for mechanical and power engineering between English, Czech, Russian and Ukrainian. Based in Pardubice, Czech Republic."
+  },
+  "nav": {
+    "services": "Services",
+    "process": "How a job runs",
+    "specializations": "Fields I work in",
+    "portfolio": "Work examples",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Technical translation by a mechanical engineer",
+    "lead": "I translate mechanical and power-engineering documents between English, Czech, Russian and Ukrainian.",
+    "pairs": "EN–RU, EN–UK, CS–UK, CS–RU, EN–CS (both directions).",
+    "cta_contact": "Get in touch",
+    "cta_email": "Email"
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Technical documentation, and a scored quality assessment of existing translations when you need one.",
+    "translation": {
+      "title": "Translation",
+      "body": "Translation of technical documentation with consistent terminology throughout a project. I work in Trados Studio by default, and in Phrase or memoQ when a project requires it."
+    },
+    "lqa": {
+      "title": "Linguistic quality assessment (LQA)",
+      "body": "A structured review of an existing translation, scored with the DQF-MQM error typology. Choose this when you need a scored quality report rather than a new translation."
+    },
+    "pairs_title": "Language pairs"
+  },
+  "process": {
+    "title": "How a job runs",
+    "intro": "Eight steps from the first files to a corrected delivery. Step 5 is only when you ask for it.",
+    "deliverable": "Deliverable:",
+    "formats_label": "Typical file formats",
+    "formats_note": "These and other formats that open in a computer-assisted translation (CAT) tool.",
+    "on_request": "On request",
+    "step_leads": {
+      "1": "I collect your glossaries, translation memory (TM), termbase (TB), style guides and references, or build a glossary myself and prepare relevant references."
+    }
+  },
+  "specializations": {
+    "title": "Fields I work in",
+    "intro": "The fields I know as an engineer, with the document types that usually come with them.",
+    "examples_label": "Related work example",
+    "examples_fallback": "Work examples",
+    "fields": {
+      "mechanical": "Manuals, drawings and parts lists — I was trained to read them as an engineer.",
+      "power": "Operating manuals, datasheets and reports for industrial and power-plant equipment.",
+      "chemical": "Process-safety steps have to stay unambiguous; I treat SOP and safety wording as safety-critical.",
+      "automation": "Control-system and interface text has to match how the machine works.",
+      "automotive": "Plant procedures and shop-floor instructions, not only tyre production."
+    }
+  },
+  "portfolio": {
+    "title": "Work examples",
+    "intro": "Typical jobs. Files stay confidential; no client is named here.",
+    "open": "Details",
+    "field_label": "Field",
+    "pair_label": "Pair",
+    "service_label": "Service",
+    "docs_label": "Document type",
+    "hard_label": "What was hard",
+    "facts": {
+      "tyre-sops": "SOPs and safety instructions for a car-tyre plant, Czech → Ukrainian. The job was to keep hazard names and personal protective equipment (PPE) terms consistent with the plant’s existing Ukrainian documents, and to keep imperative shop-floor wording unambiguous.",
+      "mech-power-docs": "Operating, maintenance and equipment documents in mechanical and power engineering, English/Czech → Russian/Ukrainian. Terminology had to stay consistent across the file set in a CAT tool, with operating and maintenance instructions kept clearly apart.",
+      "lqa-en-uk": "Review of English-to-Ukrainian translations with DQF-MQM scoring — a structured quality report, not a new translation. The same error categories and severity had to be applied throughout the file."
+    }
+  },
+  "about": {
+    "title": "About",
+    "approved_title": "Mechanical engineer and linguist based in the Czech Republic",
+    "paragraphs": [
+      "I have been a freelance technical translator since 2012, based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
+      "I graduated from Kharkiv Polytechnic Institute in 2014 with a master’s degree in mechanical engineering. Mechanical and power engineering are also the fields I translate.",
+      "That combination is what I offer: translations by someone who reads drawings, operating instructions and safety rules as an engineer, not only as a linguist."
+    ],
+    "tools_title": "Tools",
+    "tools_intro": "I work in CAT tools: Trados Studio by default, and Phrase or memoQ when the client already uses them.",
+    "languages_label": "Working languages",
+    "languages": "English, Czech, Russian, Ukrainian",
+    "education_label": "Education",
+    "education": "Master’s in mechanical engineering, Kharkiv Polytechnic Institute (2014)"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "For a new job, tell me the language pair, the files and when you need them. I will reply with my availability."
+  },
+  "footer": {
+    "blurb": "Freelance technical translator, Pardubice, Czech Republic"
+  }
+}

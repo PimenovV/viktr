@@ -11,10 +11,14 @@ eleventyExcludeFromCollections: true
     <title>404 — {{ site.name }}</title>
     <meta name="robots" content="noindex">
     <link rel="icon" href="{{ '/assets/img/favicon.svg' | url }}" type="image/svg+xml">
+    {% if site.preview %}
+    <link rel="stylesheet" href="{{ '/assets/css/preview.css' | url }}">
+    {% else %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
     {% for themeName in site.themes %}
     <link rel="stylesheet" href="{{ ('/assets/css/themes/' + themeName + '.css') | url }}">
     {% endfor %}
+    {% endif %}
   </head>
   <body class="notfound">
     <main class="notfound-card">

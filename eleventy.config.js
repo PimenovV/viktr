@@ -5,7 +5,10 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import markdownIt from "markdown-it";
 import markdownItMultimdTable from "markdown-it-multimd-table";
 import terms from "./src/_data/terms.js";
+import { isPreviewBuild } from "./src/lib/preview-flag.js";
 import { renderTerm, resetTermUsage, termifyAll, termifyText } from "./src/lib/term-markup.js";
+
+const PREVIEW = isPreviewBuild();
 
 const DATE_LOCALES = {
   en: "en-GB",
@@ -39,7 +42,9 @@ function normalizeSiteUrl(value) {
     .replace(/\/+$/, "");
 }
 
-const PATH_PREFIX = normalizePathPrefix(process.env.PATH_PREFIX);
+const PATH_PREFIX = normalizePathPrefix(
+  process.env.PATH_PREFIX || (PREVIEW ? "/viktr/preview/" : "/viktr/"),
+);
 
 function joinUrl(base, pathname) {
   const origin = normalizeSiteUrl(base);
@@ -105,6 +110,16 @@ export default function (eleventyConfig) {
   eleventyConfig.setTemplateFormats(["njk", "html", "md"]);
   eleventyConfig.ignores.add("src/blog/**/_*.md");
   eleventyConfig.ignores.add("src/assets/**/*.md");
+  if (PREVIEW) {
+    eleventyConfig.ignores.add("src/blog/**/*.md");
+    eleventyConfig.ignores.add("src/**/blog/feed.njk");
+    eleventyConfig.addPreprocessor("preview-skip-sitemap", "njk", (data) => {
+      const input = String(data.page?.inputPath || data.inputPath || "");
+      if (input.endsWith("sitemap.njk")) {
+        return false;
+      }
+    });
+  }
 
   eleventyConfig.addPreprocessor("drafts", "md", (data) => {
     if (data.draft === true) {
@@ -265,6 +280,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addGlobalData("pathPrefix", PATH_PREFIX);
+  eleventyConfig.addGlobalData("preview", PREVIEW);
 
   eleventyConfig.setServerOptions({
     port: 43123,

@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isPreviewBuild } from "../lib/preview-flag.js";
+
+const PREVIEW = isPreviewBuild();
 
 /**
  * Site-wide settings and placeholders.
@@ -11,7 +14,9 @@ import { fileURLToPath } from "node:url";
  * GitHub Actions may override `url` from the Pages environment.
  * Fill in the remaining TODO fields before going live.
  */
-const DEFAULT_URL = "https://pimenovv.github.io/viktr";
+const DEFAULT_URL = PREVIEW
+  ? "https://pimenovv.github.io/viktr/preview"
+  : "https://pimenovv.github.io/viktr";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cvDir = path.resolve(here, "../assets/cv");
 const CV_LANGS = ["en", "cs", "ru"];
@@ -73,6 +78,8 @@ function resolvedFormProvider() {
 }
 
 export default {
+  preview: PREVIEW,
+  year: new Date().getFullYear(),
   name: "Viktor Pimenov",
   city: "Pardubice",
   country: {

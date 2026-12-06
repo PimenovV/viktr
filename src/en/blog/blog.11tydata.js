@@ -1,5 +1,8 @@
+import { isPreviewBuild } from "../../lib/preview-flag.js";
+
 export default {
   lang: "en",
+  layout: isPreviewBuild() ? "preview-redirect.njk" : "blog-index.njk",
   isHome: false,
   isBlog: true,
   langSwitch: { en: "/en/blog/", cs: "/cs/blog/", ru: "/ru/blog/" },

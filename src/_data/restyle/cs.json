@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Viktor Pimenov – technický překladatel (EN, CS, RU, UK)",
+    "description": "Technické překlady pro strojírenství a energetiku mezi angličtinou, češtinou, ruštinou a ukrajinštinou. Působím v Pardubicích."
+  },
+  "nav": {
+    "services": "Služby",
+    "process": "Jak zakázka probíhá",
+    "specializations": "Obory",
+    "portfolio": "Ukázky práce",
+    "about": "O mně",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "title": "Technický překlad od strojního inženýra",
+    "lead": "Překládám strojírenské a energetické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou.",
+    "pairs": "EN–RU, EN–UK, CS–UK, CS–RU, EN–CS (oběma směry).",
+    "cta_contact": "Napište mi",
+    "cta_email": "E-mail"
+  },
+  "services": {
+    "title": "Služby",
+    "intro": "Technická dokumentace a bodované hodnocení kvality hotových překladů, když ho potřebujete.",
+    "translation": {
+      "title": "Překlad",
+      "body": "Překlad technické dokumentace s jednotnou terminologií v celé zakázce. Standardně pracuji v nástroji Trados Studio, případně v Phrase nebo memoQ, pokud to projekt vyžaduje."
+    },
+    "lqa": {
+      "title": "Hodnocení kvality překladu (LQA)",
+      "body": "Strukturovaná revize hotového překladu se skórováním podle typologie chyb DQF-MQM. Hodí se, když potřebujete bodovanou zprávu o kvalitě, nikoli nový překlad."
+    },
+    "pairs_title": "Jazykové kombinace"
+  },
+  "process": {
+    "title": "Jak zakázka probíhá",
+    "intro": "Osm kroků od prvních souborů k opravenému předání. Krok 5 jen na vyžádání.",
+    "deliverable": "Výstup:",
+    "formats_label": "Běžné formáty souborů",
+    "formats_note": "Tyto a další formáty, které jdou otevřít v nástroji CAT (computer-assisted translation).",
+    "on_request": "Na vyžádání",
+    "step_leads": {
+      "1": "Shromáždím vaše glosáře, překladovou paměť (TM), terminologickou databázi (TB), stylové příručky a referenční materiály, nebo sám vytvořím glosář a připravím potřebné podklady."
+    }
+  },
+  "specializations": {
+    "title": "Obory, ve kterých pracuji",
+    "intro": "Obory, které znám jako inženýr, a typy dokumentů, které k nim obvykle patří.",
+    "examples_label": "Související ukázka",
+    "examples_fallback": "Ukázky práce",
+    "fields": {
+      "mechanical": "Manuály, výkresy a kusovníky – čtu je jako inženýr, ne odhadem.",
+      "power": "Provozní manuály, datové listy a zprávy k průmyslovým a energetickým zařízením.",
+      "chemical": "Kroky v procesní bezpečnosti musejí zůstat jednoznačné; SOP a bezpečnostní text beru jako bezpečnostně kritický.",
+      "automation": "Texty řídicího systému a rozhraní musejí odpovídat tomu, jak stroj funguje.",
+      "automotive": "Provozní postupy a dílenské pokyny, nejen výroba pneumatik."
+    }
+  },
+  "portfolio": {
+    "title": "Ukázky práce",
+    "intro": "Typické zakázky. Soubory zůstávají důvěrné; klienta zde nejmenuji.",
+    "open": "Podrobnosti",
+    "field_label": "Obor",
+    "pair_label": "Kombinace",
+    "service_label": "Služba",
+    "docs_label": "Typ dokumentu",
+    "hard_label": "Co bylo obtížné",
+    "facts": {
+      "tyre-sops": "SOP a bezpečnostní pokyny pro automobilovou pneumatikárnu, čeština → ukrajinština. Úkolem bylo držet názvy rizik a OOPP v souladu s existující ukrajinskou dokumentací závodu a nechat rozkazovací dílenský jazyk jednoznačný.",
+      "mech-power-docs": "Provozní, servisní a technická dokumentace ve strojírenství a energetice, angličtina/čeština → ruština/ukrajinština. Terminologie musela zůstat jednotná v celém souboru dokumentů v CAT nástroji; provozní a servisní pokyny jasně oddělené.",
+      "lqa-en-uk": "Revize překladů z angličtiny do ukrajinštiny se skórováním DQF-MQM – strukturovaná zpráva o kvalitě, nikoli nový překlad. Stejné kategorie chyb i závažnost v celém souboru."
+    }
+  },
+  "about": {
+    "title": "O mně",
+    "approved_title": "Strojní inženýr a lingvista působící v České republice",
+    "paragraphs": [
+      "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Původem jsem z Ukrajiny.",
+      "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil magisterské studium strojního inženýrství. Strojírenství a energetika jsou také obory, které překládám.",
+      "V tom spočívá smysl mé práce: překlady od člověka, který výkresy, provozní předpisy i bezpečnostní pravidla čte jako inženýr, nejen jako překladatel."
+    ],
+    "tools_title": "Nástroje",
+    "tools_intro": "Pracuji v CAT nástrojích: standardně Trados Studio, Phrase nebo memoQ, pokud v nich už klient pracuje.",
+    "languages_label": "Pracovní jazyky",
+    "languages": "angličtina, čeština, ruština, ukrajinština",
+    "education_label": "Vzdělání",
+    "education": "Magisterské studium strojního inženýrství, Charkovský polytechnický institut (2014)"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "U nové zakázky uveďte jazykovou kombinaci, soubory a termín. Odpovím, kdy se zakázce mohu věnovat."
+  },
+  "footer": {
+    "blurb": "Technický překladatel na volné noze, Pardubice, Česko"
+  }
+}
