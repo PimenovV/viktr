@@ -90,6 +90,7 @@ export default {
   displayHost: liveUrl.replace(/^https?:\/\//, ""),
   email: "pimenov@protonmail.com",
   linkedin: "https://www.linkedin.com/in/viktrpi/",
+  linkedinDisplay: "linkedin.com/in/viktrpi",
   /**
    * TODO: Full ProZ profile URL, or leave empty.
    */

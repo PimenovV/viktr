@@ -21,6 +21,10 @@
   const template =
     (metaEl && metaEl.getAttribute("data-progress-template")) || "Step %current% of %total%";
 
+  let lockIndex = null;
+  let lockY = 0;
+  let lockTimer = 0;
+
   function headerOffset() {
     const raw = getComputedStyle(document.documentElement).getPropertyValue("--header-offset");
     const px = Number.parseFloat(raw);
@@ -28,11 +32,25 @@
   }
 
   function activationY() {
-    return window.innerHeight * 0.42;
+    return headerOffset() + 16;
   }
 
   function stickyLayout() {
     return Boolean(sticky && getComputedStyle(sticky).position === "sticky");
+  }
+
+  function pinY() {
+    const heading = root.querySelector("#process") || story;
+    if (!heading) {
+      return 0;
+    }
+    return window.scrollY + heading.getBoundingClientRect().top - headerOffset();
+  }
+
+  function stepFullyVisible(step) {
+    const r = step.getBoundingClientRect();
+    const header = headerOffset();
+    return r.height > 1 && r.top >= header - 8 && r.bottom <= window.innerHeight + 8;
   }
 
   function syncTailSpace() {
@@ -88,27 +106,45 @@
     }
   }
 
-  function fromScroll() {
-    const mark = activationY();
-    let index = 0;
-    steps.forEach((step, i) => {
-      if (step.getBoundingClientRect().top <= mark) {
-        index = i;
-      }
-    });
-    const first = steps[0] ? steps[0].getBoundingClientRect() : null;
-    const startY = headerOffset();
-    if (first && Math.abs(first.top - startY) <= 20) {
-      index = 0;
+  function indexFromScroll() {
+    if (!steps.length) {
+      return 0;
+    }
+    const pin = pinY();
+    if (window.scrollY <= pin + 24) {
+      return 0;
     }
     if (stickyLayout() && sticky && story) {
       const storyBottom = story.getBoundingClientRect().bottom;
       const stickyBottom = sticky.getBoundingClientRect().bottom;
       if (storyBottom <= stickyBottom + 1) {
-        index = steps.length - 1;
+        return steps.length - 1;
       }
     }
-    setActive(index);
+    let index = 0;
+    steps.forEach((step, i) => {
+      if (stepFullyVisible(step)) {
+        index = i;
+      }
+    });
+    return index;
+  }
+
+  function fromScroll() {
+    if (lockIndex !== null && Math.abs(window.scrollY - lockY) < 48) {
+      setActive(lockIndex);
+      return;
+    }
+    lockIndex = null;
+    setActive(indexFromScroll());
+  }
+
+  function unlockSoon(delay) {
+    window.clearTimeout(lockTimer);
+    lockTimer = window.setTimeout(() => {
+      lockY = window.scrollY;
+      fromScroll();
+    }, delay);
   }
 
   function scrollToStep(index, instant) {
@@ -116,12 +152,32 @@
     if (!step) {
       return;
     }
-    const behavior = reduceMotion || instant ? "auto" : "smooth";
-    const mark = Math.max(activationY(), headerOffset() + 8);
-    const top = window.scrollY + step.getBoundingClientRect().top - mark;
-    window.scrollTo({ top: Math.max(0, top), behavior });
-    history.pushState(null, "", `#process-step-${index + 1}`);
+    lockIndex = index;
     setActive(index);
+    const behavior = reduceMotion || instant ? "auto" : "smooth";
+    const pin = pinY();
+    const header = headerOffset();
+    let y;
+    if (index === 0) {
+      y = pin;
+    } else if (index === steps.length - 1) {
+      y = Math.max(pin, window.scrollY + step.getBoundingClientRect().top - header - 16);
+    } else {
+      y = Math.max(pin, window.scrollY + step.getBoundingClientRect().bottom - window.innerHeight + 12);
+    }
+    lockY = Math.max(0, y);
+    window.scrollTo({ top: lockY, behavior });
+    history.pushState(null, "", `#process-step-${index + 1}`);
+    if (behavior === "smooth") {
+      const onEnd = () => {
+        window.removeEventListener("scrollend", onEnd);
+        unlockSoon(40);
+      };
+      window.addEventListener("scrollend", onEnd, { once: true });
+      unlockSoon(800);
+    } else {
+      unlockSoon(50);
+    }
   }
 
   dots.forEach((dot, i) => {
@@ -133,11 +189,7 @@
 
   syncTailSpace();
   fromScroll();
-  window.addEventListener(
-    "scroll",
-    fromScroll,
-    { passive: true },
-  );
+  window.addEventListener("scroll", fromScroll, { passive: true });
   window.addEventListener("resize", () => {
     syncTailSpace();
     fromScroll();

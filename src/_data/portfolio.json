@@ -30,18 +30,18 @@
       },
       "challenges": [
         {
-          "en": "Consistent names for hazards and PPE",
-          "cs": "Jednotné názvy rizik a PPE",
+          "en": "Consistent names for hazards and personal protective equipment (PPE)",
+          "cs": "Jednotné názvy rizik a OOPP",
           "ru": "Единые названия опасностей и СИЗ"
         },
         {
-          "en": "Imperative shop-floor style",
-          "cs": "Rozkazovací provozní styl",
-          "ru": "Повелительный цеховой стиль"
+          "en": "Imperative mood in shop-floor instructions",
+          "cs": "Rozkazovací způsob v dílenských pokynech",
+          "ru": "Повелительное наклонение в цеховых инструкциях"
         },
         {
           "en": "Safety and regulatory references kept exact",
-          "cs": "Přesné odkazy na bezpečnost a předpisy",
+          "cs": "Přesné odkazy na bezpečnostní normy a předpisy",
           "ru": "Точные отсылки к нормам безопасности"
         }
       ],
@@ -52,7 +52,7 @@
       },
       "clientAllowed": false,
       "sample": "",
-      "specializations": ["automotive"],
+      "specializations": ["automotive", "chemical"],
       "docTypes": ["sops", "safety"]
     },
     {
@@ -89,9 +89,9 @@
           "ru": "Одни и те же термины во всём комплекте файлов"
         },
         {
-          "en": "Operating and maintenance language kept distinct",
-          "cs": "Oddělený jazyk provozu a údržby",
-          "ru": "Разный регистр для эксплуатации и обслуживания"
+          "en": "Operating and maintenance instructions kept clearly apart",
+          "cs": "Provozní a servisní pokyny jasně odlišené",
+          "ru": "Чёткое разделение эксплуатационных и сервисных инструкций"
         },
         {
           "en": "Numbers, units and tags preserved in the CAT tool",
@@ -144,8 +144,8 @@
         },
         {
           "en": "Severity applied consistently (DQF-MQM)",
-          "cs": "Konzistentní závažnost (DQF-MQM)",
-          "ru": "Единообразная серьёзность ошибок (DQF-MQM)"
+          "cs": "Jednotné posuzování závažnosti chyb (DQF-MQM)",
+          "ru": "Единый подход к оценке серьёзности ошибок (DQF-MQM)"
         },
         {
           "en": "A quality report, not a rewrite",

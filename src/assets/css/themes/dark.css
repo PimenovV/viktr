@@ -74,8 +74,13 @@ html[data-theme="dark"] .button-ghost {
   background: rgba(16, 22, 28, 0.72);
 }
 
-html[data-theme="dark"] .tool-list li {
-  background: rgba(16, 22, 28, 0.82);
+html[data-theme="dark"] .tool-badge {
+  background: rgba(16, 22, 28, 0.7);
+}
+
+html[data-theme="dark"] .tool-badge.is-active,
+html[data-theme="dark"] .tool-badge[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, #10161c);
 }
 
 html[data-theme="dark"] .nda {

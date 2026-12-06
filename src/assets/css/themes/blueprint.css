@@ -15,8 +15,8 @@ html[data-theme="blueprint"] {
   --radius: 0.2rem;
   --radius-sm: 0.2rem;
   --radius-header: 0.2rem;
-  --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
 }
 
 html[data-theme="blueprint"] body {

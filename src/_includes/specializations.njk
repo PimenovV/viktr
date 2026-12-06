@@ -11,11 +11,14 @@
       <p>{{ spec.why[lang] | termify("specializations", lang) | safe }}</p>
       <div class="spec-examples">
         <h4 class="spec-label">{{ t.specializations.examples_label }}</h4>
-        {% for case in portfolio.cases %}
-          {% if case.specializations and spec.id in case.specializations %}
+        {% set matches = portfolio.cases | workExamplesFor(spec.id) %}
+        {% if matches.length %}
+          {% for case in matches %}
             <a class="pill pill-link" href="#work-{{ case.id }}">{{ case.title[lang] }}</a>
-          {% endif %}
-        {% endfor %}
+          {% endfor %}
+        {% else %}
+          <a class="pill pill-link" href="#work">{{ t.specializations.examples_fallback }}</a>
+        {% endif %}
       </div>
     </li>
   {% endfor %}

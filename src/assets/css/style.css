@@ -6,7 +6,7 @@
   --header-gap: 0.5rem;
   --header-offset: calc(var(--header-top) + var(--header) + var(--header-gap));
   --font-display: var(--font);
-  --font-mono: ui-monospace, "IBM Plex Mono", monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-header: 999px;
   --glow-b: transparent;
   --hero-wash: none;
@@ -148,7 +148,7 @@ a:hover {
   border-radius: 0.7rem;
   background: linear-gradient(160deg, var(--accent), var(--accent-2));
   color: var(--accent-ink);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -168,7 +168,7 @@ a:hover {
 
 .wordmark-role {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
 }
 
@@ -225,7 +225,7 @@ a:hover {
   border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.04em;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease;
@@ -308,7 +308,7 @@ main#content,
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -448,6 +448,45 @@ h3 {
 
 .hero-portrait.has-photo img {
   object-position: 50% 12%;
+}
+
+@media (max-height: 800px) and (min-width: 901px) {
+  .hero {
+    align-items: start;
+    padding: clamp(1rem, 3.2vh, 2.2rem) 0 clamp(1.15rem, 3.6vh, 2.4rem);
+    gap: clamp(1.2rem, 2.4vw, 2.4rem);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.85rem, 1.05rem + 1.6vw + 1.4vh, 3.2rem);
+    margin-bottom: 0.55rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.45rem;
+  }
+
+  .hero-copy .lead {
+    font-size: clamp(1rem, 0.92rem + 0.18vw, 1.08rem);
+    margin: 0;
+  }
+
+  .hero-actions {
+    margin-top: 1rem;
+  }
+
+  .hero-portrait {
+    min-height: 0;
+    align-self: start;
+    max-height: calc(100svh - var(--header-offset) - 1.5rem);
+  }
+
+  .hero-portrait picture,
+  .hero-portrait img {
+    min-height: 0;
+    max-height: calc(100svh - var(--header-offset) - 1.5rem);
+    height: auto;
+  }
 }
 
 .todo-caption {
@@ -606,7 +645,7 @@ h3 {
 
 .facts dt,
 .detail-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -623,22 +662,91 @@ h3 {
   line-height: 1.4;
 }
 
+.tool-picker {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.85fr) minmax(0, 1.15fr);
+  gap: 1rem 1.6rem;
+  align-items: start;
+}
+
 .tool-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 1.8rem;
+  gap: 0.45rem;
+  margin: 0;
 }
 
 .tool-list li {
   display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tool-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.9rem;
+  margin: 0;
+  padding: 0.4rem 0.8rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
-  background: var(--bg-elev);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.tool-badge:hover,
+.tool-badge:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+}
+
+.tool-badge.is-active,
+.tool-badge[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev));
   box-shadow: var(--shadow);
+}
+
+.tool-copy {
+  display: grid;
+  align-items: start;
+  min-height: 7.5rem;
+}
+
+.tool-copy > * {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.tool-copy > *.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.tool-copy-default,
+.tool-copy-item {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.tool-copy-name {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .steps-title {
@@ -692,6 +800,24 @@ h3 {
 
 .contact-details .icon {
   margin-bottom: 0.35rem;
+}
+
+.contact-include {
+  margin-top: 0.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-include-list {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.contact-include-list li + li {
+  margin-top: 0.22rem;
 }
 
 .contact-form {
@@ -870,7 +996,7 @@ h3 {
 
 .form-overlay-summary dt {
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1075,7 +1201,7 @@ a.pill:hover {
   margin-bottom: 0.18rem;
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.04em;
 }
@@ -1087,7 +1213,8 @@ a.pill:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .format-copy > * {
+  .format-copy > *,
+  .tool-copy > * {
     transition: none;
   }
 }
@@ -1275,6 +1402,7 @@ a.pill:hover {
   .steps,
   .timeline,
   .process-meta,
+  .tool-picker,
   .section-heading:has(h2 + p) {
     grid-template-columns: 1fr;
   }
@@ -1405,7 +1533,7 @@ a.pill:hover {
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--accent);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.04em;
 }

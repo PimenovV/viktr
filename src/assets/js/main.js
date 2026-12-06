@@ -24,6 +24,16 @@
   const navLinks = [...document.querySelectorAll(".site-nav a[data-nav-section]")];
   const langLinks = [...document.querySelectorAll("[data-lang-switch]")];
   const homeSections = [...document.querySelectorAll("#hero, .section-heading[id]")];
+  const NAV_SECTION_IDS = [
+    "hero",
+    "services",
+    "process",
+    "work",
+    "specializations",
+    "about",
+    "tools",
+    "contact",
+  ];
 
   function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -99,44 +109,58 @@
     return url.origin === window.location.origin && url.pathname === window.location.pathname;
   }
 
+  function isUsable(el) {
+    if (!el || el.hidden) {
+      return false;
+    }
+    const cs = window.getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) {
+      return false;
+    }
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }
+
+  function sectionBox(el) {
+    return (el && el.closest && el.closest("section")) || el;
+  }
+
+  function navSections() {
+    return NAV_SECTION_IDS.map((id) => {
+      const el = document.getElementById(id);
+      const box = el ? sectionBox(el) : null;
+      return box && isUsable(box) ? { id, box } : null;
+    }).filter(Boolean);
+  }
+
   function pickSection() {
-    const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-    const hashed = hashId ? document.getElementById(hashId) : null;
     const probe = headerOffset();
-    if (hashed) {
-      const rect = hashed.getBoundingClientRect();
-      if (rect.bottom > probe && rect.top < window.innerHeight) {
-        return hashed;
-      }
+    const sections = navSections();
+    if (!sections.length) {
+      return { id: "", box: document.getElementById("content") };
     }
-    const candidates = [
-      ...homeSections,
-      ...document.querySelectorAll("[data-story-step]"),
-      ...document.querySelectorAll("[data-work-panel]"),
-      ...document.querySelectorAll("[data-spec-card]"),
-    ];
-    if (!candidates.length) {
-      return document.getElementById("content");
-    }
-    let current = candidates[0];
-    for (const el of candidates) {
-      if (el.getBoundingClientRect().top <= probe + 24) {
-        current = el;
+    let current = sections[0];
+    let bestTop = -Infinity;
+    for (const item of sections) {
+      const top = item.box.getBoundingClientRect().top;
+      if (top <= probe + 24 && top >= bestTop) {
+        bestTop = top;
+        current = item;
       }
     }
     return current;
   }
 
   function sectionState() {
-    const el = pickSection();
-    if (!el || !el.id) {
+    const picked = pickSection();
+    if (!picked || !picked.box || !picked.id) {
       return { id: window.location.hash.replace(/^#/, ""), ratio: 0 };
     }
     const offset = headerOffset();
-    const top = sectionDocTop(el);
-    const height = Math.max(el.getBoundingClientRect().height, 1);
+    const top = sectionDocTop(picked.box);
+    const height = Math.max(picked.box.getBoundingClientRect().height, 1);
     const ratio = (window.scrollY + offset - top) / height;
-    return { id: el.id, ratio };
+    return { id: picked.id, ratio };
   }
 
   function persistScroll() {
@@ -186,18 +210,21 @@
     const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
     setHeaderOffset();
 
-    if (stored && stored.id && document.getElementById(stored.id)) {
-      const el = document.getElementById(stored.id);
-      const offset = headerOffset();
-      const top = sectionDocTop(el);
-      const height = Math.max(el.getBoundingClientRect().height, 1);
-      const ratio = Number.isFinite(stored.ratio) ? stored.ratio : 0;
-      const y = top + ratio * height - offset;
-      window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
-      if (finalPass) {
-        clearScroll();
+    if (stored && stored.id) {
+      const heading = document.getElementById(stored.id);
+      const box = heading ? sectionBox(heading) : null;
+      if (box && isUsable(box)) {
+        const offset = headerOffset();
+        const top = sectionDocTop(box);
+        const height = Math.max(box.getBoundingClientRect().height, 1);
+        const ratio = Number.isFinite(stored.ratio) ? stored.ratio : 0;
+        const y = top + ratio * height - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+        if (finalPass) {
+          clearScroll();
+        }
+        return;
       }
-      return;
     }
 
     if (hashId) {
@@ -207,7 +234,14 @@
 
   function decorateLangLinks() {
     const state = sectionState();
-    const hash = state.id ? `#${state.id}` : window.location.hash;
+    const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    const hashed = hashId ? document.getElementById(hashId) : null;
+    const heading = state.id ? document.getElementById(state.id) : null;
+    const box = heading ? sectionBox(heading) : null;
+    let hash = state.id ? `#${state.id}` : window.location.hash;
+    if (hashed && box && isUsable(hashed) && (box === hashed || box.contains(hashed))) {
+      hash = `#${hashId}`;
+    }
     langLinks.forEach((link) => {
       const base = link.getAttribute("data-lang-href") || link.getAttribute("href");
       if (!base) {

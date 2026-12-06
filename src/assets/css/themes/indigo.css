@@ -110,9 +110,16 @@ html[data-theme="indigo"] {
     background: rgba(16, 22, 28, 0.72);
   }
 
-  html:not([data-theme]) .tool-list li,
-  html[data-theme="indigo"] .tool-list li {
-    background: rgba(16, 22, 28, 0.82);
+  html:not([data-theme]) .tool-badge,
+  html[data-theme="indigo"] .tool-badge {
+    background: rgba(16, 22, 28, 0.7);
+  }
+
+  html:not([data-theme]) .tool-badge.is-active,
+  html:not([data-theme]) .tool-badge[aria-pressed="true"],
+  html[data-theme="indigo"] .tool-badge.is-active,
+  html[data-theme="indigo"] .tool-badge[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent) 16%, #10161c);
   }
 
   html:not([data-theme]) .nda,

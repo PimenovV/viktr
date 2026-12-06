@@ -166,17 +166,33 @@
       <section class="section" aria-labelledby="tools-title">
         <div class="section-heading" id="tools">
           <p class="kicker">{{ t.tools.kicker }}</p>
-          <h2 id="tools-title">{{ t.tools.title | termify("tools", lang) | safe }}</h2>
-          <p>{{ t.tools.intro | termify("tools", lang) | safe }}</p>
+          <h2 id="tools-title">{{ t.tools.title }}</h2>
         </div>
 
-        <ul class="tool-list">
-          {% for tool in t.tools.tools %}
-            <li>
-              <span>{{ tool.name | termify("tools", lang) | safe }}</span>
-            </li>
-          {% endfor %}
-        </ul>
+        <div class="card tool-picker" data-tool-picker>
+          <ul class="tool-list" role="list">
+            {% for tool in t.tools.tools %}
+              <li>
+                <button
+                  type="button"
+                  class="tool-badge"
+                  data-tool-badge="{{ tool.id }}"
+                  aria-pressed="false"
+                  aria-controls="tool-copy"
+                >{{ tool.name }}</button>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="tool-copy" id="tool-copy" data-tool-copy aria-live="polite">
+            <p class="tool-copy-default is-on" data-tool-default>{{ t.tools.intro | termify("tools", lang) | safe }}</p>
+            {% for tool in t.tools.tools %}
+              <p class="tool-copy-item" data-tool-item="{{ tool.id }}">
+                <span class="tool-copy-name">{{ tool.name }}</span>
+                {{ tool.body }}
+              </p>
+            {% endfor %}
+          </div>
+        </div>
 
         {% if site.rates %}
         <aside class="rates card" aria-labelledby="rates-title">
@@ -203,7 +219,17 @@
             {% if site.linkedin %}
             <li>
               <span class="detail-label">{{ t.contact.linkedin_label }}</span>
-              <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedin }}</a>
+              <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedinDisplay or site.linkedin }}</a>
+            </li>
+            {% endif %}
+            {% if t.contact.include_items %}
+            <li class="contact-include">
+              <span class="detail-label">{{ t.contact.include_title }}</span>
+              <ul class="contact-include-list">
+                {% for item in t.contact.include_items %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
             </li>
             {% endif %}
             {% if site.proz %}

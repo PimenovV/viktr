@@ -35,14 +35,14 @@
 .spec-label {
   margin: 0.85rem 0 0.4rem;
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .spec-card > .spec-label {
-  margin-top: 0.2rem;
+  margin-top: 0.75rem;
 }
 
 .spec-card p {
