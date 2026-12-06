@@ -467,10 +467,10 @@ async function testWorkTabs(browser) {
   await page.waitForSelector("[data-work-root] [data-work-tab]");
 
   const tabs = page.locator("[data-work-tab]");
-  assert((await tabs.count()) === 3, `work has 3 tabs (got ${await tabs.count()})`);
+  assert((await tabs.count()) === 5, `work has 5 tabs (got ${await tabs.count()})`);
   assert((await page.locator('[data-work-id="patents"]').count()) === 0, "patents example is removed");
   assert((await tabs.nth(0).getAttribute("aria-selected")) === "true", "first work tab selected by default");
-  assert(await page.locator("#work-plant-instructions").isVisible(), "first work panel visible by default");
+  assert(await page.locator("#work-forestry-revision").isVisible(), "first work panel visible by default");
   assert((await page.locator("#work-title").innerText()) === "Work examples", "EN work heading is Work examples");
   assert((await page.locator('.site-nav a[data-nav-section="work"]').innerText()) === "Work examples", "EN nav label is Work examples");
   assert((await page.locator("#spec-automotive .spec-examples .spec-label").textContent()).trim() === "Work examples", "spec card uses Work examples label");
@@ -482,36 +482,36 @@ async function testWorkTabs(browser) {
   });
   assert(banned.length === 0, `work does not show placeholder pairs (${banned.join(", ")})`);
 
-  await page.goto(`${BASE}/en/#work-plant-instructions`, { waitUntil: "networkidle" });
-  await page.waitForSelector("#work-plant-instructions");
+  await page.goto(`${BASE}/en/#work-forestry-revision`, { waitUntil: "networkidle" });
+  await page.waitForSelector("#work-forestry-revision");
   await waitForScrollSettle(page);
-  const deep = await measure(page, "work-plant-instructions");
-  assert(deep.hash === "#work-plant-instructions", `deep link keeps #work-plant-instructions (got ${deep.hash})`);
-  assert(await page.locator("#work-plant-instructions").isVisible(), "deep link shows first work panel");
-  assert((await page.locator('[data-work-id="plant-instructions"][data-work-tab]').getAttribute("aria-selected")) === "true", "deep link selects first work tab");
+  const deep = await measure(page, "work-forestry-revision");
+  assert(deep.hash === "#work-forestry-revision", `deep link keeps #work-plant-instructions (got ${deep.hash})`);
+  assert(await page.locator("#work-forestry-revision").isVisible(), "deep link shows first work panel");
+  assert((await page.locator('[data-work-id="forestry-revision"][data-work-tab]').getAttribute("aria-selected")) === "true", "deep link selects first work tab");
   assert(deep.headingTop >= deep.headerBottom - 3, `work panel not under header (offset ${deep.offset.toFixed(1)}px)`);
 
   await tabs.nth(1).click();
   await waitForScrollSettle(page);
-  const second = await measure(page, "work-forestry-revision");
-  assert(second.hash === "#work-forestry-revision", `second tab sets hash (got ${second.hash})`);
-  assert(await page.locator("#work-forestry-revision").isVisible(), "second work panel visible");
-  assert(await page.locator("#work-forestry-revision .work-panel-meta .pill").count() === 3, "detail meta is a row of three chips");
-  assert(await page.locator("#work-forestry-revision .work-panel-docs .pill").count() >= 1, "document types are a separate tag row");
-  assert(await page.locator("#work-forestry-revision .work-panel-specs a.pill").count() >= 1, "specialisation is a link chip");
-  assert((await page.locator("#work-forestry-revision .work-panel-meta a").count()) === 0, "meta row has no mixed-in links");
-  assert((await page.locator("#work-forestry-revision .work-client .work-panel-label").textContent()).trim() === "Client", "client footer has a Client label");
+  const second = await measure(page, "work-terex-machinery-edit");
+  assert(second.hash === "#work-terex-machinery-edit", `second tab sets hash (got ${second.hash})`);
+  assert(await page.locator("#work-terex-machinery-edit").isVisible(), "second work panel visible");
+  assert(await page.locator("#work-terex-machinery-edit .work-panel-meta .pill").count() === 3, "detail meta is a row of three chips");
+  assert(await page.locator("#work-terex-machinery-edit .work-panel-docs .pill").count() >= 1, "document types are a separate tag row");
+  assert(await page.locator("#work-terex-machinery-edit .work-panel-specs a.pill").count() >= 1, "specialisation is a link chip");
+  assert((await page.locator("#work-terex-machinery-edit .work-panel-meta a").count()) === 0, "meta row has no mixed-in links");
+  assert((await page.locator("#work-terex-machinery-edit .work-client .work-panel-label").textContent()).trim() === "Client", "client footer has a Client label");
 
-  await page.locator('[data-work-id="plant-instructions"][data-work-tab]').focus();
+  await page.locator('[data-work-id="forestry-revision"][data-work-tab]').focus();
   await page.keyboard.press("ArrowDown");
-  assert((await page.locator('[data-work-id="forestry-revision"][data-work-tab]').getAttribute("aria-selected")) === "true", "ArrowDown selects the next work tab");
+  assert((await page.locator('[data-work-id="terex-machinery-edit"][data-work-tab]').getAttribute("aria-selected")) === "true", "ArrowDown selects the next work tab");
 
   await page.locator('.lang-switch a[data-lang="cs"]').click();
   await page.waitForURL(/\/cs\//);
   await waitForScrollSettle(page);
   const cs = new URL(page.url());
-  assert(cs.hash === "#work-forestry-revision", `lang switch keeps work hash (got ${cs.hash})`);
-  assert(await page.locator("#work-forestry-revision").isVisible(), "CS shows the same work item");
+  assert(cs.hash === "#work-terex-machinery-edit", `lang switch keeps work hash (got ${cs.hash})`);
+  assert(await page.locator("#work-terex-machinery-edit").isVisible(), "CS shows the same work item");
   assert((await page.locator("#work-title").innerText()) === "Ukázky práce", "CS work heading is Ukázky práce");
   await desktop.close();
 
@@ -524,7 +524,7 @@ async function testWorkTabs(browser) {
   assert(selected === "true", `mobile first work tab is selected (got ${selected})`);
   await mPage.locator("[data-work-tab]").nth(1).click();
   await waitForScrollSettle(mPage);
-  assert(await mPage.locator("#work-forestry-revision").isVisible(), "mobile chip list shows second work panel below");
+  assert(await mPage.locator("#work-terex-machinery-edit").isVisible(), "mobile chip list shows second work panel below");
   const afterClick = await mPage.locator("[data-work-tab]").nth(1).getAttribute("aria-selected");
   assert(afterClick === "true", "mobile second work tab selected");
   await mobile.close();

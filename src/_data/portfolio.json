@@ -1,6 +1,104 @@
 {
   "cases": [
     {
+      "id": "forestry-revision",
+      "year": "2026",
+      "industry": {
+        "en": "Agricultural and construction machinery",
+        "cs": "Zemědělská a stavební technika",
+        "ru": "Сельскохозяйственная и строительная техника"
+      },
+      "pair": {
+        "en": "EN → UK",
+        "cs": "EN → UK",
+        "ru": "EN → UK"
+      },
+      "service": {
+        "en": "Revision",
+        "cs": "Revize",
+        "ru": "Редактура"
+      },
+      "title": {
+        "en": "Forestry machine manuals",
+        "cs": "Manuály lesnických strojů",
+        "ru": "Руководства лесных машин"
+      },
+      "description": {
+        "en": "Revision of forestry-machine user manuals.",
+        "cs": "Revize uživatelských manuálů lesnických strojů.",
+        "ru": "Редактура руководств пользователя лесных машин."
+      },
+      "volume": {
+        "en": "~22k words",
+        "cs": "~22 tis. slov",
+        "ru": "~22 тыс. слов"
+      },
+      "challenges": [],
+      "client": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "clientAllowed": false,
+      "sample": "",
+      "specializations": [
+        "agri"
+      ],
+      "docTypes": [
+        "operator-manuals",
+        "manuals"
+      ]
+    },
+    {
+      "id": "terex-machinery-edit",
+      "year": "2024",
+      "industry": {
+        "en": "Agricultural and construction machinery",
+        "cs": "Zemědělská a stavební technika",
+        "ru": "Сельскохозяйственная и строительная техника"
+      },
+      "pair": {
+        "en": "EN → UK",
+        "cs": "EN → UK",
+        "ru": "EN → UK"
+      },
+      "service": {
+        "en": "Editing",
+        "cs": "Redakce",
+        "ru": "Редактирование"
+      },
+      "title": {
+        "en": "Construction and earth-moving machinery documentation",
+        "cs": "Dokumentace stavebních a zemních strojů",
+        "ru": "Документация строительной и землеройной техники"
+      },
+      "description": {
+        "en": "Editing of construction and earth-moving machinery documentation.",
+        "cs": "Redakce dokumentace stavebních a zemních strojů.",
+        "ru": "Редактирование документации строительной и землеройной техники."
+      },
+      "volume": {
+        "en": "~166k words",
+        "cs": "~166 tis. slov",
+        "ru": "~166 тыс. слов"
+      },
+      "challenges": [],
+      "client": {
+        "en": "End client: Terex",
+        "cs": "Koncový klient: Terex",
+        "ru": "Конечный заказчик: Terex"
+      },
+      "clientAllowed": true,
+      "sample": "",
+      "specializations": [
+        "agri"
+      ],
+      "docTypes": [
+        "operator-manuals",
+        "manuals"
+      ]
+    },
+    {
       "id": "plant-instructions",
       "year": "2022–2026",
       "industry": {
@@ -52,52 +150,52 @@
       ]
     },
     {
-      "id": "forestry-revision",
-      "year": "2026",
+      "id": "dell-it-localisation",
+      "year": "2016–2024",
       "industry": {
-        "en": "Agricultural and construction machinery",
-        "cs": "Zemědělská a stavební technika",
-        "ru": "Сельскохозяйственная и строительная техника"
+        "en": "IT and software localisation",
+        "cs": "IT a lokalizace softwaru",
+        "ru": "IT и локализация ПО"
       },
       "pair": {
-        "en": "EN → UK",
-        "cs": "EN → UK",
-        "ru": "EN → UK"
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
       },
       "service": {
-        "en": "Revision",
-        "cs": "Revize",
-        "ru": "Редактура"
+        "en": "Translation and MT post-editing",
+        "cs": "Překlad a MT post-editing",
+        "ru": "Перевод и MTPE"
       },
       "title": {
-        "en": "Forestry machine manuals",
-        "cs": "Manuály lesnických strojů",
-        "ru": "Руководства лесных машин"
+        "en": "IT hardware and software localisation",
+        "cs": "Lokalizace IT hardwaru a softwaru",
+        "ru": "Локализация IT-оборудования и ПО"
       },
       "description": {
-        "en": "Revision of forestry-machine user manuals.",
-        "cs": "Revize uživatelských manuálů lesnických strojů.",
-        "ru": "Редактура руководств пользователя лесных машин."
+        "en": "IT hardware and software localisation, including MT post-editing.",
+        "cs": "Lokalizace IT hardwaru a softwaru včetně MT post-editingu.",
+        "ru": "Локализация IT-оборудования и ПО, включая MTPE."
       },
       "volume": {
-        "en": "",
-        "cs": "",
-        "ru": ""
+        "en": "~540k words",
+        "cs": "~540 tis. slov",
+        "ru": "~540 тыс. слов"
       },
       "challenges": [],
       "client": {
-        "en": "",
-        "cs": "",
-        "ru": ""
+        "en": "End client: Dell",
+        "cs": "Koncový klient: Dell",
+        "ru": "Конечный заказчик: Dell"
       },
-      "clientAllowed": false,
+      "clientAllowed": true,
       "sample": "",
       "specializations": [
-        "agri"
+        "it-software"
       ],
       "docTypes": [
-        "operator-manuals",
-        "manuals"
+        "software-docs",
+        "software-ui"
       ]
     },
     {
