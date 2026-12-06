@@ -97,12 +97,12 @@ All of these are marked `TODO` in the source. Search the repo for `TODO` if you 
 3. **ProZ** — `site.js` → `proz` (full URL).
 4. **Rates** — the Rates block in `src/_data/copy/en.json`, `cs.json` and `ru.json` (`rates.body`).
 5. **Live URL** — already defaults to `https://pimenovv.github.io/viktr`. GitHub Actions also sets `SITE_URL` from Pages. Override only if you add a custom domain and want that hostname in canonical / Open Graph tags during local builds.
-6. **Contact form (optional direct send)** — `src/_data/site.js` → `form`. Default is `provider: "mailto"` (opens a mail draft). For [Web3Forms](https://web3forms.com/), set `provider: "web3forms"` and `key` to the access key. For Formspree, set `provider: "formspree"` and `endpoint` to `https://formspree.io/f/xxxxxxxx`. Until a key or endpoint is set, the form stays mailto.
+6. **Contact form** — [Web3Forms](https://web3forms.com/) is live (`form.provider: "web3forms"` in `src/_data/site.js`). Messages go to `pimenov@protonmail.com`. The access key is public by design (it is in the page). To switch to Formspree, set `provider: "formspree"` and `endpoint`.
 7. **Open Graph image (optional)** — replace `src/assets/img/og-image.png` with a 1200×630 image.
 8. **Portfolio sample PDFs** — put NDA-safe files in `src/assets/samples/` and set `sample` on a case in `src/_data/portfolio.json`.
 9. **CV PDFs (optional)** — add `src/assets/cv/Viktor-Pimenov-CV-en.pdf` (and `-cs`, `-ru`), then set `CV_ENABLED` / `cv` to `true` in `src/_data/site.js`. The button stays hidden until both the flag is on and that language’s file exists.
 
-**Email** is already set to `pimenov@protonmail.com` in `src/_data/site.js`. Until a form key is set, the contact form opens a mailto draft (EN / CS / RU). The footer lists the site address (from `site.url`), email and LinkedIn in every language.
+**Email** is `pimenov@protonmail.com`. The contact form sends through Web3Forms (no mail app). A plain mailto link stays next to the form and in the footer, with the site address and LinkedIn.
 
 Until those are filled, the site still builds and the placeholders stay visible on purpose.
 
@@ -173,21 +173,11 @@ If you attach a custom domain, GitHub typically serves the project at the domain
 - Wait a minute; the first Pages provision can lag behind a green workflow.
 - Open the built site at `https://pimenovv.github.io/viktr/en/` directly. The homepage `/viktr/` is only a redirect.
 
-## Optional: direct form send (Web3Forms or Formspree)
+## Contact form (Web3Forms)
 
-The form always has a mailto fallback (including when JavaScript fails). To send from the page:
+The form `POST`s JSON via `fetch` to `https://api.web3forms.com/submit` (no page reload). Fields: `access_key`, `name`, `email`, `message`, `subject` (`Website inquiry (EN/CS/RU) from <name>`), `from_name` (`pimenov website`), and a `botcheck` honeypot. Delivery is `pimenov@protonmail.com`. If the request fails, the page shows an error and the mailto link next to the form.
 
-**Web3Forms**
-
-1. Create a key at [Web3Forms](https://web3forms.com/).
-2. In `src/_data/site.js`, set `form.provider` to `"web3forms"` and `form.key` to that access key.
-3. Rebuild / push. The form `POST`s via `fetch` to `https://api.web3forms.com/submit` (no redirect). A honeypot field named `botcheck` is included.
-
-**Formspree**
-
-1. Create a free form at [Formspree](https://formspree.io/).
-2. Set `form.provider` to `"formspree"` and `form.endpoint` to `https://formspree.io/f/xxxxxxxx`.
-3. Rebuild / push.
+To use Formspree instead, set `form.provider` to `"formspree"` and `form.endpoint` to `https://formspree.io/f/xxxxxxxx`.
 
 ## Project layout
 

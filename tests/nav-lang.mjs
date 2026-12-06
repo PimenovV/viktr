@@ -276,8 +276,11 @@ async function testFooterContact(browser) {
   assert((await mailLink.count()) === 1, "footer has mailto email");
   assert((await linkedin.getAttribute("target")) === "_blank", "footer LinkedIn opens in a new tab");
   assert((await linkedin.getAttribute("rel")) === "noopener", "footer LinkedIn has rel=noopener");
+  const contactForm = page.locator("#contact-form");
   assert((await page.locator('#contact-form a[href="mailto:pimenov@protonmail.com"]').count()) === 1, "form keeps a plain email link");
-  assert((await page.locator("#contact-form").getAttribute("data-provider")) === "mailto", "form stays mailto until a key is set");
+  assert((await contactForm.getAttribute("data-provider")) === "web3forms", "form uses Web3Forms");
+  assert(!(await contactForm.getAttribute("action") || "").startsWith("mailto:"), "form has no mailto action");
+  assert((await contactForm.getAttribute("data-from-name")) === "pimenov website", "form from_name is pimenov website");
   assert((await page.locator('#contact-form input[name="botcheck"]').count()) === 1, "form includes a honeypot field");
   await context.close();
 }

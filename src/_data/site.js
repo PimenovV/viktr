@@ -46,13 +46,13 @@ const theme = THEMES.includes(requestedTheme) ? requestedTheme : "indigo";
 const liveUrl = (process.env.SITE_URL || DEFAULT_URL).replace(/\/+$/, "");
 
 /**
- * Contact form backend. Direct send (no mail app) runs only when
- * web3forms has `key` or formspree has `endpoint`. Otherwise mailto.
- * Do not commit a live access key unless it is meant to be public.
+ * Contact form backend. Web3Forms access keys are public by design
+ * (they sit in the page). Delivery address is configured in the
+ * Web3Forms dashboard (pimenov@protonmail.com).
  */
 const form = {
-  provider: "mailto",
-  key: "",
+  provider: "web3forms",
+  key: "e36250d9-c2e2-4ef4-aff7-2983a5c860fe",
   endpoint: "",
 };
 
@@ -115,8 +115,8 @@ export default {
     ru: "/assets/img/og-image-ru.jpg",
   },
   /**
-   * Contact form. `form.provider` is mailto | web3forms | formspree.
-   * Stays mailto until web3forms `key` or formspree `endpoint` is set.
+   * Contact form. `form.provider` is web3forms | formspree | mailto.
+   * Direct send needs a web3forms `key` or formspree `endpoint`.
    */
   form,
   formProvider: resolvedFormProvider(),

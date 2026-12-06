@@ -208,17 +208,13 @@
           <form
             class="contact-form card"
             id="contact-form"
-            action="mailto:{{ site.email }}"
             method="post"
-            enctype="text/plain"
             data-provider="{{ site.formProvider }}"
-            data-email="{{ site.email }}"
-            data-subject="{{ t.contact.form.subject }}"
-            data-label-name="{{ t.contact.form.name }}"
-            data-label-email="{{ t.contact.form.email }}"
-            data-label-pair="{{ t.contact.form.pair }}"
             data-key="{{ site.form.key if site.formProvider == 'web3forms' else '' }}"
             data-endpoint="{% if site.formProvider == 'web3forms' %}https://api.web3forms.com/submit{% elif site.formProvider == 'formspree' %}{{ site.form.endpoint }}{% endif %}"
+            data-from-name="pimenov website"
+            data-subject-template="{{ t.contact.form.subject_template }}"
+            data-label-pair="{{ t.contact.form.pair }}"
             data-success="{{ t.contact.form.success }}"
             data-error="{{ t.contact.form.error }}"
             data-sending="{{ t.contact.form.sending }}"
@@ -244,20 +240,10 @@
               <textarea name="message" rows="6" required></textarea>
             </label>
             <button class="button button-primary" type="submit" data-form-submit>
-              {% if site.formProvider == "mailto" %}
-                {{ t.contact.form.submit }}
-              {% else %}
-                {{ t.contact.form.submit_send }}
-              {% endif %}
+              {{ t.contact.form.submit }}
             </button>
             <p class="form-status" data-form-status hidden></p>
-            <p class="hint">
-              {% if site.formProvider == "mailto" %}
-                {{ t.contact.form.note }}
-              {% else %}
-                {{ t.contact.form.send_note }}
-              {% endif %}
-            </p>
+            <p class="hint">{{ t.contact.form.send_note }}</p>
             <p class="form-alt">
               {{ t.contact.form.or_write }}
               <a href="mailto:{{ site.email }}">{{ site.email }}</a>

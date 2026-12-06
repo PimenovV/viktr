@@ -149,13 +149,11 @@
       "pair": "Jazyková kombinace",
       "pair_placeholder": "např. EN→CS",
       "message": "Zpráva",
-      "submit": "Otevřít v e-mailovém programu",
-      "submit_send": "Odeslat zprávu",
+      "submit": "Odeslat zprávu",
       "sending": "Odesílám…",
       "success": "Zpráva odeslána. Odpovím e-mailem.",
       "error": "Zprávu se nepodařilo odeslat. Napište na adresu níže.",
-      "subject": "Poptávka překladu – Viktor Pimenov",
-      "note": "Formulář neodesílá zprávy přímo z webu. Otevře koncept zprávy ve vašem e-mailovém programu, adresovaný na kontaktní adresu uvedenou na této stránce.",
+      "subject_template": "Website inquiry (CS) from %name%",
       "send_note": "Zpráva se odešle přímo z této stránky.",
       "or_write": "nebo napište na"
     }

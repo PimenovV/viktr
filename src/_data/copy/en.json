@@ -149,13 +149,11 @@
       "pair": "Language pair",
       "pair_placeholder": "e.g. EN→CS",
       "message": "Message",
-      "submit": "Open in your email app",
-      "submit_send": "Send message",
+      "submit": "Send message",
       "sending": "Sending…",
       "success": "Message sent. I will reply by email.",
       "error": "The message could not be sent. Write to the address below instead.",
-      "subject": "Translation enquiry — Viktor Pimenov",
-      "note": "This form does not send messages from the website. It opens a draft in your email app, addressed to the contact address shown on this page.",
+      "subject_template": "Website inquiry (EN) from %name%",
       "send_note": "Your message is sent to me directly from this page.",
       "or_write": "or write to"
     }

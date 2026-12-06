@@ -484,55 +484,50 @@
       : defaultSubmitLabel;
   }
 
-  function openMailto() {
-    const email = form.getAttribute("data-email") || "";
-    const subject = form.getAttribute("data-subject") || "";
-    const labelName = form.getAttribute("data-label-name") || "Name";
-    const labelEmail = form.getAttribute("data-label-email") || "Email";
-    const labelPair = form.getAttribute("data-label-pair") || "Language pair";
+  function formPayload(provider) {
     const data = new FormData(form);
-    const lines = [
-      `${labelName}: ${data.get("name") || ""}`,
-      `${labelEmail}: ${data.get("email") || ""}`,
-      `${labelPair}: ${data.get("pair") || ""}`,
-      "",
-      data.get("message") || "",
-    ];
-    const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    window.location.href = mailto;
-  }
-
-  async function submitRemote(provider) {
-    const data = new FormData(form);
-    const subject = form.getAttribute("data-subject") || "";
-    const pairLabel = form.getAttribute("data-label-pair") || "Language pair";
-    const payload = new FormData();
-    let url = form.getAttribute("data-endpoint") || "";
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const message = String(data.get("message") || "");
+    const pair = String(data.get("pair") || "").trim();
+    const template = form.getAttribute("data-subject-template") || "Website inquiry from %name%";
+    const subject = template.replace("%name%", name);
+    const botcheck = data.get("botcheck") ? "true" : "";
 
     switch (provider) {
       case "web3forms":
-        payload.append("access_key", form.getAttribute("data-key") || "");
-        payload.append("subject", subject);
-        payload.append("name", data.get("name") || "");
-        payload.append("email", data.get("email") || "");
-        payload.append("message", data.get("message") || "");
-        payload.append(pairLabel, data.get("pair") || "");
-        payload.append("botcheck", data.get("botcheck") ? "true" : "");
-        url = url || "https://api.web3forms.com/submit";
-        break;
+        return {
+          access_key: form.getAttribute("data-key") || "",
+          name,
+          email,
+          message,
+          subject,
+          from_name: form.getAttribute("data-from-name") || "pimenov website",
+          botcheck,
+          ...(pair ? { language_pair: pair } : {}),
+        };
       case "formspree":
-        payload.append("name", data.get("name") || "");
-        payload.append("email", data.get("email") || "");
-        payload.append("message", data.get("message") || "");
-        payload.append(pairLabel, data.get("pair") || "");
-        payload.append("_subject", subject);
-        break;
+        return {
+          name,
+          email,
+          message,
+          _subject: subject,
+          ...(pair ? { language_pair: pair } : {}),
+        };
       default: {
         const _never = provider;
         void _never;
-        openMailto();
-        return;
+        return null;
       }
+    }
+  }
+
+  async function submitRemote(provider) {
+    const url = form.getAttribute("data-endpoint") || "https://api.web3forms.com/submit";
+    const payload = formPayload(provider);
+    if (!payload) {
+      setFormStatus("error", form.getAttribute("data-error") || "");
+      return;
     }
 
     setSending(true);
@@ -540,8 +535,11 @@
     try {
       const response = await fetch(url, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
       });
       const json = await response.json().catch(() => ({}));
       if (!response.ok || json.success === false) {
@@ -558,19 +556,16 @@
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const provider = form.getAttribute("data-provider") || "mailto";
+    const provider = form.getAttribute("data-provider") || "";
     switch (provider) {
       case "web3forms":
       case "formspree":
         submitRemote(provider);
         break;
-      case "mailto":
-        openMailto();
-        break;
       default: {
         const _never = provider;
         void _never;
-        openMailto();
+        setFormStatus("error", form.getAttribute("data-error") || "");
       }
     }
   });
