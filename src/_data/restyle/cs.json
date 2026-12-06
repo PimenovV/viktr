@@ -8,14 +8,17 @@
     "process": "Jak zakázka probíhá",
     "specializations": "Obory",
     "portfolio": "Ukázky práce",
+    "pricing": "Ceník",
     "about": "O mně",
+    "blog": "Blog",
     "contact": "Kontakt"
   },
   "hero": {
     "title": "Technický překlad od strojního inženýra",
     "lead": "Překládám technické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou.",
-    "cta_contact": "Napište mi",
-    "cta_email": "E-mail"
+    "cta_contact": "Nechte si připravit nabídku",
+    "cta_email": "Napište mi e-mail",
+    "cta_pricing": "Ceník"
   },
   "facts": {
     "aria": "Základní údaje",
@@ -31,9 +34,9 @@
         "label": "Přeloženo a redigováno"
       },
       {
-        "value": "Ing.",
+        "value": "Magisterský titul",
         "kicker": "2014",
-        "label": "Magisterské studium strojního inženýrství, uznané v České republice",
+        "label": "Strojní inženýrství, uznáno v České republice",
         "wide": true
       },
       {
@@ -45,11 +48,11 @@
   },
   "services": {
     "title": "Služby",
-    "intro": "Překlad, redakce, post-editing strojového překladu a bodované hodnocení kvality.",
+    "intro": "Zajišťuji celý jazykový proces dokumentace od zdroje až po formátované, připravené cílové soubory — nebo kterýkoli samostatný krok mezi tím, pokud potřebujete posílit tým u konkrétního úkolu.",
     "items": [
       {
         "title": "Překlad",
-        "body": "Technická dokumentace s jednotnou terminologií. Pro zakázku sestavím nebo použiji glosář a terminologickou databázi. Standardně Trados Studio; Phrase nebo memoQ, pokud to projekt vyžaduje."
+        "body": "Překládám příručky, pracovní instrukce, specifikace a související technické soubory s jednotnou terminologií v celé zakázce. Podle potřeby sestavím nebo použiji glosář a terminologickou databázi. Standardně Trados Studio; Phrase nebo memoQ, pokud to projekt vyžaduje."
       },
       {
         "title": "Redakce / revize",
@@ -120,10 +123,22 @@
       "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Magisterské studium strojního inženýrství jsem dokončil v roce 2014 na Charkovském polytechnickém institutu (NTU KhPI); titul je v České republice uznaný (Ing.). Provozní dokumentaci znám zevnitř: od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích."
     ],
     "timeline": [
-      { "when": "2014–2015", "what": "Konstruktér, Poltavský turbomechanický závod" },
-      { "when": "2016", "what": "Chemik, Synthesia a.s., Pardubice" },
-      { "when": "2019", "what": "Technik, Synthesia a.s." },
-      { "when": "2023–", "what": "Energetik, Synthesia a.s." }
+      {
+        "when": "2014–2015",
+        "what": "Konstruktér, Poltavský turbomechanický závod"
+      },
+      {
+        "when": "2016",
+        "what": "Chemik, Synthesia a.s., Pardubice"
+      },
+      {
+        "when": "2019",
+        "what": "Technik, Synthesia a.s."
+      },
+      {
+        "when": "2023–",
+        "what": "Energetik, Synthesia a.s."
+      }
     ],
     "tools_title": "Nástroje",
     "tools_intro": "Trados Studio, memoQ, Phrase.",
@@ -138,5 +153,14 @@
   },
   "footer": {
     "blurb": "Technický překladatel na volné noze, Pardubice, Česko"
+  },
+  "pricing": {
+    "title": "Ceník",
+    "intro": "Nabídku připravuji ke každé zakázce. Bez pevných balíčků.",
+    "paragraphs": [
+      "Pošlete jazykovou kombinaci, soubory a termín. Odpovím s dostupností, cenou a datem dodání.",
+      "Opakování a plné shody z vaší translation memory účtuji se sníženou sazbou."
+    ],
+    "cta": "Nechte si připravit nabídku"
   }
 }

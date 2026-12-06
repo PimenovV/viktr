@@ -216,14 +216,22 @@ html.preview-section-snap [data-snap-section] {
   padding-bottom: 1.1rem;
 }
 
+.hero-copy {
+  min-width: 0;
+  container-type: inline-size;
+  container-name: hero-copy;
+}
+
 .hero h1 {
   margin: 0 0 0.7rem;
+  width: 100%;
+  max-width: none;
   font-family: var(--serif);
-  font-size: clamp(2.125rem, 1.4rem + 1.8vw, 3.75rem);
+  font-size: clamp(1.35rem, 7.2cqi, 3.4rem);
   font-weight: 600;
   line-height: 1.14;
   letter-spacing: -0.02em;
-  max-width: 15em;
+  white-space: nowrap;
 }
 
 .lead {
@@ -236,7 +244,7 @@ html.preview-section-snap [data-snap-section] {
 .section-lead {
   margin: 0.5rem 0 0;
   color: var(--muted);
-  max-width: 22rem;
+  max-width: 40rem;
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -294,24 +302,26 @@ html.preview-section-snap [data-snap-section] {
   display: grid;
   width: 100%;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 1.25rem;
   margin: 0;
-  padding: 0.85rem 0 0;
+  padding: 1.15rem 0 0.35rem;
   list-style: none;
   border-top: 1px solid var(--line);
 }
 
 .facts li {
-  padding: 0.35rem 1.35rem 0.15rem 0;
+  min-width: 0;
+  padding: 0.85rem 1.15rem 0.35rem;
   border-inline-end: 1px solid var(--line);
+}
+
+.facts li:first-child {
+  padding-inline-start: 0;
 }
 
 .facts li:last-child {
   border-inline-end: 0;
   padding-inline-end: 0;
-}
-
-.facts li:first-child {
-  padding-inline-start: 0;
 }
 
 .fact-kicker,
@@ -985,17 +995,21 @@ html.preview-section-snap [data-snap-section] {
 
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem 0;
+    gap: 0.85rem 1.25rem;
   }
 
   .facts li {
     border-inline-end: 0;
-    padding: 0.7rem 1rem 0.7rem 0;
+    padding: 0.85rem 0.35rem 0.85rem 0;
   }
 
   .facts li:nth-child(odd) {
     border-inline-end: 1px solid var(--line);
-    padding-inline-end: 1rem;
+    padding-inline-end: 1.15rem;
+  }
+
+  .facts li:nth-child(even) {
+    padding-inline-start: 0.35rem;
   }
 
   .band {
@@ -1030,6 +1044,11 @@ html.preview-section-snap [data-snap-section] {
     padding-bottom: 1.5rem;
   }
 
+  .hero h1 {
+    white-space: normal;
+    font-size: clamp(1.85rem, 1.2rem + 3.5vw, 2.5rem);
+  }
+
   .job-steps,
   .field-grid,
   .facts {
@@ -1037,10 +1056,11 @@ html.preview-section-snap [data-snap-section] {
   }
 
   .facts li,
-  .facts li:nth-child(odd) {
+  .facts li:nth-child(odd),
+  .facts li:nth-child(even) {
     border-inline-end: 0;
     border-bottom: 1px solid var(--line);
-    padding-inline: 0;
+    padding: 0.85rem 0;
   }
 
   .facts li:last-child {

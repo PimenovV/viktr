@@ -12,7 +12,7 @@ const CHROME = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
 const MIN_CONTENT_RATIO = 0.8;
 const MIN_COL_PX = 180;
 const LANGS = ["en", "cs", "ru"];
-const SECTIONS = ["hero", "services", "process", "specializations", "work", "about", "contact"];
+const SECTIONS = ["hero", "services", "process", "specializations", "work", "pricing", "about", "contact"];
 const VIEWPORTS = [
   { name: "1920x1080", width: 1920, height: 1080 },
   { name: "1536x864", width: 1536, height: 864 },

@@ -59,7 +59,9 @@
               <li><a href="{% if isHome %}#process{% else %}{{ homeUrl }}#process{% endif %}" data-nav-section="process">{{ t.nav.process }}</a></li>
               <li><a href="{% if isHome %}#specializations{% else %}{{ homeUrl }}#specializations{% endif %}" data-nav-section="specializations">{{ t.nav.specializations }}</a></li>
               <li><a href="{% if isHome %}#work{% else %}{{ homeUrl }}#work{% endif %}" data-nav-section="work">{{ t.nav.portfolio }}</a></li>
+              <li><a href="{% if isHome %}#pricing{% else %}{{ homeUrl }}#pricing{% endif %}" data-nav-section="pricing">{{ t.nav.pricing }}</a></li>
               <li><a href="{% if isHome %}#about{% else %}{{ homeUrl }}#about{% endif %}" data-nav-section="about">{{ t.nav.about }}</a></li>
+              <li><a href="{{ ('/' + lang + '/blog/') | url }}" data-nav-section="blog">{{ t.nav.blog }}</a></li>
               <li><a href="{% if isHome %}#contact{% else %}{{ homeUrl }}#contact{% endif %}" data-nav-section="contact">{{ t.nav.contact }}</a></li>
             </ul>
           </nav>
@@ -90,6 +92,7 @@
             <div class="hero-actions">
               <a class="button button-primary" href="#contact">{{ t.hero.cta_contact }}</a>
               <a class="button-text" href="mailto:{{ site.email }}">{{ t.hero.cta_email }}</a>
+              <a class="button-text" href="#pricing">{{ t.hero.cta_pricing }}</a>
               {% if site.cvFiles[lang] %}
               <a class="button-text" href="{{ ('/' + site.cvHref[lang]) | url }}" download>{{ t.about.cv }}</a>
               {% endif %}
@@ -277,7 +280,22 @@
         </div>
       </section>
 
-      <section class="band band-alt" id="about" data-snap-section aria-labelledby="about-heading">
+      <section class="band band-alt" id="pricing" data-snap-section aria-labelledby="pricing-heading">
+        <div class="wrap split">
+          <header class="split-head">
+            <h2 class="section-heading" id="pricing-heading">{{ t.pricing.title }}</h2>
+            <p class="section-lead">{{ t.pricing.intro }}</p>
+          </header>
+          <div class="split-body">
+            {% for paragraph in t.pricing.paragraphs %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+            <p><a class="button button-primary" href="#contact">{{ t.pricing.cta }}</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="about" data-snap-section aria-labelledby="about-heading">
         <div class="wrap split">
           <header class="split-head">
             <h2 class="section-heading" id="about-heading">{{ t.about.title }}</h2>
