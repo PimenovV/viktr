@@ -82,14 +82,32 @@
       <section class="section" aria-labelledby="process-title" data-process-root>
         {% include "process.njk" %}
         <div class="process-meta process-meta-slim">
-          <div class="card">
+          <div class="card format-picker" data-format-picker>
             <h3>{{ t.process.formats_label }}</h3>
-            <ul class="format-list">
+            <ul class="format-list" role="list">
               {% for format in process.formats %}
-                <li>{% term format, format, lang %}</li>
+                {% set formatKey = format | lower %}
+                <li>
+                  <button
+                    type="button"
+                    class="format-badge"
+                    data-format-badge="{{ formatKey }}"
+                    aria-pressed="false"
+                    aria-controls="format-copy"
+                  >{{ format }}</button>
+                </li>
               {% endfor %}
             </ul>
-            <p class="hint">{{ t.process.formats_note | termify("process", lang) | safe }}</p>
+            <div class="format-copy" id="format-copy" data-format-copy aria-live="polite">
+              <p class="hint format-copy-default is-on" data-format-default>{{ t.process.formats_note | termify("process", lang) | safe }}</p>
+              {% for format in process.formats %}
+                {% set formatKey = format | lower %}
+                <p class="format-copy-item" data-format-item="{{ formatKey }}">
+                  <span class="format-copy-name">{{ terms[formatKey].title[lang] }}</span>
+                  {{ terms[formatKey].definition[lang] }}
+                </p>
+              {% endfor %}
+            </div>
           </div>
           <aside class="card nda">
             <h3>{{ t.process.nda_title }}</h3>

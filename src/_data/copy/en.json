@@ -69,14 +69,13 @@
   "process": {
     "kicker": "Process",
     "title": "From your files to a finished, consistent translation.",
-    "intro": "Eight clear steps from your files to a finished translation. Step 5 only when you need it.",
     "formats_label": "Typical file formats",
     "formats_note": "These and other formats that open in a CAT tool.",
     "nda_title": "Confidentiality",
     "nda_body": "Your files stay confidential. I work under an NDA when you need one, including your own standard agreement. Nothing from a job is used as a public sample without your written permission.",
     "you_get": "You get",
     "on_request": "On request",
-    "progress_of": "%current% of %total%"
+    "step_of": "Step %current% of %total%"
   },
   "portfolio": {
     "kicker": "Work examples",

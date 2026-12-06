@@ -5,7 +5,7 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import markdownIt from "markdown-it";
 import markdownItMultimdTable from "markdown-it-multimd-table";
 import terms from "./src/_data/terms.js";
-import { renderTerm, termifyAll, termifyText } from "./src/lib/term-markup.js";
+import { renderTerm, resetTermUsage, termifyAll, termifyText } from "./src/lib/term-markup.js";
 
 const DATE_LOCALES = {
   en: "en-GB",
@@ -151,6 +151,10 @@ export default function (eleventyConfig) {
 
   eleventyConfig.setLibrary("md", md);
 
+  eleventyConfig.on("eleventy.before", () => {
+    resetTermUsage();
+  });
+
   eleventyConfig.addFilter("withPrefix", (href) => withPathPrefix(href));
   eleventyConfig.addShortcode("img", (src, alt = "", extraClass = "") => {
     const url = withPathPrefix(src);
@@ -165,10 +169,11 @@ export default function (eleventyConfig) {
     return renderTerm(terms, key, resolvedLang, display);
   });
 
-  eleventyConfig.addFilter("termify", function (text, section, lang) {
+  eleventyConfig.addFilter("termify", function (text, section, lang, skip) {
     const resolvedLang = lang || this.ctx?.lang || this.page?.lang || "en";
     const pageUrl = this.page?.url || "";
-    return termifyText(terms, text, section, resolvedLang, pageUrl);
+    const skipIds = Array.isArray(skip) ? skip : [];
+    return termifyText(terms, text, section, resolvedLang, pageUrl, skipIds);
   });
 
   eleventyConfig.addFilter("termifyAll", function (text, lang) {

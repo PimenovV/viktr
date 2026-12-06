@@ -9,17 +9,17 @@
     root.classList.add("is-reduced-motion");
   }
 
+  const sticky = root.querySelector(".process-story-sticky");
+  const story = root.querySelector(".process-story");
+  const tail = root.querySelector("[data-story-tail]");
   const steps = [...root.querySelectorAll("[data-story-step]")];
   const dots = [...root.querySelectorAll("[data-progress-dot]")];
   const stages = [...root.querySelectorAll("[data-art-stage]")];
-  const numEl = root.querySelector("[data-progress-num]");
   const metaEl = root.querySelector("[data-progress-meta]");
+  const titleEl = root.querySelector("[data-progress-title]");
   const fill = root.querySelector("[data-story-fill]");
-  const template = metaEl ? metaEl.textContent : "";
-
-  function pad2(n) {
-    return n < 10 ? `0${n}` : String(n);
-  }
+  const template =
+    (metaEl && metaEl.getAttribute("data-progress-template")) || "Step %current% of %total%";
 
   function headerOffset() {
     const raw = getComputedStyle(document.documentElement).getPropertyValue("--header-offset");
@@ -27,27 +27,57 @@
     return Number.isFinite(px) ? px : 72;
   }
 
+  function activationY() {
+    return window.innerHeight * 0.42;
+  }
+
+  function stickyLayout() {
+    return Boolean(sticky && getComputedStyle(sticky).position === "sticky");
+  }
+
+  function syncTailSpace() {
+    if (!tail || !steps.length) {
+      return;
+    }
+    if (!stickyLayout()) {
+      tail.style.height = "0px";
+      return;
+    }
+    const last = steps[steps.length - 1];
+    const extra = window.innerHeight - activationY() - last.offsetHeight + 16;
+    tail.style.height = `${Math.max(48, Math.ceil(extra))}px`;
+  }
+
   function setActive(index) {
     const i = Math.max(0, Math.min(steps.length - 1, index));
+    const currentLabel = String(i + 1);
+    const totalLabel = String(steps.length);
     steps.forEach((step, n) => {
       step.classList.toggle("is-current", n === i);
       step.classList.toggle("is-past", n < i);
     });
     dots.forEach((dot, n) => {
-      dot.classList.toggle("is-current", n === i);
+      const on = n === i;
+      dot.classList.toggle("is-current", on);
       dot.classList.toggle("is-past", n < i);
+      if (on) {
+        dot.setAttribute("aria-current", "step");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
     });
     stages.forEach((stage, n) => {
       stage.classList.toggle("is-active", n === i);
     });
-    if (numEl) {
-      numEl.textContent = pad2(i + 1);
-    }
     if (metaEl) {
       metaEl.textContent = template
-        .replace("%current%", pad2(i + 1))
-        .replace("%total%", pad2(steps.length));
+        .replace("%current%", currentLabel)
+        .replace("%total%", totalLabel);
     }
+    if (titleEl) {
+      titleEl.textContent = (dots[i] && dots[i].getAttribute("data-step-title")) || "";
+    }
+    root.setAttribute("data-progress-current", currentLabel);
     if (fill && steps.length) {
       const first = steps[0];
       const last = steps[steps.length - 1];
@@ -59,13 +89,25 @@
   }
 
   function fromScroll() {
-    const mark = headerOffset() + 48;
+    const mark = activationY();
     let index = 0;
     steps.forEach((step, i) => {
       if (step.getBoundingClientRect().top <= mark) {
         index = i;
       }
     });
+    const first = steps[0] ? steps[0].getBoundingClientRect() : null;
+    const startY = headerOffset();
+    if (first && Math.abs(first.top - startY) <= 20) {
+      index = 0;
+    }
+    if (stickyLayout() && sticky && story) {
+      const storyBottom = story.getBoundingClientRect().bottom;
+      const stickyBottom = sticky.getBoundingClientRect().bottom;
+      if (storyBottom <= stickyBottom + 1) {
+        index = steps.length - 1;
+      }
+    }
     setActive(index);
   }
 
@@ -75,7 +117,9 @@
       return;
     }
     const behavior = reduceMotion || instant ? "auto" : "smooth";
-    step.scrollIntoView({ behavior, block: "start" });
+    const mark = Math.max(activationY(), headerOffset() + 8);
+    const top = window.scrollY + step.getBoundingClientRect().top - mark;
+    window.scrollTo({ top: Math.max(0, top), behavior });
     history.pushState(null, "", `#process-step-${index + 1}`);
     setActive(index);
   }
@@ -87,9 +131,17 @@
     });
   });
 
+  syncTailSpace();
   fromScroll();
-  window.addEventListener("scroll", fromScroll, { passive: true });
-  window.addEventListener("resize", fromScroll);
+  window.addEventListener(
+    "scroll",
+    fromScroll,
+    { passive: true },
+  );
+  window.addEventListener("resize", () => {
+    syncTailSpace();
+    fromScroll();
+  });
 
   const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
   const match = hash.match(/^process-step-(\d+)$/);
@@ -98,6 +150,7 @@
     if (index >= 0 && index < steps.length) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
+          syncTailSpace();
           scrollToStep(index, true);
         });
       });

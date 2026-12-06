@@ -15,6 +15,7 @@
       "icon": "inbox",
       "optional": false,
       "art": "source",
+      "chip": "quote",
       "deliverable": {
         "en": "Quote",
         "cs": "Nabídka",
@@ -35,6 +36,7 @@
       "icon": "tags",
       "optional": false,
       "art": "terms",
+      "chip": "glossary",
       "deliverable": {
         "en": "Glossary",
         "cs": "Glosář",
@@ -55,6 +57,7 @@
       "icon": "languages",
       "optional": false,
       "art": "cat",
+      "chip": "bilingual",
       "deliverable": {
         "en": "Bilingual file",
         "cs": "Bilingální soubor",
@@ -75,6 +78,7 @@
       "icon": "checks",
       "optional": false,
       "art": "qa",
+      "chip": "qa",
       "deliverable": {
         "en": "QA report",
         "cs": "Zpráva QA",
@@ -100,6 +104,7 @@
       "icon": "users",
       "optional": true,
       "art": "lqa",
+      "chip": "review-lqa",
       "deliverable": {
         "en": "Review notes or LQA score",
         "cs": "Poznámky z revize nebo skóre LQA",
@@ -120,6 +125,7 @@
       "icon": "layout",
       "optional": false,
       "art": "layout",
+      "chip": "formatted-files",
       "deliverable": {
         "en": "Formatted final files",
         "cs": "Hotové formátované soubory",
@@ -140,6 +146,7 @@
       "icon": "send",
       "optional": false,
       "art": "deliver",
+      "chip": "files-tm",
       "deliverable": {
         "en": "Final files + updated TM",
         "cs": "Finální soubory + aktualizovaná TM",
@@ -160,6 +167,7 @@
       "icon": "message",
       "optional": false,
       "art": "feedback",
+      "chip": "corrected-pack",
       "deliverable": {
         "en": "Corrected files, TM and TB",
         "cs": "Opravené soubory, TM a TB",

@@ -67,7 +67,7 @@ Client-facing explanations for TM, CAT tools, file formats and similar sit in `s
 {% term "tm", "translation memory" %}
 ```
 
-Set `auto: false` on an entry (as with DOCX, XLSX, …) if it should only appear where you call `{% term %}`. Rebuild, or leave `npm start` running.
+Set `auto: false` on an entry if it should only appear where you call `{% term %}` (for example Process “You get” chips). File-format badges in Process are a selector under the row, not pop-ups. Pop-ups are rendered in a document-level layer (Popover API / `position: fixed`) so cards with `transform` or `overflow` cannot clip or offset them. Rebuild, or leave `npm start` running.
 
 ### Add or edit a Work examples item
 

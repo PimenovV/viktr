@@ -56,8 +56,13 @@ html[data-theme="dark"] .pair-list li {
   background: rgba(62, 224, 196, 0.08);
 }
 
-html[data-theme="dark"] .format-list .term-trigger {
+html[data-theme="dark"] .format-badge {
   background: rgba(16, 22, 28, 0.7);
+}
+
+html[data-theme="dark"] .format-badge.is-active,
+html[data-theme="dark"] .format-badge[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, #10161c);
 }
 
 html[data-theme="dark"] .header-tools {

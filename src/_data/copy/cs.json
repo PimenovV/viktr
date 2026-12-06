@@ -69,14 +69,13 @@
   "process": {
     "kicker": "Postup",
     "title": "Od vašich souborů k hotovému, jednotnému překladu.",
-    "intro": "Osm jasných kroků od vašich souborů k hotovému překladu. Krok 5 jen tehdy, když ho potřebujete.",
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Typické formáty a další soubory, které jdou otevřít v CAT nástroji.",
     "nda_title": "Důvěrnost",
     "nda_body": "Vaše soubory zůstávají důvěrné. Pracuji na základě NDA, pokud ho potřebujete, i podle vaší standardní smlouvy. Nic ze zakázky nezveřejním jako vzorek bez vašeho písemného souhlasu.",
     "you_get": "Dostanete",
     "on_request": "Na vyžádání",
-    "progress_of": "%current% z %total%"
+    "step_of": "Krok %current% z %total%"
   },
   "portfolio": {
     "kicker": "Ukázky práce",

@@ -1,6 +1,11 @@
 const usage = new Map();
 let tipCount = 0;
 
+export function resetTermUsage() {
+  usage.clear();
+  tipCount = 0;
+}
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -43,6 +48,26 @@ function usageKey(pageUrl, section, lang) {
   return `${pageUrl}::${section}::${lang}`;
 }
 
+function popoverBody(entry, lang, label) {
+  const name = String(label || "").trim();
+  const definition = String(entry.definition?.[lang] || entry.definition?.en || "").trim();
+  const lead = String(entry.leads?.[lang]?.[name] || entry.leads?.en?.[name] || "").trim();
+  if (lead) {
+    const leadText = /[.!?…]$/.test(lead) ? lead : `${lead}.`;
+    return name ? `${name}: ${leadText} ${definition}` : `${leadText} ${definition}`;
+  }
+  if (!name) {
+    return definition;
+  }
+  if (!definition) {
+    return name;
+  }
+  if (definition.toLowerCase().startsWith(name.toLowerCase())) {
+    return definition;
+  }
+  return `${name}: ${definition}`;
+}
+
 export function renderTerm(terms, id, lang, display) {
   const entry = terms[id];
   if (!entry) {
@@ -51,17 +76,15 @@ export function renderTerm(terms, id, lang, display) {
   tipCount += 1;
   const tipId = `term-tip-${id}-${tipCount}`;
   const label = display || entry.title[lang] || id;
-  const definition = entry.definition[lang] || entry.definition.en || "";
-  const title = entry.title[lang] || entry.title.en || id;
+  const body = popoverBody(entry, lang, label);
   return (
     `<span class="term">` +
     `<button type="button" class="term-trigger" aria-expanded="false" aria-describedby="${tipId}" data-term-trigger data-term="${escapeHtml(id)}">` +
     `<span class="term-text">${escapeHtml(label)}</span>` +
     `<span class="term-dot" aria-hidden="true"></span>` +
     `</button>` +
-    `<span class="term-popover" id="${tipId}" role="tooltip" hidden>` +
-    `<strong class="term-popover-title">${escapeHtml(title)}</strong>` +
-    `<span class="term-popover-body">${escapeHtml(definition)}</span>` +
+    `<span class="term-popover" id="${tipId}" popover="manual" role="tooltip">` +
+    `<span class="term-popover-body">${escapeHtml(body)}</span>` +
     `</span>` +
     `</span>`
   );
@@ -114,7 +137,7 @@ export function termifyAll(terms, text, lang) {
   return out;
 }
 
-export function termifyText(terms, text, section, lang, pageUrl) {
+export function termifyText(terms, text, section, lang, pageUrl, skipIds = []) {
   const source = String(text ?? "");
   if (!source) {
     return "";
@@ -124,11 +147,13 @@ export function termifyText(terms, text, section, lang, pageUrl) {
     usage.set(key, new Set());
   }
   const seen = usage.get(key);
+  const skip = new Set(skipIds || []);
+  skip.forEach((id) => seen.add(id));
   const search = source.replace(/\u00a0/g, " ").toLowerCase();
   const matches = [];
 
   for (const [id, entry] of Object.entries(terms)) {
-    if (entry.auto === false || seen.has(id)) {
+    if (entry.auto === false || seen.has(id) || skip.has(id)) {
       continue;
     }
     const aliases = [...(entry.aliases?.[lang] || entry.aliases?.en || [])].sort(

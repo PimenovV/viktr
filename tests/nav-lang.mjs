@@ -167,9 +167,25 @@ async function testProcessSteps(browser) {
   assert(step.hash === "#process-step-5", `dot 05 sets #process-step-5 (got ${step.hash})`);
   assert(!step.missing, "process-step-5 target exists");
   assert(step.headingTop >= step.headerBottom - 3, `step 5 not under header (offset ${step.offset.toFixed(1)}px)`);
-  if (step.canScrollMore) {
-    assert(step.offset <= 28, `step 5 just below header (offset ${step.offset.toFixed(1)}px)`);
-  }
+  const aligned = await page.evaluate(() => {
+    const el = document.getElementById("process-step-5");
+    const mark = window.innerHeight * 0.42;
+    const current = document.querySelector("[data-progress-dot][aria-current='step']");
+    return {
+      top: el ? el.getBoundingClientRect().top : null,
+      mark,
+      current: current ? current.getAttribute("data-progress-dot") : null,
+      label: document.querySelector("[data-progress-meta]")?.textContent?.replace(/\s+/g, " ").trim() || "",
+      title: document.querySelector("[data-progress-title]")?.textContent?.replace(/\s+/g, " ").trim() || "",
+    };
+  });
+  assert(aligned.current === "4", `step 5 button is aria-current (got ${aligned.current})`);
+  assert(
+    aligned.top != null && Math.abs(aligned.top - aligned.mark) <= 24,
+    `step 5 lands on the activation line (top ${aligned.top?.toFixed(1)} vs ${aligned.mark.toFixed(1)})`,
+  );
+  assert(aligned.label.includes("5") && aligned.label.includes("8"), `step 5 status is Step 5 of 8 (got ${aligned.label})`);
+  assert(aligned.title.toLowerCase().includes("peer review"), `step 5 nav title shown (got ${aligned.title})`);
 
   await page.locator('.lang-switch a[data-lang="cs"]').click();
   await page.waitForURL(/\/cs\//);
@@ -218,12 +234,10 @@ async function testProcessStickyFit(browser) {
         const art = document.querySelector("[data-process-art]");
         const slot = document.querySelector(".process-story-art-slot");
         const stepArt = document.querySelector(".process-step-art");
-        if (!panel || !heading || !intro) {
+        if (!panel || !heading) {
           return { missing: true };
         }
         const panelRect = panel.getBoundingClientRect();
-        const headingRect = heading.getBoundingClientRect();
-        const introRect = intro.getBoundingClientRect();
         const dotRect = lastDot ? lastDot.getBoundingClientRect() : null;
         const artRect = art ? art.getBoundingClientRect() : null;
         const slotCs = slot ? getComputedStyle(slot) : null;
@@ -242,8 +256,7 @@ async function testProcessStickyFit(browser) {
           bottom: panelRect.bottom,
           viewW: window.innerWidth,
           viewH: window.innerHeight,
-          introAlign: Math.abs(headingRect.left - introRect.left),
-          introBelow: introRect.top >= headingRect.bottom - 2,
+          hasIntro: Boolean(intro),
           dotBottom: dotRect ? dotRect.bottom : null,
           dotTop: dotRect ? dotRect.top : null,
           artDisplay: artCs ? artCs.display : "none",
@@ -279,11 +292,10 @@ async function testProcessStickyFit(browser) {
         if (fit.dotBottom != null) {
           assert(
             fit.dotBottom <= fit.viewH + 2 && fit.dotTop >= -1,
-            `${lang} ${vp.name} last process dot in viewport (top ${fit.dotTop.toFixed(1)}, bottom ${fit.dotBottom.toFixed(1)})`,
+            `${lang} ${vp.name} last process step button in viewport (top ${fit.dotTop.toFixed(1)}, bottom ${fit.dotBottom.toFixed(1)})`,
           );
         }
-        assert(fit.introBelow, `${lang} ${vp.name} process intro sits under the heading`);
-        assert(fit.introAlign <= 8, `${lang} ${vp.name} process intro is full panel width (dx ${fit.introAlign.toFixed(1)})`);
+        assert(!fit.hasIntro, `${lang} ${vp.name} process heading has no intro subtitle`);
       } else {
         assert(
           fit.position === "static" || fit.position === "relative",
@@ -881,7 +893,7 @@ async function testProcessCopy(browser) {
   const expected = {
     en: {
       heading: "From your files to a finished, consistent translation.",
-      intro: "Step 5 only when you need it",
+      stepOf: "Step 1 of 8",
       step2: "Terminology and reference",
       step3chip: "Bilingual file",
       step5: "Peer review or comprehensive LQA",
@@ -890,7 +902,7 @@ async function testProcessCopy(browser) {
     },
     cs: {
       heading: "Od vašich souborů k",
-      intro: "Krok 5 jen tehdy, když ho potřebujete",
+      stepOf: "Krok 1 z",
       step2: "Terminologie a",
       step3chip: "Bilingální soubor",
       step5: "Revize druhým lingvistou",
@@ -899,7 +911,7 @@ async function testProcessCopy(browser) {
     },
     ru: {
       heading: "готового и",
-      intro: "Шаг 5",
+      stepOf: "Шаг 1 из",
       step2: "Терминология и",
       step3chip: "Двуязычный файл",
       step5: "Редактура вторым лингвистом",
@@ -915,9 +927,13 @@ async function testProcessCopy(browser) {
     const copy = expected[lang];
     const visible = (locator) => locator.evaluate((el) => (el.innerText || "").replace(/\s+/g, " ").trim());
     const heading = await visible(page.locator("#process-title"));
-    const intro = await visible(page.locator(".process-heading h2 + p"));
+    const stepOf = await visible(page.locator("[data-progress-meta]"));
+    const stepTitle = await visible(page.locator("[data-progress-title]"));
     assert(heading.includes(copy.heading), `${lang} process heading updated (got ${heading})`);
-    assert(intro.includes(copy.intro), `${lang} process intro mentions only step 5 (got ${intro})`);
+    assert((await page.locator(".process-heading h2 + p").count()) === 0, `${lang} process heading has no intro subtitle`);
+    assert(stepOf.includes(copy.stepOf), `${lang} process status is Step 1 of 8 (got ${stepOf})`);
+    assert(stepTitle.length > 2, `${lang} process status shows the active step title (got ${stepTitle})`);
+    assert((await page.locator("[data-progress-num]").count()) === 0, `${lang} process nav has no oversized step number`);
     assert((await visible(page.locator("#process-step-2 h3"))).includes(copy.step2), `${lang} step 2 title`);
     assert(
       (await visible(page.locator("#process-step-3 .process-chip"))).includes(copy.step3chip),
@@ -928,7 +944,11 @@ async function testProcessCopy(browser) {
     assert((await visible(page.locator("#process-step-6 h3"))).includes(copy.step6), `${lang} step 6 title`);
     assert((await page.locator("#process-step-6 .process-tag").count()) === 0, `${lang} step 6 is not optional`);
     assert((await visible(page.locator("#process-step-8 h3"))).includes(copy.step8), `${lang} step 8 title`);
-    assert((await page.locator(".format-list [data-term-trigger]").count()) === 8, `${lang} has 8 format term badges`);
+    assert((await page.locator("#process-step-1 h3 [data-term-trigger]").count()) === 0, `${lang} step 1 title has no term popover`);
+    assert((await page.locator("#process-step-1 .process-chip [data-term-trigger]").count()) === 1, `${lang} step 1 chip has one popover`);
+    assert((await page.locator("#process-step-8 .process-chip [data-term-trigger]").count()) === 1, `${lang} step 8 chip is a single popover`);
+    assert((await page.locator(".format-list [data-term-trigger]").count()) === 0, `${lang} format badges are not term popovers`);
+    assert((await page.locator("[data-format-badge]").count()) === 8, `${lang} has 8 format selector badges`);
     await context.close();
   }
 }
@@ -945,13 +965,32 @@ function popoverInViewport(box) {
   );
 }
 
-async function measureOpenPopover(page) {
-  return page.evaluate(() => {
-    const pop = document.querySelector(".term-popover.is-open, .term-popover:not([hidden])");
-    if (!pop || pop.hidden) {
+async function measureOpenPopover(page, trigger) {
+  return page.evaluate((el) => {
+    const pop = document.querySelector(".term-popover.is-open");
+    if (!pop) {
+      return null;
+    }
+    const cs = getComputedStyle(pop);
+    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) {
       return null;
     }
     const rect = pop.getBoundingClientRect();
+    const tr = el ? el.getBoundingClientRect() : null;
+    const dx = tr
+      ? rect.right < tr.left
+        ? tr.left - rect.right
+        : rect.left > tr.right
+          ? rect.left - tr.right
+          : 0
+      : 0;
+    const dy = tr
+      ? rect.bottom < tr.top
+        ? tr.top - rect.bottom
+        : rect.top > tr.bottom
+          ? rect.top - tr.bottom
+          : 0
+      : 0;
     return {
       width: rect.width,
       height: rect.height,
@@ -961,9 +1000,11 @@ async function measureOpenPopover(page) {
       right: rect.right,
       viewW: window.innerWidth,
       viewH: window.innerHeight,
-      text: (pop.textContent || "").trim(),
+      text: (pop.textContent || "").replace(/\s+/g, " ").trim(),
+      weight: getComputedStyle(pop).fontWeight,
+      gap: Math.max(dx, dy),
     };
-  });
+  }, trigger || null);
 }
 
 async function testTermPopovers(browser) {
@@ -987,11 +1028,13 @@ async function testTermPopovers(browser) {
       assert((await page.locator("[data-term-trigger]").count()) >= 8, `${label} has term triggers`);
       await trigger.scrollIntoViewIfNeeded();
 
+      const triggerHandle = await trigger.elementHandle();
       await trigger.hover();
       await page.waitForTimeout(160);
-      let box = await measureOpenPopover(page);
+      let box = await measureOpenPopover(page, triggerHandle);
       assert(popoverInViewport(box), `${label} hover popover in viewport (${box ? `${box.width.toFixed(0)}×${box.height.toFixed(0)}` : "none"})`);
       assert(box.text.length > 20, `${label} hover popover has a definition`);
+      assert(box.gap <= 16, `${label} hover popover is within 16px of its trigger (gap ${box.gap.toFixed(1)})`);
 
       await page.keyboard.press("Escape");
       await page.waitForTimeout(60);
@@ -1000,13 +1043,14 @@ async function testTermPopovers(browser) {
 
       await trigger.focus();
       await page.waitForTimeout(80);
-      box = await measureOpenPopover(page);
+      box = await measureOpenPopover(page, triggerHandle);
       assert(popoverInViewport(box), `${label} focus popover in viewport`);
+      assert(box.gap <= 16, `${label} focus popover is within 16px of its trigger (gap ${box.gap.toFixed(1)})`);
 
       await page.keyboard.press("Escape");
       await trigger.click();
       await page.waitForTimeout(80);
-      box = await measureOpenPopover(page);
+      box = await measureOpenPopover(page, triggerHandle);
       assert(popoverInViewport(box), `${label} tap/click popover in viewport`);
 
       await page.locator("#process-title").click({ position: { x: 4, y: 4 } });
@@ -1014,23 +1058,274 @@ async function testTermPopovers(browser) {
       box = await measureOpenPopover(page);
       assert(!box, `${label} outside click closes the popover`);
 
-      const format = page.locator('.format-list [data-term="docx"]');
-      await format.evaluate((el) => {
-        el.scrollIntoView({ block: "center", inline: "nearest" });
-        el.click();
-      });
+      const chip = page.locator("#process-step-1 .process-chip [data-term-trigger]");
+      await chip.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      const chipHandle = await chip.elementHandle();
+      await chip.evaluate((el) => el.click());
       await page.waitForTimeout(120);
-      box = await measureOpenPopover(page);
-      assert(popoverInViewport(box), `${label} DOCX format badge popover in viewport`);
+      box = await measureOpenPopover(page, chipHandle);
+      assert(popoverInViewport(box), `${label} Quote chip popover in viewport`);
+      assert(box && box.gap <= 16, `${label} Quote chip popover is within 16px of the chip`);
       if (box && lang === "en") {
+        assert(box.text.toLowerCase().includes("fixed price"), `${label} Quote chip explains the deliverable`);
+        assert(box.text.startsWith("Quote:"), `${label} Quote chip names the deliverable (got ${box.text})`);
+      }
+      if (box) {
+        assert(box.weight !== "bold" && Number.parseInt(box.weight, 10) <= 500, `${label} popover text is normal weight (got ${box.weight})`);
+      }
+
+      if (lang === "en") {
+        const trados = page.locator('.card-lg [data-term="cat"]').filter({ hasText: "Trados Studio" }).first();
+        await trados.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        const tradosHandle = await trados.elementHandle();
+        await trados.hover();
+        await page.waitForTimeout(180);
+        box = await measureOpenPopover(page, tradosHandle);
+        assert(popoverInViewport(box), `${label} Trados Studio popover in viewport`);
+        assert(box && box.gap <= 16, `${label} Trados Studio popover is next to its trigger (gap ${box ? box.gap.toFixed(1) : "none"})`);
         assert(
-          box.text.toLowerCase().includes("word"),
-          `${label} DOCX definition mentions Word`,
+          box && /^Trados Studio:/i.test(box.text) && /CAT tool I use by default/i.test(box.text),
+          `${label} Trados Studio popover names the pointed-at term (got ${box && box.text})`,
         );
+
+        const lqa = page.locator('h3 [data-term="lqa"]').first();
+        await lqa.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        const lqaHandle = await lqa.elementHandle();
+        await lqa.hover();
+        await page.waitForTimeout(180);
+        box = await measureOpenPopover(page, lqaHandle);
+        assert(popoverInViewport(box), `${label} LQA heading popover is visible`);
+        assert(box && box.gap <= 16, `${label} LQA heading popover is next to its trigger (gap ${box ? box.gap.toFixed(1) : "none"})`);
+        assert(box && /LQA/i.test(box.text), `${label} LQA popover names LQA (got ${box && box.text})`);
       }
 
       await context.close();
     }
+  }
+}
+
+async function testAllTermTriggers(browser) {
+  const viewports = [
+    { name: "1920x1080", width: 1920, height: 1080 },
+    { name: "390x844", width: 390, height: 844 },
+  ];
+
+  for (const lang of ["en", "cs", "ru"]) {
+    for (const vp of viewports) {
+      const label = `${lang} ${vp.name}`;
+      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const page = await context.newPage();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`${BASE}/${lang}/`, { waitUntil: "networkidle" });
+
+      const count = await page.locator("[data-term-trigger]").count();
+      assert(count >= 8, `${label} has term triggers (got ${count})`);
+      let checked = 0;
+
+      for (let index = 0; index < count; index += 1) {
+        const trigger = page.locator("[data-term-trigger]").nth(index);
+        const visible = await trigger.evaluate((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) {
+            return false;
+          }
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) {
+            return false;
+          }
+          return !el.closest("[hidden]");
+        });
+        if (!visible) {
+          continue;
+        }
+
+        await trigger.evaluate((el) => el.scrollIntoView({ block: "center", inline: "nearest" }));
+        await page.waitForTimeout(40);
+        const handle = await trigger.elementHandle();
+        const name = (await trigger.innerText()).replace(/\s+/g, " ").trim() || `#${index}`;
+
+        await trigger.hover();
+        await page.waitForTimeout(180);
+        let box = await measureOpenPopover(page, handle);
+        assert(popoverInViewport(box), `${label} hover “${name}” popover in viewport`);
+        assert(box && box.gap <= 16, `${label} hover “${name}” within 16px of trigger (gap ${box ? box.gap.toFixed(1) : "none"})`);
+        assert(box && box.text.length > 12, `${label} hover “${name}” has explanation`);
+
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(40);
+
+        await trigger.focus();
+        await page.waitForTimeout(80);
+        box = await measureOpenPopover(page, handle);
+        assert(popoverInViewport(box), `${label} focus “${name}” popover in viewport`);
+        assert(box && box.gap <= 16, `${label} focus “${name}” within 16px of trigger (gap ${box ? box.gap.toFixed(1) : "none"})`);
+
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(40);
+        checked += 1;
+      }
+
+      assert(checked >= 8, `${label} opened ${checked} visible term triggers`);
+      await context.close();
+    }
+  }
+}
+
+async function testFormatPicker(browser) {
+  for (const lang of ["en", "cs", "ru"]) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${BASE}/${lang}/`, { waitUntil: "networkidle" });
+    const picker = page.locator("[data-format-picker]");
+    await picker.scrollIntoViewIfNeeded();
+    assert((await page.locator("[data-format-badge]").count()) === 8, `${lang} format picker has 8 badges`);
+    const before = await page.evaluate(() => {
+      const copy = document.querySelector("[data-format-copy]");
+      const def = document.querySelector("[data-format-default]");
+      return {
+        height: copy ? copy.getBoundingClientRect().height : 0,
+        defaultOn: def ? def.classList.contains("is-on") : false,
+        defaultText: (def?.innerText || "").replace(/\s+/g, " ").trim(),
+      };
+    });
+    assert(before.defaultOn, `${lang} format card shows the default line`);
+    assert(before.height > 20, `${lang} format description area has height`);
+
+    const docx = page.locator('[data-format-badge="docx"]');
+    await docx.hover();
+    await page.waitForTimeout(80);
+    const hovered = await page.evaluate(() => {
+      const copy = document.querySelector("[data-format-copy]");
+      const item = document.querySelector('[data-format-item="docx"]');
+      return {
+        height: copy ? copy.getBoundingClientRect().height : 0,
+        on: item ? item.classList.contains("is-on") : false,
+        text: (item?.innerText || "").replace(/\s+/g, " ").trim(),
+        pressed: document.querySelector('[data-format-badge="docx"]')?.getAttribute("aria-pressed"),
+      };
+    });
+    assert(hovered.on, `${lang} hovering DOCX shows its description`);
+    assert(Math.abs(hovered.height - before.height) <= 2, `${lang} format card height stays put on hover (${before.height} → ${hovered.height})`);
+    if (lang === "en") {
+      assert(hovered.text.toLowerCase().includes("word"), `${lang} DOCX description mentions Word`);
+    }
+    assert(hovered.pressed === "false", `${lang} hover does not pin the badge`);
+
+    await docx.click();
+    await page.waitForTimeout(60);
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(80);
+    const pinned = await page.evaluate(() => {
+      const item = document.querySelector('[data-format-item="docx"]');
+      const def = document.querySelector("[data-format-default]");
+      return {
+        on: item ? item.classList.contains("is-on") : false,
+        defaultOn: def ? def.classList.contains("is-on") : false,
+        pressed: document.querySelector('[data-format-badge="docx"]')?.getAttribute("aria-pressed"),
+      };
+    });
+    assert(pinned.on && !pinned.defaultOn, `${lang} click pins the DOCX description`);
+    assert(pinned.pressed === "true", `${lang} pinned DOCX has aria-pressed`);
+
+    await page.locator('[data-format-badge="pdf"]').focus();
+    await page.keyboard.press("ArrowRight");
+    const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-format-badge"));
+    assert(focused === "xml", `${lang} arrow keys move between format badges (got ${focused})`);
+    await context.close();
+  }
+}
+
+async function testProcessScrollStory(browser) {
+  const viewports = [
+    { name: "1920x1080", width: 1920, height: 1080 },
+    { name: "1366x768", width: 1366, height: 768 },
+    { name: "1024x768", width: 1024, height: 768 },
+  ];
+
+  for (const vp of viewports) {
+    const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    const page = await context.newPage();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+    await openNavIfNeeded(page);
+    await page.locator('.site-nav a[data-nav-section="process"]').click();
+    await waitForScrollSettle(page);
+
+    const titles = [
+      "Request & quote",
+      "Terminology and reference",
+      "Translation",
+      "Quality check",
+      "Peer review / LQA",
+      "Final format & layout",
+      "Delivery",
+      "Feedback & corrections",
+    ];
+
+    const start = await page.evaluate(() => {
+      const step = document.querySelector("[data-story-step]");
+      const panel = document.querySelector(".process-story-sticky");
+      const currentBtn = document.querySelector("[data-progress-dot][aria-current='step']");
+      const meta = document.querySelector("[data-progress-meta]")?.textContent?.replace(/\s+/g, " ").trim();
+      const title = document.querySelector("[data-progress-title]")?.textContent?.replace(/\s+/g, " ").trim();
+      const btn = document.querySelector("[data-progress-dot]");
+      const btnCs = btn ? getComputedStyle(btn) : null;
+      return {
+        current: step?.classList.contains("is-current"),
+        sticky: panel ? getComputedStyle(panel).position : "",
+        meta,
+        title,
+        currentIndex: currentBtn ? currentBtn.getAttribute("data-progress-dot") : null,
+        hasBigNum: Boolean(document.querySelector("[data-progress-num]")),
+        btnHeight: btn ? btn.getBoundingClientRect().height : 0,
+        btnFont: btnCs ? btnCs.fontFamily : "",
+      };
+    });
+    assert(start.current, `${vp.name} step 1 is active at the start of #process`);
+    assert(!start.hasBigNum, `${vp.name} oversized step number is gone`);
+    assert(start.meta === "Step 1 of 8", `${vp.name} status is Step 1 of 8 (got ${start.meta})`);
+    assert(start.title === titles[0], `${vp.name} status title is ${titles[0]} (got ${start.title})`);
+    assert(start.currentIndex === "0", `${vp.name} first step button has aria-current`);
+    assert(start.btnHeight >= 36, `${vp.name} step buttons are at least 36px tall (got ${start.btnHeight.toFixed(1)})`);
+    assert(!/mono/i.test(start.btnFont), `${vp.name} step buttons use a proportional font (got ${start.btnFont})`);
+
+    for (let index = 0; index < 8; index += 1) {
+      await page.evaluate((i) => {
+        const step = document.querySelectorAll("[data-story-step]")[i];
+        const mark = window.innerHeight * 0.42;
+        const y = window.scrollY + step.getBoundingClientRect().top - mark + 2;
+        window.scrollTo(0, Math.max(0, y));
+      }, index);
+      await waitForScrollSettle(page);
+      const state = await page.evaluate((i) => {
+        const steps = [...document.querySelectorAll("[data-story-step]")];
+        const panel = document.querySelector(".process-story-sticky");
+        const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-offset")) || 72;
+        const panelRect = panel.getBoundingClientRect();
+        const current = steps.findIndex((step) => step.classList.contains("is-current"));
+        const currentBtn = document.querySelector("[data-progress-dot][aria-current='step']");
+        const meta = document.querySelector("[data-progress-meta]")?.textContent?.replace(/\s+/g, " ").trim() || "";
+        const title = document.querySelector("[data-progress-title]")?.textContent?.replace(/\s+/g, " ").trim() || "";
+        return {
+          current,
+          sticky: panel ? getComputedStyle(panel).position : "",
+          pinned: panelRect.top >= header - 4,
+          meta,
+          title,
+          currentIndex: currentBtn ? currentBtn.getAttribute("data-progress-dot") : null,
+        };
+      }, index);
+      const n = String(index + 1);
+      assert(state.current === index, `${vp.name} step ${n} becomes active in order (got ${state.current + 1})`);
+      assert(state.sticky === "sticky", `${vp.name} panel CSS is sticky at step ${n}`);
+      assert(state.pinned, `${vp.name} sticky panel stays pinned at step ${n}`);
+      assert(state.meta === `Step ${n} of 8`, `${vp.name} status is Step ${n} of 8 (got ${state.meta})`);
+      assert(state.title === titles[index], `${vp.name} status title is ${titles[index]} (got ${state.title})`);
+      assert(state.currentIndex === String(index), `${vp.name} step ${n} button has aria-current`);
+    }
+
+    await context.close();
   }
 }
 
@@ -1041,7 +1336,10 @@ try {
   await testProcessSteps(browser);
   await testProcessStickyFit(browser);
   await testProcessCopy(browser);
+  await testProcessScrollStory(browser);
+  await testFormatPicker(browser);
   await testTermPopovers(browser);
+  await testAllTermTriggers(browser);
   await testWorkTabs(browser);
   await testWorkLayout(browser);
   await testSpecLinks(browser);

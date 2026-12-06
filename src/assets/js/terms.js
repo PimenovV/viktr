@@ -1,12 +1,18 @@
 (function () {
   const MARGIN = 8;
   const OPEN_DELAY = 80;
-  const CLOSE_DELAY = 140;
+  const CLOSE_DELAY = 160;
 
   const triggers = [...document.querySelectorAll("[data-term-trigger]")];
   if (!triggers.length) {
     return;
   }
+
+  const canPopover = (el) => typeof el.showPopover === "function" && el.hasAttribute("popover");
+
+  const layer = document.createElement("div");
+  layer.id = "term-layer";
+  document.body.appendChild(layer);
 
   let openTimer = 0;
   let closeTimer = 0;
@@ -17,25 +23,78 @@
     return id ? document.getElementById(id) : null;
   }
 
+  function isShown(popover) {
+    if (!popover) {
+      return false;
+    }
+    if (popover.matches && popover.matches(":popover-open")) {
+      return true;
+    }
+    return popover.classList.contains("is-open") && !popover.hidden;
+  }
+
+  function showPopover(popover) {
+    if (popover.parentElement !== layer) {
+      layer.appendChild(popover);
+    }
+    popover.hidden = false;
+    popover.classList.add("is-open");
+    if (canPopover(popover)) {
+      try {
+        if (!popover.matches(":popover-open")) {
+          popover.showPopover();
+        }
+      } catch {
+        // already open
+      }
+    }
+  }
+
+  function hidePopover(popover) {
+    popover.classList.remove("is-open");
+    if (canPopover(popover)) {
+      try {
+        if (popover.matches(":popover-open")) {
+          popover.hidePopover();
+        }
+      } catch {
+        // already closed
+      }
+    } else {
+      popover.hidden = true;
+    }
+  }
+
   function place(trigger, popover) {
+    const tr = trigger.getBoundingClientRect();
     popover.style.position = "fixed";
+    popover.style.inset = "auto";
+    popover.style.margin = "0";
     popover.style.left = "0px";
     popover.style.top = "0px";
-    const tr = trigger.getBoundingClientRect();
     const pr = popover.getBoundingClientRect();
-    let top = tr.bottom + MARGIN;
-    let left = tr.left + tr.width / 2 - pr.width / 2;
-    if (top + pr.height > window.innerHeight - MARGIN) {
-      top = tr.top - pr.height - MARGIN;
+    const width = Math.min(pr.width, window.innerWidth - MARGIN * 2);
+    const height = pr.height;
+    const spaceBelow = window.innerHeight - tr.bottom - MARGIN;
+    const spaceAbove = tr.top - MARGIN;
+    let top;
+    if (height <= spaceBelow || spaceBelow >= spaceAbove) {
+      top = tr.bottom + MARGIN;
+      if (top + height > window.innerHeight - MARGIN) {
+        top = Math.max(MARGIN, window.innerHeight - MARGIN - height);
+      }
+    } else {
+      top = tr.top - height - MARGIN;
+      if (top < MARGIN) {
+        top = MARGIN;
+      }
     }
-    if (top < MARGIN) {
-      top = MARGIN;
-    }
+    let left = tr.left + tr.width / 2 - width / 2;
     if (left < MARGIN) {
       left = MARGIN;
     }
-    if (left + pr.width > window.innerWidth - MARGIN) {
-      left = Math.max(MARGIN, window.innerWidth - pr.width - MARGIN);
+    if (left + width > window.innerWidth - MARGIN) {
+      left = Math.max(MARGIN, window.innerWidth - width - MARGIN);
     }
     popover.style.top = `${Math.round(top)}px`;
     popover.style.left = `${Math.round(left)}px`;
@@ -51,8 +110,7 @@
     const popover = popoverFor(current);
     current.setAttribute("aria-expanded", "false");
     if (popover) {
-      popover.hidden = true;
-      popover.classList.remove("is-open");
+      hidePopover(popover);
     }
     if (active === current) {
       active = null;
@@ -76,9 +134,13 @@
       close(active);
     }
     trigger.setAttribute("aria-expanded", "true");
-    popover.hidden = false;
-    popover.classList.add("is-open");
+    showPopover(popover);
     place(trigger, popover);
+    requestAnimationFrame(() => {
+      if (active === trigger) {
+        place(trigger, popover);
+      }
+    });
     active = trigger;
   }
 
@@ -94,12 +156,49 @@
     closeTimer = window.setTimeout(() => close(trigger), CLOSE_DELAY);
   }
 
+  function relatedIsPopover(event, popover) {
+    const to = event.relatedTarget;
+    return Boolean(to && popover && (popover === to || popover.contains(to)));
+  }
+
+  function relatedIsTrigger(event, trigger) {
+    const to = event.relatedTarget;
+    return Boolean(to && trigger && (trigger === to || trigger.contains(to)));
+  }
+
+  function reposition() {
+    if (!active) {
+      return;
+    }
+    const popover = popoverFor(active);
+    if (popover && isShown(popover)) {
+      place(active, popover);
+    }
+  }
+
   triggers.forEach((trigger) => {
     const popover = popoverFor(trigger);
+    if (popover) {
+      layer.appendChild(popover);
+      if (!canPopover(popover)) {
+        popover.hidden = true;
+      }
+    }
     trigger.addEventListener("mouseenter", () => scheduleOpen(trigger));
-    trigger.addEventListener("mouseleave", () => scheduleClose(trigger));
+    trigger.addEventListener("mouseleave", (event) => {
+      if (relatedIsPopover(event, popover)) {
+        window.clearTimeout(closeTimer);
+        return;
+      }
+      scheduleClose(trigger);
+    });
     trigger.addEventListener("focus", () => open(trigger));
-    trigger.addEventListener("blur", () => scheduleClose(trigger));
+    trigger.addEventListener("blur", (event) => {
+      if (relatedIsPopover(event, popover)) {
+        return;
+      }
+      scheduleClose(trigger);
+    });
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -113,7 +212,12 @@
       popover.addEventListener("mouseenter", () => {
         window.clearTimeout(closeTimer);
       });
-      popover.addEventListener("mouseleave", () => scheduleClose(trigger));
+      popover.addEventListener("mouseleave", (event) => {
+        if (relatedIsTrigger(event, trigger)) {
+          return;
+        }
+        scheduleClose(trigger);
+      });
     }
   });
 
@@ -134,18 +238,10 @@
     }
   });
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (active) {
-        const popover = popoverFor(active);
-        if (popover && !popover.hidden) {
-          place(active, popover);
-        }
-      }
-    },
-    { passive: true },
-  );
-
-  window.addEventListener("resize", closeAll);
+  window.addEventListener("scroll", reposition, true);
+  window.addEventListener("resize", reposition);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", reposition);
+    window.visualViewport.addEventListener("scroll", reposition);
+  }
 })();

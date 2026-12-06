@@ -87,9 +87,16 @@ html[data-theme="indigo"] {
     background: rgba(62, 224, 196, 0.08);
   }
 
-  html:not([data-theme]) .format-list .term-trigger,
-  html[data-theme="indigo"] .format-list .term-trigger {
+  html:not([data-theme]) .format-badge,
+  html[data-theme="indigo"] .format-badge {
     background: rgba(16, 22, 28, 0.7);
+  }
+
+  html:not([data-theme]) .format-badge.is-active,
+  html:not([data-theme]) .format-badge[aria-pressed="true"],
+  html[data-theme="indigo"] .format-badge.is-active,
+  html[data-theme="indigo"] .format-badge[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent) 16%, #10161c);
   }
 
   html:not([data-theme]) .header-tools,

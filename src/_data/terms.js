@@ -9,9 +9,9 @@ const terms = {
       ru: ["Расчёт", "расчёт"],
     },
     definition: {
-      en: "A fixed price and delivery date for your files before work starts.",
-      cs: "Pevná cena a\u00a0termín dodání vašich souborů ještě před začátkem práce.",
-      ru: "Фиксированная цена и\u00a0срок сдачи ваших файлов до начала работы.",
+      en: "A fixed price and delivery date for your files, confirmed before work starts.",
+      cs: "Pevná cena a\u00a0termín dodání vašich souborů, potvrzené ještě před začátkem práce.",
+      ru: "Фиксированная цена и\u00a0срок сдачи ваших файлов, подтверждённые до начала работы.",
     },
   },
   tm: {
@@ -48,9 +48,9 @@ const terms = {
       ru: ["глоссарии", "глоссарий", "Глоссарий"],
     },
     definition: {
-      en: "A list of your key terms and how they should be translated, so wording stays consistent.",
-      cs: "Seznam klíčových termínů a\u00a0jejich překladu, aby se názvy v\u00a0textu neměnily.",
-      ru: "Список ключевых терминов и\u00a0их перевода, чтобы названия в\u00a0тексте не менялись.",
+      en: "Approved terms in both languages, agreed with you and used throughout the job.",
+      cs: "Schválené termíny v\u00a0obou jazycích, odsouhlasené s\u00a0vámi a\u00a0používané v\u00a0celé zakázce.",
+      ru: "Утверждённые термины на обоих языках, согласованные с\u00a0вами и\u00a0используемые во всём заказе.",
     },
   },
   cat: {
@@ -71,9 +71,14 @@ const terms = {
       ],
     },
     definition: {
-      en: "Computer-assisted translation software (e.g. Trados Studio) that keeps TM, termbase and file formatting in one place. Not machine translation.",
-      cs: "Software pro počítačem podporovaný překlad (např. Trados Studio), který drží TM, terminologickou databázi i\u00a0formátování souboru na jednom místě. Není to strojový překlad.",
-      ru: "Программа автоматизированного перевода (например Trados Studio), в\u00a0которой рядом хранятся TM, терминобаза и\u00a0форматирование файла. Это не машинный перевод.",
+      en: "Computer-assisted translation software that keeps TM, termbase and file formatting in one place. Not machine translation.",
+      cs: "Software pro počítačem podporovaný překlad, který drží TM, terminologickou databázi i\u00a0formátování souboru na jednom místě. Není to strojový překlad.",
+      ru: "Программа автоматизированного перевода, в\u00a0которой рядом хранятся TM, терминобаза и\u00a0форматирование файла. Это не машинный перевод.",
+    },
+    leads: {
+      en: { "Trados Studio": "the CAT tool I use by default." },
+      cs: { "Trados Studio": "CAT nástroj, který používám standardně." },
+      ru: { "Trados Studio": "CAT-инструмент, которым я пользуюсь по умолчанию." },
     },
   },
   qa: {
@@ -84,9 +89,9 @@ const terms = {
       ru: ["QA-проверки", "QA-проверк", "QA"],
     },
     definition: {
-      en: "Quality assurance: proofreading against the source plus automated checks of terms, numbers, tags and consistency before delivery.",
-      cs: "Kontrola kvality (QA): korektura proti zdroji a\u00a0automatické kontroly termínů, čísel, tagů a\u00a0konzistence před odevzdáním.",
-      ru: "Контроль качества (QA): вычитка по оригиналу плюс автоматические проверки терминов, чисел, тегов и\u00a0единообразия до сдачи.",
+      en: "A list of automated check results (terms, numbers, tags, consistency) and how each was resolved.",
+      cs: "Seznam výsledků automatických kontrol (termíny, čísla, tagy, konzistence) a\u00a0jak se každá položka vyřešila.",
+      ru: "Список результатов автоматических проверок (термины, числа, теги, единообразие) и\u00a0как была снята каждая из них.",
     },
   },
   lqa: {
@@ -227,9 +232,49 @@ const terms = {
       ru: ["двуязычный файл", "Двуязычный файл", "Двуязычные"],
     },
     definition: {
-      en: "A file with the source and translated text side by side, segment by segment (e.g. SDLXLIFF or XLIFF), for review or import into your own tools.",
-      cs: `Soubor se zdrojovým a${nbsp}přeloženým textem vedle sebe, segment po segmentu (např. SDLXLIFF nebo XLIFF), k${nbsp}revizi nebo importu do vašich nástrojů.`,
-      ru: `Файл с${nbsp}исходным и${nbsp}переведённым текстом рядом, сегмент за сегментом (например SDLXLIFF или XLIFF), для проверки или импорта в${nbsp}ваши инструменты.`,
+      en: "Source and translation side by side, segment by segment (e.g. SDLXLIFF/XLIFF), for review or import into your tools.",
+      cs: `Zdroj a${nbsp}překlad vedle sebe, segment po segmentu (např. SDLXLIFF/XLIFF), k${nbsp}revizi nebo importu do vašich nástrojů.`,
+      ru: `Оригинал и${nbsp}перевод рядом, сегмент за сегментом (например SDLXLIFF/XLIFF), для проверки или импорта в${nbsp}ваши инструменты.`,
+    },
+  },
+  "review-lqa": {
+    auto: false,
+    title: { en: "Review notes or LQA score", cs: "Poznámky z\u00a0revize nebo skóre LQA", ru: "Замечания редактора или оценка LQA" },
+    aliases: { en: [], cs: [], ru: [] },
+    definition: {
+      en: "Reviewer's corrections and comments, or a scored LQA report with error categories (DQF-MQM).",
+      cs: "Opravy a\u00a0komentáře recenzenta, nebo bodovaná zpráva LQA s\u00a0kategoriemi chyb (DQF-MQM).",
+      ru: "Правки и\u00a0комментарии редактора или балльный отчёт LQA с\u00a0категориями ошибок (DQF-MQM).",
+    },
+  },
+  "formatted-files": {
+    auto: false,
+    title: { en: "Formatted final files", cs: "Hotové formátované soubory", ru: "Готовые свёрстанные файлы" },
+    aliases: { en: [], cs: [], ru: [] },
+    definition: {
+      en: "The translation in the original format (Word, Excel, InDesign, PDF…), laid out and ready to use.",
+      cs: "Překlad v\u00a0původním formátu (Word, Excel, InDesign, PDF…), vysázený a\u00a0připravený k\u00a0použití.",
+      ru: "Перевод в\u00a0исходном формате (Word, Excel, InDesign, PDF…), свёрстанный и\u00a0готовый к\u00a0использованию.",
+    },
+  },
+  "files-tm": {
+    auto: false,
+    title: { en: "Final files + updated TM", cs: "Finální soubory + aktualizovaná TM", ru: "Итоговые файлы + обновлённая TM" },
+    aliases: { en: [], cs: [], ru: [] },
+    definition: {
+      en: "Your finished files plus the translation memory updated with this job, for consistency and lower cost next time.",
+      cs: "Hotové soubory plus překladová paměť aktualizovaná o\u00a0tuto zakázku, pro jednotnost a\u00a0nižší cenu příště.",
+      ru: "Готовые файлы плюс память переводов, обновлённая этим заказом, для единообразия и\u00a0меньшей цены в\u00a0следующий раз.",
+    },
+  },
+  "corrected-pack": {
+    auto: false,
+    title: { en: "Corrected files, TM and TB", cs: "Opravené soubory, TM a\u00a0TB", ru: "Исправленные файлы, TM и\u00a0TB" },
+    aliases: { en: [], cs: [], ru: [] },
+    definition: {
+      en: "After your feedback: updated bilingual file, final files, translation memory and termbase, all in sync.",
+      cs: "Po vaší zpětné vazbě: aktualizovaný bilingální soubor, finální soubory, překladová paměť a\u00a0terminologická databáze, vše v\u00a0souladu.",
+      ru: "После вашей обратной связи: обновлённые двуязычный файл, итоговые файлы, память переводов и\u00a0терминобаза, всё согласовано.",
     },
   },
   docx: {

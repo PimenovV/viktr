@@ -158,40 +158,67 @@
   </svg>
 {% endmacro %}
 
+{% set processChipSkip = [
+  "quote",
+  "glossary",
+  "bilingual",
+  "qa",
+  "lqa",
+  "dqf-mqm",
+  "tm",
+  "tb",
+  "dtp",
+  "peer-review",
+  "review",
+  "proofreading",
+  "review-lqa",
+  "formatted-files",
+  "files-tm",
+  "corrected-pack"
+] %}
 <div class="process-story">
   <aside class="process-story-sticky">
     <div class="section-heading process-heading" id="process">
       <p class="kicker">{{ t.process.kicker }}</p>
-      <h2 id="process-title">{{ t.process.title | termify("process", lang) | safe }}</h2>
-      <p>{{ t.process.intro | termify("process", lang) | safe }}</p>
+      <h2 id="process-title">{{ t.process.title }}</h2>
     </div>
-    <div class="process-story-art-slot">
-      <div class="process-story-art" data-process-art aria-hidden="true">
-        {% for step in process.steps %}
-          <div class="process-art-stage{% if loop.first %} is-active{% endif %}" data-art-stage="{{ loop.index0 }}">
-            {{ docArt(step.art) }}
-          </div>
-        {% endfor %}
+    <div class="process-story-visual">
+      <div class="process-story-art-slot">
+        <div class="process-story-art" data-process-art aria-hidden="true">
+          {% for step in process.steps %}
+            <div class="process-art-stage{% if loop.first %} is-active{% endif %}" data-art-stage="{{ loop.index0 }}">
+              {{ docArt(step.art) }}
+            </div>
+          {% endfor %}
+        </div>
       </div>
+      <nav class="process-progress" data-process-progress aria-label="{{ t.process.kicker }}">
+        <p class="process-progress-status">
+          <span
+            class="process-progress-meta"
+            data-progress-meta
+            data-progress-template="{{ t.process.step_of }}"
+          >{{ t.process.step_of | replace("%current%", "1") | replace("%total%", "8") }}</span>
+          <span class="process-progress-name" data-progress-title>{{ process.steps[0].title[lang] }}</span>
+        </p>
+        <ol class="process-progress-dots">
+          {% for step in process.steps %}
+            {% set stepName = step.nav[lang] if step.nav else step.title[lang] %}
+            <li>
+              <a
+                href="#process-step-{{ loop.index }}"
+                class="process-progress-dot{% if loop.first %} is-current{% endif %}"
+                data-progress-dot="{{ loop.index0 }}"
+                data-step-title="{{ stepName }}"
+                title="{{ loop.index }}. {{ stepName }}"
+                aria-label="{{ loop.index }}. {{ stepName }}"
+                {% if loop.first %}aria-current="step"{% endif %}
+              >{{ loop.index }}</a>
+            </li>
+          {% endfor %}
+        </ol>
+      </nav>
     </div>
-    <nav class="process-progress" data-process-progress aria-label="{{ t.process.kicker }}">
-      <div class="process-progress-index">
-        <p class="process-progress-num" data-progress-num>01</p>
-        <p class="process-progress-meta" data-progress-meta>{{ t.process.progress_of | replace("%current%", "01") | replace("%total%", "08") }}</p>
-      </div>
-      <ol class="process-progress-dots">
-        {% for step in process.steps %}
-          <li>
-            <a
-              href="#process-step-{{ loop.index }}"
-              class="process-progress-dot{% if loop.first %} is-current{% endif %}"
-              data-progress-dot="{{ loop.index0 }}"
-              aria-label="{{ pad2(loop.index) }} — {{ step.nav[lang] if step.nav else step.title[lang] }}"
-            >{{ pad2(loop.index) }}</a>
-          </li>
-        {% endfor %}
-      </ol>
-    </nav>
   </aside>
   <ol class="process-story-steps" data-story-list>
     <li class="process-story-rail" aria-hidden="true">
@@ -215,14 +242,15 @@
               <span class="process-tag">{{ t.process.on_request }}</span>
             {% endif %}
           </div>
-          <h3>{{ step.title[lang] | termify("process", lang) | safe }}</h3>
-          <p>{{ step.lead[lang] | termify("process", lang) | safe }}</p>
+          <h3>{{ step.title[lang] }}</h3>
+          <p>{{ step.lead[lang] | termify("process", lang, processChipSkip) | safe }}</p>
           <p class="process-chip">
             <span>{{ t.process.you_get }}</span>
-            {{ step.deliverable[lang] | termifyAll(lang) | safe }}
+            {% term step.chip, step.deliverable[lang], lang %}
           </p>
         </div>
       </li>
     {% endfor %}
+    <li class="process-story-tail" data-story-tail aria-hidden="true"></li>
   </ol>
 </div>
