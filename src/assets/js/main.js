@@ -23,7 +23,10 @@
   const form = document.getElementById("contact-form");
   const navLinks = [...document.querySelectorAll(".site-nav a[data-nav-section]")];
   const langLinks = [...document.querySelectorAll("[data-lang-switch]")];
-  const homeSections = [...document.querySelectorAll("#hero, .section-heading[id]")];
+  const snapUnits = [...document.querySelectorAll("[data-snap-section]")];
+  const homeSections = snapUnits.length
+    ? snapUnits
+    : [...document.querySelectorAll("#hero, .section-heading[id]")];
   const NAV_SECTION_IDS = [
     "hero",
     "services",

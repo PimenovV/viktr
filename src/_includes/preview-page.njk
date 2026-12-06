@@ -82,8 +82,8 @@
     </header>
 
     <main id="content">
-      <div class="band band-hero">
-        <section class="wrap hero" id="hero" aria-labelledby="hero-title">
+      <section class="band band-hero" id="hero" data-snap-section aria-labelledby="hero-title">
+        <div class="wrap hero">
           <div class="hero-copy">
             <h1 id="hero-title">{{ t.hero.title }}</h1>
             <p class="lead">{{ t.hero.lead }}</p>
@@ -117,7 +117,7 @@
               </picture>
             {% endif %}
           </figure>
-        </section>
+        </div>
 
         {% if t.facts and t.facts.items %}
         <div class="wrap">
@@ -133,12 +133,12 @@
           </ul>
         </div>
         {% endif %}
-      </div>
+      </section>
 
-      <section class="band band-alt" aria-labelledby="services-title">
+      <section class="band band-alt" id="services" data-snap-section aria-labelledby="services-heading">
         <div class="wrap split">
           <header class="split-head">
-            <h2 class="section-heading" id="services">{{ t.services.title }}</h2>
+            <h2 class="section-heading" id="services-heading">{{ t.services.title }}</h2>
             <p class="section-lead">{{ t.services.intro }}</p>
           </header>
           <div class="split-body">
@@ -165,10 +165,10 @@
         </div>
       </section>
 
-      <section class="band" aria-labelledby="process-title">
-        <div class="wrap split process-split">
-          <header class="process-head">
-            <h2 class="section-heading" id="process">{{ t.process.title }}</h2>
+      <section class="band" id="process" data-snap-section aria-labelledby="process-heading">
+        <div class="wrap process-block">
+          <header class="section-head">
+            <h2 class="section-heading" id="process-heading">{{ t.process.title }}</h2>
             <p class="section-lead">{{ t.process.intro }}</p>
           </header>
           <ol class="job-steps">
@@ -193,10 +193,10 @@
         </div>
       </section>
 
-      <section class="band band-alt" aria-labelledby="spec-title">
-        <div class="wrap split fields-split">
-          <header class="fields-head">
-            <h2 class="section-heading" id="specializations">{{ t.specializations.title }}</h2>
+      <section class="band band-alt" id="specializations" data-snap-section aria-labelledby="spec-heading">
+        <div class="wrap fields-block">
+          <header class="section-head">
+            <h2 class="section-heading" id="spec-heading">{{ t.specializations.title }}</h2>
             <p class="section-lead">{{ t.specializations.intro }}</p>
           </header>
           <ul class="field-grid">
@@ -218,10 +218,10 @@
         </div>
       </section>
 
-      <section class="band" aria-labelledby="work-title">
+      <section class="band" id="work" data-snap-section aria-labelledby="work-heading">
         <div class="wrap split">
           <header class="split-head">
-            <h2 class="section-heading" id="work">{{ t.portfolio.title }}</h2>
+            <h2 class="section-heading" id="work-heading">{{ t.portfolio.title }}</h2>
             <p class="section-lead">{{ t.portfolio.intro }}</p>
           </header>
           <div class="split-body">
@@ -259,11 +259,11 @@
         </div>
       </section>
 
-      <section class="band band-alt" aria-labelledby="about-title">
+      <section class="band band-alt" id="about" data-snap-section aria-labelledby="about-heading">
         <div class="wrap split">
           <header class="split-head">
-            <h2 class="section-heading" id="about">{{ t.about.title }}</h2>
-            <p class="about-kicker">{{ t.about.approved_title }}</p>
+            <h2 class="section-heading" id="about-heading">{{ t.about.title }}</h2>
+            <p class="section-lead">{{ t.about.approved_title }}</p>
           </header>
           <div class="split-body about-body">
             {% for paragraph in t.about.paragraphs %}
@@ -285,10 +285,10 @@
         </div>
       </section>
 
-      <section class="band contact" aria-labelledby="contact-title">
+      <section class="band contact" id="contact" data-snap-section aria-labelledby="contact-heading">
         <div class="wrap split">
           <header class="split-head">
-            <h2 class="section-heading" id="contact">{{ t.contact.title }}</h2>
+            <h2 class="section-heading" id="contact-heading">{{ t.contact.title }}</h2>
             <p class="section-lead">{{ t.contact.intro }}</p>
           </header>
           <div class="split-body contact-grid">
@@ -408,22 +408,21 @@
             </ul>
           </div>
         </div>
+        <footer class="site-footer">
+          <div class="wrap">
+            <p><strong>{{ site.name }}</strong></p>
+            <p>{{ t.footer.blurb }}</p>
+            <p>
+              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+              {% if site.linkedin %}
+              · <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ t.contact.linkedin_label }}</a>
+              {% endif %}
+            </p>
+            <p class="copyright">© {{ site.year }} {{ site.name }}</p>
+          </div>
+        </footer>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <p><strong>{{ site.name }}</strong></p>
-        <p>{{ t.footer.blurb }}</p>
-        <p>
-          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-          {% if site.linkedin %}
-          · <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ t.contact.linkedin_label }}</a>
-          {% endif %}
-        </p>
-        <p class="copyright">© {{ site.year }} {{ site.name }}</p>
-      </div>
-    </footer>
     <script src="{{ '/assets/js/main.js' | url }}" defer></script>
     <script src="{{ '/assets/js/preview.js' | url }}" defer></script>
   </body>
