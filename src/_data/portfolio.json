@@ -63,9 +63,9 @@
         "ru": "Машиностроение и энергетика"
       },
       "pair": {
-        "en": "By brief",
-        "cs": "Podle zadání",
-        "ru": "По брифу"
+        "en": "EN/CS → RU/UK",
+        "cs": "EN/CS → RU/UK",
+        "ru": "EN/CS → RU/UK"
       },
       "service": {
         "en": "Translation",
@@ -108,60 +108,6 @@
       "sample": "",
       "specializations": ["mechanical", "power"],
       "docTypes": ["manuals", "maintenance"]
-    },
-    {
-      "id": "patents",
-      "industry": {
-        "en": "Patents",
-        "cs": "Patenty",
-        "ru": "Патенты"
-      },
-      "pair": {
-        "en": "By brief",
-        "cs": "Podle zadání",
-        "ru": "По брифу"
-      },
-      "service": {
-        "en": "Patent translation",
-        "cs": "Patentový překlad",
-        "ru": "Патентный перевод"
-      },
-      "title": {
-        "en": "Occasional patent translation",
-        "cs": "Příležitostný patentový překlad",
-        "ru": "Патентный перевод от случая к случаю"
-      },
-      "description": {
-        "en": "Occasional patent translation, taken on when the subject is mechanical or power engineering.",
-        "cs": "Příležitostný patentový překlad, který přijímám, když téma spadá do strojírenství nebo energetiky.",
-        "ru": "Патентный перевод от случая к случаю — берусь, когда тема относится к машиностроению или энергетике."
-      },
-      "challenges": [
-        {
-          "en": "Formal claim language and defined terms",
-          "cs": "Formální jazyk nároků a definovaných termínů",
-          "ru": "Формальный язык формулы и определённых терминов"
-        },
-        {
-          "en": "Mechanical or power-engineering subject matter",
-          "cs": "Téma ze strojírenství nebo energetiky",
-          "ru": "Тематика машиностроения или энергетики"
-        },
-        {
-          "en": "Consistent terminology in the specification",
-          "cs": "Jednotná terminologie ve specifikaci",
-          "ru": "Единая терминология в описании"
-        }
-      ],
-      "client": {
-        "en": "",
-        "cs": "",
-        "ru": ""
-      },
-      "clientAllowed": false,
-      "sample": "",
-      "specializations": ["mechanical", "power"],
-      "docTypes": ["specifications"]
     },
     {
       "id": "lqa-en-uk",

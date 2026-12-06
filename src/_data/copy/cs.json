@@ -12,7 +12,7 @@
     "specializations": "Specializace",
     "about": "O mně",
     "process": "Postup",
-    "portfolio": "Ukázky",
+    "portfolio": "Ukázky práce",
     "tools": "Nástroje",
     "contact": "Kontakt",
     "menu": "Otevřít menu",
@@ -48,7 +48,7 @@
     "title": "Překládám texty z oborů, které znám jako inženýr.",
     "intro": "Pět oborů, které překládám, a typy dokumentů, které k nim obvykle patří.",
     "why_label": "Proč pomáhá inženýrské zázemí",
-    "examples_label": "Ukázky"
+    "examples_label": "Ukázky práce"
   },
   "about": {
     "kicker": "O mně",
@@ -79,12 +79,14 @@
     "progress_of": "%current% z %total%"
   },
   "portfolio": {
-    "kicker": "Ukázky",
-    "title": "Anonymizované ukázky – bez jmen klientů, log a objemů.",
+    "kicker": "Ukázky práce",
+    "title": "Ukázky práce",
     "intro": "Typické zakázky, které beru. Soubory zůstávají důvěrné; klienta zde nejmenuji.",
-    "list_label": "Ukázky",
+    "list_label": "Ukázky práce",
     "description_label": "Popis dokumentu",
     "challenges_label": "Hlavní úskalí",
+    "docs_label": "Typy dokumentů",
+    "spec_label": "Specializace",
     "client_label": "Klient",
     "client_nda": "Klient pod NDA",
     "sample_label": "Vzorové PDF"
@@ -151,10 +153,15 @@
       "message": "Zpráva",
       "submit": "Odeslat zprávu",
       "sending": "Odesílám…",
-      "success": "Zpráva odeslána. Odpovím e-mailem.",
-      "error": "Zprávu se nepodařilo odeslat. Napište na adresu níže.",
+      "sent_title": "Zpráva odeslána",
+      "sent_reply": "Odpovím na %email%, jakmile to bude možné.",
+      "again": "Poslat další zprávu",
+      "error_title": "Zprávu se nepodařilo odeslat",
+      "error": "Zprávu se nepodařilo odeslat. Napište na adresu níže, nebo to zkuste znovu.",
+      "retry": "Zkusit znovu",
+      "required": "Vyplňte toto pole.",
+      "invalid_email": "Zadejte platnou e-mailovou adresu.",
       "subject_template": "Website inquiry (CS) from %name%",
-      "send_note": "Zpráva se odešle přímo z této stránky.",
       "or_write": "nebo napište na"
     }
   },

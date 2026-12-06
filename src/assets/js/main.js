@@ -85,11 +85,14 @@
     if (!el) {
       return;
     }
-    setHeaderOffset();
-    el.scrollIntoView({
-      behavior: scrollBehavior(instant),
-      block: "start",
-    });
+    const behavior = scrollBehavior(instant);
+    const snap = (how) => {
+      const offset = setHeaderOffset();
+      const top = window.scrollY + el.getBoundingClientRect().top - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: how });
+    };
+    snap(behavior);
+    afterLayout(() => snap(behavior === "smooth" ? "smooth" : "auto"));
   }
 
   function samePageUrl(url) {
@@ -459,19 +462,25 @@
     return;
   }
 
-  const statusEl = form.querySelector("[data-form-status]");
+  const fieldsEl = form.querySelector("[data-form-fields]");
+  const overlay = form.querySelector("[data-form-overlay]");
+  const successPanel = form.querySelector("[data-overlay-success]");
+  const errorPanel = form.querySelector("[data-overlay-error]");
+  const successTitle = form.querySelector("[data-overlay-success-title]");
+  const errorTitle = form.querySelector("[data-overlay-error-title]");
+  const replyEl = form.querySelector("[data-overlay-reply]");
+  const summaryName = form.querySelector("[data-summary-name]");
+  const summaryEmail = form.querySelector("[data-summary-email]");
+  const summaryPairRow = form.querySelector("[data-summary-pair-row]");
+  const summaryPair = form.querySelector("[data-summary-pair]");
+  const summaryMessage = form.querySelector("[data-summary-message]");
   const submitBtn = form.querySelector("[data-form-submit]");
-  const defaultSubmitLabel = submitBtn ? submitBtn.textContent : "";
-
-  function setFormStatus(kind, text) {
-    if (!statusEl) {
-      return;
-    }
-    statusEl.hidden = !text;
-    statusEl.textContent = text || "";
-    statusEl.classList.toggle("is-success", kind === "success");
-    statusEl.classList.toggle("is-error", kind === "error");
-  }
+  const submitIdle = form.querySelector("[data-submit-idle]");
+  const submitBusy = form.querySelector("[data-submit-busy]");
+  const againBtn = form.querySelector("[data-form-again]");
+  const retryBtn = form.querySelector("[data-form-retry]");
+  const requiredMsg = form.getAttribute("data-required") || "";
+  const invalidEmailMsg = form.getAttribute("data-invalid-email") || "";
 
   function setSending(on) {
     if (!submitBtn) {
@@ -479,40 +488,140 @@
     }
     submitBtn.disabled = on;
     submitBtn.setAttribute("aria-busy", on ? "true" : "false");
-    submitBtn.textContent = on
-      ? form.getAttribute("data-sending") || defaultSubmitLabel
-      : defaultSubmitLabel;
+    if (submitIdle) {
+      submitIdle.hidden = on;
+    }
+    if (submitBusy) {
+      submitBusy.hidden = !on;
+    }
   }
 
-  function formPayload(provider) {
+  function hideOverlay() {
+    if (!overlay) {
+      return;
+    }
+    overlay.hidden = true;
+    overlay.removeAttribute("role");
+    overlay.removeAttribute("aria-live");
+    overlay.setAttribute("aria-hidden", "true");
+    form.classList.remove("has-overlay");
+    if (fieldsEl && "inert" in fieldsEl) {
+      fieldsEl.inert = false;
+    }
+  }
+
+  function showOverlay(kind) {
+    if (!overlay || !successPanel || !errorPanel) {
+      return;
+    }
+    switch (kind) {
+      case "success":
+        successPanel.hidden = false;
+        errorPanel.hidden = true;
+        overlay.setAttribute("role", "status");
+        overlay.setAttribute("aria-live", "polite");
+        break;
+      case "error":
+        successPanel.hidden = true;
+        errorPanel.hidden = false;
+        overlay.setAttribute("role", "alert");
+        overlay.setAttribute("aria-live", "assertive");
+        break;
+      default: {
+        const _exhaustive = kind;
+        void _exhaustive;
+        return;
+      }
+    }
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    form.classList.add("has-overlay");
+    if (fieldsEl && "inert" in fieldsEl) {
+      fieldsEl.inert = true;
+    }
+    const title = kind === "error" ? errorTitle : successTitle;
+    if (title) {
+      title.focus({ preventScroll: true });
+    }
+  }
+
+  function snapshotForm() {
     const data = new FormData(form);
-    const name = String(data.get("name") || "");
-    const email = String(data.get("email") || "");
-    const message = String(data.get("message") || "");
-    const pair = String(data.get("pair") || "").trim();
+    return {
+      name: String(data.get("name") || ""),
+      email: String(data.get("email") || ""),
+      pair: String(data.get("pair") || "").trim(),
+      message: String(data.get("message") || ""),
+    };
+  }
+
+  function fillSuccess(snapshot) {
+    if (summaryName) {
+      summaryName.textContent = snapshot.name;
+    }
+    if (summaryEmail) {
+      summaryEmail.textContent = snapshot.email;
+    }
+    if (summaryPairRow && summaryPair) {
+      if (snapshot.pair) {
+        summaryPairRow.hidden = false;
+        summaryPair.textContent = snapshot.pair;
+      } else {
+        summaryPairRow.hidden = true;
+        summaryPair.textContent = "";
+      }
+    }
+    if (summaryMessage) {
+      summaryMessage.textContent = snapshot.message;
+    }
+    if (replyEl) {
+      const template = form.getAttribute("data-sent-reply") || "";
+      replyEl.textContent = template.replace("%email%", snapshot.email);
+    }
+  }
+
+  function bindValidity(input) {
+    input.addEventListener("invalid", () => {
+      if (input.validity.valueMissing) {
+        input.setCustomValidity(requiredMsg);
+      } else if (input.validity.typeMismatch) {
+        input.setCustomValidity(invalidEmailMsg);
+      } else {
+        input.setCustomValidity("");
+      }
+    });
+    input.addEventListener("input", () => {
+      input.setCustomValidity("");
+    });
+  }
+
+  form.querySelectorAll("input[required], textarea[required]").forEach(bindValidity);
+
+  function formPayload(provider) {
+    const snapshot = snapshotForm();
     const template = form.getAttribute("data-subject-template") || "Website inquiry from %name%";
-    const subject = template.replace("%name%", name);
-    const botcheck = data.get("botcheck") ? "true" : "";
+    const subject = template.replace("%name%", snapshot.name);
+    const botcheck = new FormData(form).get("botcheck") ? "true" : "";
 
     switch (provider) {
       case "web3forms":
         return {
           access_key: form.getAttribute("data-key") || "",
-          name,
-          email,
-          message,
+          name: snapshot.name,
+          email: snapshot.email,
+          message: snapshot.message,
           subject,
           from_name: form.getAttribute("data-from-name") || "pimenov website",
           botcheck,
-          ...(pair ? { language_pair: pair } : {}),
+          ...(snapshot.pair ? { language_pair: snapshot.pair } : {}),
         };
       case "formspree":
         return {
-          name,
-          email,
-          message,
+          name: snapshot.name,
+          email: snapshot.email,
+          message: snapshot.message,
           _subject: subject,
-          ...(pair ? { language_pair: pair } : {}),
+          ...(snapshot.pair ? { language_pair: snapshot.pair } : {}),
         };
       default: {
         const _never = provider;
@@ -524,14 +633,14 @@
 
   async function submitRemote(provider) {
     const url = form.getAttribute("data-endpoint") || "https://api.web3forms.com/submit";
+    const snapshot = snapshotForm();
     const payload = formPayload(provider);
     if (!payload) {
-      setFormStatus("error", form.getAttribute("data-error") || "");
+      showOverlay("error");
       return;
     }
 
     setSending(true);
-    setFormStatus("", "");
     try {
       const response = await fetch(url, {
         method: "POST",
@@ -545,13 +654,33 @@
       if (!response.ok || json.success === false) {
         throw new Error("send failed");
       }
-      form.reset();
-      setFormStatus("success", form.getAttribute("data-success") || "");
+      fillSuccess(snapshot);
+      showOverlay("success");
     } catch {
-      setFormStatus("error", form.getAttribute("data-error") || "");
+      showOverlay("error");
     } finally {
       setSending(false);
     }
+  }
+
+  if (againBtn) {
+    againBtn.addEventListener("click", () => {
+      form.reset();
+      hideOverlay();
+      const first = form.querySelector("input[name='name']");
+      if (first) {
+        first.focus();
+      }
+    });
+  }
+
+  if (retryBtn) {
+    retryBtn.addEventListener("click", () => {
+      hideOverlay();
+      if (submitBtn) {
+        submitBtn.focus();
+      }
+    });
   }
 
   form.addEventListener("submit", (event) => {
@@ -565,7 +694,7 @@
       default: {
         const _never = provider;
         void _never;
-        setFormStatus("error", form.getAttribute("data-error") || "");
+        showOverlay("error");
       }
     }
   });

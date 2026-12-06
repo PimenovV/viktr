@@ -5,11 +5,10 @@
   }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mq = window.matchMedia("(max-width: 1100px)");
+  const mq = window.matchMedia("(max-width: 899px)");
   const tablist = root.querySelector("[data-work-tablist]");
   const tabs = [...root.querySelectorAll("[data-work-tab]")];
   const panels = [...root.querySelectorAll("[data-work-panel]")];
-  const listLabel = tablist ? tablist.getAttribute("aria-label") : "";
 
   if (!tabs.length || !panels.length) {
     return;
@@ -39,17 +38,8 @@
     if (!tablist) {
       return;
     }
-    if (mobile) {
-      tablist.removeAttribute("role");
-      tablist.removeAttribute("aria-orientation");
-      tablist.removeAttribute("aria-label");
-    } else {
-      tablist.setAttribute("role", "tablist");
-      tablist.setAttribute("aria-orientation", "vertical");
-      if (listLabel) {
-        tablist.setAttribute("aria-label", listLabel);
-      }
-    }
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-orientation", mobile ? "horizontal" : "vertical");
   }
 
   function select(id, options) {
@@ -62,28 +52,19 @@
     tabs.forEach((item) => {
       const on = item.getAttribute("data-work-id") === id;
       item.classList.toggle("is-active", on);
-      if (mobile) {
-        item.removeAttribute("role");
-        item.removeAttribute("aria-selected");
-        item.setAttribute("aria-expanded", on ? "true" : "false");
-        item.tabIndex = 0;
-      } else {
-        item.setAttribute("role", "tab");
-        item.removeAttribute("aria-expanded");
-        item.setAttribute("aria-selected", on ? "true" : "false");
-        item.tabIndex = on ? 0 : -1;
-      }
+      item.setAttribute("role", "tab");
+      item.removeAttribute("aria-expanded");
+      item.setAttribute("aria-selected", on ? "true" : "false");
+      item.tabIndex = on ? 0 : -1;
     });
     panels.forEach((panel) => {
       const on = panel.getAttribute("data-work-id") === id;
       panel.hidden = !on;
       panel.classList.toggle("is-active", on);
-      if (mobile) {
-        panel.removeAttribute("role");
-        panel.removeAttribute("tabindex");
-      } else {
-        panel.setAttribute("role", "tabpanel");
-        panel.tabIndex = 0;
+      panel.setAttribute("role", "tabpanel");
+      panel.tabIndex = 0;
+      if ("inert" in panel) {
+        panel.inert = !on;
       }
     });
     if (opts.hash) {
@@ -93,7 +74,7 @@
       }
     }
     if (opts.scroll) {
-      const target = mobile ? tab : document.getElementById(`work-${id}`);
+      const target = document.getElementById(`work-${id}`);
       if (target) {
         target.scrollIntoView({
           behavior: reduceMotion || opts.instant ? "auto" : "smooth",
@@ -101,7 +82,7 @@
         });
       }
     }
-    if (!mobile && opts.focusTab) {
+    if (opts.focusTab) {
       tab.focus();
     }
   }
@@ -116,9 +97,6 @@
   }
 
   function onTabKey(event) {
-    if (mobile) {
-      return;
-    }
     const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"];
     if (!keys.includes(event.key)) {
       return;
@@ -154,8 +132,7 @@
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const id = tab.getAttribute("data-work-id");
-      const already = id === activeId;
-      select(id, { hash: true, scroll: mobile && !already });
+      select(id, { hash: true, scroll: mobile });
     });
     tab.addEventListener("keydown", onTabKey);
   });
@@ -183,11 +160,11 @@
   });
 
   window.addEventListener("load", () => {
-    if (mobile && idFromHash() && findTab(activeId)) {
-      const tab = findTab(activeId);
+    if (idFromHash() && findTab(activeId)) {
+      const panel = document.getElementById(`work-${activeId}`);
       const mark = headerOffset();
-      if (tab && tab.getBoundingClientRect().top < mark) {
-        tab.scrollIntoView({ behavior: "auto", block: "start" });
+      if (panel && panel.getBoundingClientRect().top < mark) {
+        panel.scrollIntoView({ behavior: "auto", block: "start" });
       }
     }
   });

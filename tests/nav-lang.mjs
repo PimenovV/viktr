@@ -183,6 +183,102 @@ async function testProcessSteps(browser) {
   await context.close();
 }
 
+const PROCESS_FIT_VIEWPORTS = [
+  { name: "1920x1080", width: 1920, height: 1080 },
+  { name: "1536x864", width: 1536, height: 864 },
+  { name: "1280x720", width: 1280, height: 720 },
+  { name: "1366x768", width: 1366, height: 768 },
+  { name: "1024x600", width: 1024, height: 600 },
+];
+
+async function testProcessStickyFit(browser) {
+  for (const lang of ["en", "cs", "ru"]) {
+    for (const vp of PROCESS_FIT_VIEWPORTS) {
+      const expectSticky = vp.width > 900 && vp.height > 620;
+      const context = await browser.newContext({
+        viewport: { width: vp.width, height: vp.height },
+      });
+      const page = await context.newPage();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`${BASE}/${lang}/`, { waitUntil: "networkidle" });
+      await openNavIfNeeded(page);
+      await page.locator('.site-nav a[data-nav-section="process"]').click();
+      await waitForScrollSettle(page);
+
+      const fit = await page.evaluate(() => {
+        const panel = document.querySelector(".process-story-sticky");
+        const heading = document.querySelector(".process-heading h2");
+        const intro = document.querySelector(".process-heading h2 + p");
+        const lastDot = document.querySelector("[data-progress-dot='7']");
+        if (!panel || !heading || !intro) {
+          return { missing: true };
+        }
+        const panelRect = panel.getBoundingClientRect();
+        const headingRect = heading.getBoundingClientRect();
+        const introRect = intro.getBoundingClientRect();
+        const dotRect = lastDot ? lastDot.getBoundingClientRect() : null;
+        return {
+          missing: false,
+          position: getComputedStyle(panel).position,
+          top: panelRect.top,
+          bottom: panelRect.bottom,
+          viewH: window.innerHeight,
+          introAlign: Math.abs(headingRect.left - introRect.left),
+          introBelow: introRect.top >= headingRect.bottom - 2,
+          dotBottom: dotRect ? dotRect.bottom : null,
+          dotTop: dotRect ? dotRect.top : null,
+        };
+      });
+
+      if (fit.missing) {
+        assert(false, `${lang} ${vp.name} process sticky panel missing`);
+        await context.close();
+        continue;
+      }
+
+      if (expectSticky) {
+        assert(
+          fit.position === "sticky",
+          `${lang} ${vp.name} process panel is sticky (got ${fit.position})`,
+        );
+        assert(
+          fit.bottom <= fit.viewH + 2,
+          `${lang} ${vp.name} sticky panel bottom in viewport (${fit.bottom.toFixed(1)} vs ${fit.viewH})`,
+        );
+        if (fit.dotBottom != null) {
+          assert(
+            fit.dotBottom <= fit.viewH + 2 && fit.dotTop >= -1,
+            `${lang} ${vp.name} last process dot in viewport (top ${fit.dotTop.toFixed(1)}, bottom ${fit.dotBottom.toFixed(1)})`,
+          );
+        }
+        assert(fit.introBelow, `${lang} ${vp.name} process intro sits under the heading`);
+        assert(fit.introAlign <= 8, `${lang} ${vp.name} process intro is full panel width (dx ${fit.introAlign.toFixed(1)})`);
+      } else {
+        assert(
+          fit.position === "static" || fit.position === "relative",
+          `${lang} ${vp.name} process panel is not sticky (got ${fit.position})`,
+        );
+      }
+
+      await context.close();
+    }
+  }
+}
+
+const WORK_LAYOUT_VIEWPORTS = [
+  { name: "1920x1080", width: 1920, height: 1080 },
+  { name: "1536x864", width: 1536, height: 864 },
+  { name: "1280x720", width: 1280, height: 720 },
+  { name: "1366x768", width: 1366, height: 768 },
+  { name: "390x844", width: 390, height: 844 },
+];
+
+const WORK_TITLES = {
+  en: "Work examples",
+  cs: "Ukázky práce",
+  ru: "Примеры работ",
+};
+
 async function testWorkTabs(browser) {
   const desktop = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
   const page = await desktop.newPage();
@@ -191,17 +287,28 @@ async function testWorkTabs(browser) {
   await page.waitForSelector("[data-work-root] [data-work-tab]");
 
   const tabs = page.locator("[data-work-tab]");
-  assert((await tabs.count()) === 4, `work has 4 tabs (got ${await tabs.count()})`);
+  assert((await tabs.count()) === 3, `work has 3 tabs (got ${await tabs.count()})`);
+  assert((await page.locator('[data-work-id="patents"]').count()) === 0, "patents example is removed");
   assert((await tabs.nth(0).getAttribute("aria-selected")) === "true", "first work tab selected by default");
   assert(await page.locator("#work-tyre-sops").isVisible(), "first work panel visible by default");
+  assert((await page.locator("#work-title").innerText()) === "Work examples", "EN work heading is Work examples");
+  assert((await page.locator('.site-nav a[data-nav-section="work"]').innerText()) === "Work examples", "EN nav label is Work examples");
+  assert((await page.locator("#spec-automotive .spec-examples .spec-label").textContent()).trim() === "Work examples", "spec card uses Work examples label");
 
-  await page.goto(`${BASE}/en/#work-patents`, { waitUntil: "networkidle" });
-  await page.waitForSelector("#work-patents");
+  const banned = await page.evaluate(() => {
+    const root = document.querySelector("[data-work-root]");
+    const text = root ? root.innerText : "";
+    return ["By brief", "Podle zadání", "По брифу"].filter((label) => text.includes(label));
+  });
+  assert(banned.length === 0, `work does not show placeholder pairs (${banned.join(", ")})`);
+
+  await page.goto(`${BASE}/en/#work-lqa-en-uk`, { waitUntil: "networkidle" });
+  await page.waitForSelector("#work-lqa-en-uk");
   await waitForScrollSettle(page);
-  const deep = await measure(page, "work-patents");
-  assert(deep.hash === "#work-patents", `deep link keeps #work-patents (got ${deep.hash})`);
-  assert(await page.locator("#work-patents").isVisible(), "deep link shows patents panel");
-  assert((await page.locator('[data-work-id="patents"][data-work-tab]').getAttribute("aria-selected")) === "true", "deep link selects patents tab");
+  const deep = await measure(page, "work-lqa-en-uk");
+  assert(deep.hash === "#work-lqa-en-uk", `deep link keeps #work-lqa-en-uk (got ${deep.hash})`);
+  assert(await page.locator("#work-lqa-en-uk").isVisible(), "deep link shows LQA panel");
+  assert((await page.locator('[data-work-id="lqa-en-uk"][data-work-tab]').getAttribute("aria-selected")) === "true", "deep link selects LQA tab");
   assert(deep.headingTop >= deep.headerBottom - 3, `work panel not under header (offset ${deep.offset.toFixed(1)}px)`);
 
   await tabs.nth(1).click();
@@ -209,6 +316,11 @@ async function testWorkTabs(browser) {
   const second = await measure(page, "work-mech-power-docs");
   assert(second.hash === "#work-mech-power-docs", `second tab sets hash (got ${second.hash})`);
   assert(await page.locator("#work-mech-power-docs").isVisible(), "second work panel visible");
+  assert(await page.locator("#work-mech-power-docs .work-panel-meta .pill").count() === 3, "detail meta is a row of three chips");
+  assert(await page.locator("#work-mech-power-docs .work-panel-docs .pill").count() >= 1, "document types are a separate tag row");
+  assert(await page.locator("#work-mech-power-docs .work-panel-specs a.pill").count() >= 1, "specialisation is a link chip");
+  assert((await page.locator("#work-mech-power-docs .work-panel-meta a").count()) === 0, "meta row has no mixed-in links");
+  assert((await page.locator("#work-mech-power-docs .work-client .work-panel-label").textContent()).trim() === "Client", "client footer has a Client label");
 
   await page.locator('[data-work-id="tyre-sops"][data-work-tab]').focus();
   await page.keyboard.press("ArrowDown");
@@ -220,6 +332,7 @@ async function testWorkTabs(browser) {
   const cs = new URL(page.url());
   assert(cs.hash === "#work-mech-power-docs", `lang switch keeps work hash (got ${cs.hash})`);
   assert(await page.locator("#work-mech-power-docs").isVisible(), "CS shows the same work item");
+  assert((await page.locator("#work-title").innerText()) === "Ukázky práce", "CS work heading is Ukázky práce");
   await desktop.close();
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -227,14 +340,119 @@ async function testWorkTabs(browser) {
   await mPage.emulateMedia({ reducedMotion: "reduce" });
   await mPage.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
   await mPage.waitForSelector("[data-work-root] [data-work-tab]");
-  const expanded = await mPage.locator("[data-work-tab]").nth(0).getAttribute("aria-expanded");
-  assert(expanded === "true", `mobile first work button is expanded (got ${expanded})`);
+  const selected = await mPage.locator("[data-work-tab]").nth(0).getAttribute("aria-selected");
+  assert(selected === "true", `mobile first work tab is selected (got ${selected})`);
   await mPage.locator("[data-work-tab]").nth(2).click();
   await waitForScrollSettle(mPage);
-  assert(await mPage.locator("#work-patents").isVisible(), "mobile accordion shows patents details inline");
-  const afterClick = await mPage.locator("[data-work-tab]").nth(2).getAttribute("aria-expanded");
-  assert(afterClick === "true", "mobile patents button expanded");
+  assert(await mPage.locator("#work-lqa-en-uk").isVisible(), "mobile chip list shows LQA panel below");
+  const afterClick = await mPage.locator("[data-work-tab]").nth(2).getAttribute("aria-selected");
+  assert(afterClick === "true", "mobile LQA tab selected");
   await mobile.close();
+}
+
+async function testWorkLayout(browser) {
+  for (const lang of ["en", "cs", "ru"]) {
+    for (const vp of WORK_LAYOUT_VIEWPORTS) {
+      const expectDesktop = vp.width >= 900;
+      const context = await browser.newContext({
+        viewport: { width: vp.width, height: vp.height },
+      });
+      const page = await context.newPage();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`${BASE}/${lang}/#work`, { waitUntil: "networkidle" });
+      await page.waitForSelector("[data-work-root] [data-work-tab]");
+      await waitForScrollSettle(page);
+
+      const layout = await page.evaluate((expectedTitle) => {
+        const heading = document.querySelector(".work-heading h2");
+        const intro = document.querySelector(".work-heading h2 + p");
+        const tabs = [...document.querySelectorAll("[data-work-tab]")];
+        const tablist = document.querySelector(".work-tabs");
+        const browserEl = document.querySelector(".work-browser");
+        const stage = document.querySelector(".work-stage");
+        const panel = document.querySelector(".work-panel:not([hidden])");
+        const body = panel ? panel.querySelector(".work-panel-body") : null;
+        if (!heading || !intro || !tablist || !browserEl || !stage || !panel) {
+          return { missing: true };
+        }
+        const headingRect = heading.getBoundingClientRect();
+        const introRect = intro.getBoundingClientRect();
+        const tabRects = tabs.map((tab) => tab.getBoundingClientRect());
+        const tablistRect = tablist.getBoundingClientRect();
+        const browserRect = browserEl.getBoundingClientRect();
+        const panelRect = panel.getBoundingClientRect();
+        const heights = tabRects.map((rect) => rect.height);
+        const maxH = Math.max(...heights);
+        const minH = Math.min(...heights);
+        const banned = ["By brief", "Podle zadání", "По брифу"].filter((label) =>
+          tabs.some((tab) => tab.textContent.includes(label)),
+        );
+        return {
+          missing: false,
+          title: heading.textContent.trim(),
+          expectedTitle,
+          introBelow: introRect.top >= headingRect.bottom - 2,
+          introAlign: Math.abs(headingRect.left - introRect.left),
+          tabCount: tabs.length,
+          hasPatents: Boolean(document.querySelector('[data-work-id="patents"]')),
+          banned,
+          threeLine: tabs.every(
+            (tab) =>
+              tab.querySelector(".work-tab-industry") &&
+              tab.querySelector(".work-tab-pair") &&
+              tab.querySelector(".work-tab-service"),
+          ),
+          equalHeights: maxH - minH <= 2,
+          listRatio: tablistRect.width / browserRect.width,
+          tabsSticky: getComputedStyle(tablist).position,
+          topAlign: Math.abs(tablistRect.top - panelRect.top),
+          panelMin: panelRect.height + 1 >= tablistRect.height,
+          bodyCols: body ? getComputedStyle(body).gridTemplateColumns.split(" ").length : 0,
+          tabDirection: getComputedStyle(tablist).flexDirection || getComputedStyle(tablist).display,
+          overflowX: getComputedStyle(tablist).overflowX,
+          metaLinks: panel.querySelectorAll(".work-panel-meta a").length,
+          clientLabel: Boolean(panel.querySelector(".work-client .work-panel-label")),
+        };
+      }, WORK_TITLES[lang]);
+
+      if (layout.missing) {
+        assert(false, `${lang} ${vp.name} work layout missing`);
+        await context.close();
+        continue;
+      }
+
+      assert(layout.title === layout.expectedTitle, `${lang} ${vp.name} heading is ${layout.expectedTitle} (got ${layout.title})`);
+      assert(layout.introBelow, `${lang} ${vp.name} work intro sits under the heading`);
+      assert(layout.introAlign <= 8, `${lang} ${vp.name} work intro is left-aligned (dx ${layout.introAlign.toFixed(1)})`);
+      assert(layout.tabCount === 3, `${lang} ${vp.name} has 3 work tabs`);
+      assert(!layout.hasPatents, `${lang} ${vp.name} patents example is gone`);
+      assert(layout.banned.length === 0, `${lang} ${vp.name} has no placeholder pairs`);
+      assert(layout.threeLine, `${lang} ${vp.name} tabs are industry/pair/service`);
+      assert(layout.equalHeights, `${lang} ${vp.name} work tabs have equal heights`);
+      assert(layout.metaLinks === 0, `${lang} ${vp.name} meta row has no bare links`);
+      assert(layout.clientLabel, `${lang} ${vp.name} client row has a label`);
+
+      if (expectDesktop) {
+        assert(layout.tabsSticky === "sticky", `${lang} ${vp.name} work list is sticky`);
+        assert(
+          layout.listRatio >= 0.28 && layout.listRatio <= 0.38,
+          `${lang} ${vp.name} list column ~30-34% (got ${(layout.listRatio * 100).toFixed(1)}%)`,
+        );
+        assert(layout.topAlign <= 4, `${lang} ${vp.name} list and panel align at the top (dx ${layout.topAlign.toFixed(1)})`);
+        assert(layout.panelMin, `${lang} ${vp.name} panel is at least as tall as the list`);
+        if (vp.width >= 1280) {
+          assert(layout.bodyCols >= 2, `${lang} ${vp.name} panel body is two columns (got ${layout.bodyCols})`);
+        }
+      } else {
+        assert(
+          layout.overflowX === "auto" || layout.overflowX === "scroll",
+          `${lang} ${vp.name} work list scrolls horizontally (overflow ${layout.overflowX})`,
+        );
+      }
+
+      await context.close();
+    }
+  }
 }
 
 async function testSpecLinks(browser) {
@@ -265,6 +483,131 @@ async function testSpecLinks(browser) {
   await context.close();
 }
 
+async function testContactForm(browser) {
+  const cases = [
+    {
+      lang: "en",
+      sent: "Message sent",
+      reply: "I'll reply to overlay@example.com as soon as possible.",
+      again: "Send another message",
+      error: "Message not sent",
+      retry: "Try again",
+      required: "Please fill in this field.",
+    },
+    {
+      lang: "cs",
+      sent: "Zpráva odeslána",
+      reply: "Odpovím na overlay@example.com, jakmile to bude možné.",
+      again: "Poslat další zprávu",
+      error: "Zprávu se nepodařilo odeslat",
+      retry: "Zkusit znovu",
+      required: "Vyplňte toto pole.",
+    },
+    {
+      lang: "ru",
+      sent: "Сообщение отправлено",
+      reply: "Отвечу на overlay@example.com как можно скорее.",
+      again: "Отправить ещё одно сообщение",
+      error: "Сообщение не отправлено",
+      retry: "Попробовать снова",
+      required: "Заполните это поле.",
+    },
+  ];
+
+  for (const item of cases) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+
+    let releaseSuccess;
+    const holdSuccess = new Promise((resolve) => {
+      releaseSuccess = resolve;
+    });
+
+    await page.route("https://api.web3forms.com/submit", async (route) => {
+      await holdSuccess;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true }),
+      });
+    });
+
+    await page.goto(`${BASE}/${item.lang}/#contact`, { waitUntil: "networkidle" });
+    await page.waitForSelector("#contact-form");
+
+    await page.locator("[data-form-submit]").click();
+    const requiredMessage = await page.locator('#contact-form input[name="name"]').evaluate((el) => el.validationMessage);
+    assert(requiredMessage === item.required, `${item.lang} required validation is localized (got ${requiredMessage})`);
+
+    await page.locator('#contact-form input[name="name"]').fill("Site test");
+    await page.locator('#contact-form input[name="email"]').fill("overlay@example.com");
+    await page.locator('#contact-form input[name="pair"]').fill("EN→CS");
+    await page.locator('#contact-form textarea[name="message"]').fill("Hello\n\nLine two");
+
+    const submitClick = page.locator("[data-form-submit]").click();
+    await page.waitForFunction(() => document.querySelector("[data-form-submit]")?.getAttribute("aria-busy") === "true");
+    assert(await page.locator("[data-form-submit]").isDisabled(), `${item.lang} submit is disabled while sending`);
+    assert(await page.locator("[data-submit-busy]").isVisible(), `${item.lang} shows Sending state`);
+    releaseSuccess();
+    await submitClick;
+    await page.waitForSelector("[data-form-overlay]:not([hidden])");
+
+    const overlay = page.locator("[data-form-overlay]");
+    assert(await overlay.isVisible(), `${item.lang} success overlay is visible`);
+    assert((await overlay.getAttribute("role")) === "status", `${item.lang} success overlay is role=status`);
+    assert((await page.locator("[data-overlay-success-title]").textContent()).trim() === item.sent, `${item.lang} overlay heading`);
+    assert((await page.locator("[data-overlay-reply]").textContent()).trim() === item.reply, `${item.lang} overlay reply line`);
+    assert((await page.locator("[data-summary-name]").textContent()) === "Site test", `${item.lang} summary name`);
+    assert((await page.locator("[data-summary-email]").textContent()) === "overlay@example.com", `${item.lang} summary email`);
+    assert((await page.locator("[data-summary-pair]").textContent()) === "EN→CS", `${item.lang} summary pair`);
+    assert((await page.locator("[data-summary-message]").textContent()) === "Hello\n\nLine two", `${item.lang} summary keeps line breaks`);
+    assert(await page.locator("#contact-form input[name='name']").inputValue() === "Site test", `${item.lang} keeps typed values under overlay`);
+    assert((await page.locator("[data-form-again]").textContent()).trim() === item.again, `${item.lang} send-another label`);
+
+    await page.locator("[data-form-again]").click();
+    assert(await overlay.isHidden(), `${item.lang} overlay hides after send another`);
+    assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "", `${item.lang} send another resets the form`);
+
+    await page.locator('#contact-form input[name="name"]').fill("Site test");
+    await page.locator('#contact-form input[name="email"]').fill("overlay@example.com");
+    await page.locator('#contact-form input[name="pair"]').fill("");
+    await page.locator('#contact-form textarea[name="message"]').fill("No pair");
+    await page.locator("[data-form-submit]").click();
+    await page.waitForSelector("[data-form-overlay]:not([hidden])");
+    assert(
+      (await page.locator("[data-summary-pair-row]").getAttribute("hidden")) !== null,
+      `${item.lang} omits empty language pair`,
+    );
+    await page.locator("[data-form-again]").click();
+
+    await page.unroute("https://api.web3forms.com/submit");
+    await page.route("https://api.web3forms.com/submit", async (route) => {
+      await route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({ success: false }),
+      });
+    });
+
+    await page.locator('#contact-form input[name="name"]').fill("Keep me");
+    await page.locator('#contact-form input[name="email"]').fill("keep@example.com");
+    await page.locator('#contact-form textarea[name="message"]').fill("Still here");
+    await page.locator("[data-form-submit]").click();
+    await page.waitForSelector("[data-form-overlay]:not([hidden]) [data-overlay-error]:not([hidden])");
+    assert((await page.locator("[data-overlay-error-title]").textContent()).trim() === item.error, `${item.lang} error heading`);
+    assert((await page.locator("[data-form-retry]").textContent()).trim() === item.retry, `${item.lang} retry label`);
+    assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "Keep me", `${item.lang} error keeps typed content`);
+    assert((await overlay.getAttribute("role")) === "alert", `${item.lang} error overlay is role=alert`);
+
+    await page.locator("[data-form-retry]").click();
+    assert(await overlay.isHidden(), `${item.lang} retry hides the error overlay`);
+    assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "Keep me", `${item.lang} retry still keeps content`);
+
+    await context.close();
+  }
+}
+
 async function testFooterContact(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
@@ -277,7 +620,8 @@ async function testFooterContact(browser) {
   assert((await linkedin.getAttribute("target")) === "_blank", "footer LinkedIn opens in a new tab");
   assert((await linkedin.getAttribute("rel")) === "noopener", "footer LinkedIn has rel=noopener");
   const contactForm = page.locator("#contact-form");
-  assert((await page.locator('#contact-form a[href="mailto:pimenov@protonmail.com"]').count()) === 1, "form keeps a plain email link");
+  assert((await page.locator('#contact-form a[href="mailto:pimenov@protonmail.com"]').count()) >= 1, "form keeps a plain email link");
+  assert((await page.locator("#contact-form .form-status, #contact-form .hint").count()) === 0, "form has no leftover status lines");
   assert((await contactForm.getAttribute("data-provider")) === "web3forms", "form uses Web3Forms");
   assert(!(await contactForm.getAttribute("action") || "").startsWith("mailto:"), "form has no mailto action");
   assert((await contactForm.getAttribute("data-from-name")) === "pimenov website", "form from_name is pimenov website");
@@ -346,8 +690,11 @@ try {
   await testNavOffsets(browser);
   await testLangSwitch(browser);
   await testProcessSteps(browser);
+  await testProcessStickyFit(browser);
   await testWorkTabs(browser);
+  await testWorkLayout(browser);
   await testSpecLinks(browser);
+  await testContactForm(browser);
   await testFooterContact(browser);
   await testRootRedirect(browser);
 } finally {

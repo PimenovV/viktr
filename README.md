@@ -57,16 +57,16 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 
 When you add a sentence in one language, add it in the other two files as well, using the same JSON keys. Language pairs are the exception: edit `pairs.json` once. Each pair has `code` plus `left` / `right` labels for `en`, `cs` and `ru`.
 
-### Add or edit an Examples item
+### Add or edit a Work examples item
 
-Each case in `src/_data/portfolio.json` is one button in the Examples (`#work`) list. Copy the nearest existing object in `cases` and set:
+Each case in `src/_data/portfolio.json` is one button in the Work examples (`#work`) list. Copy the nearest existing object in `cases` and set:
 
 | Field | What it is |
 | --- | --- |
 | `id` | URL hash slug, unique, lowercase. The panel is `#work-<id>` (e.g. `tyre-sops` → `#work-tyre-sops`). |
 | `industry` | Short field label on the button (`en` / `cs` / `ru`). |
-| `pair` | Language pair as shown, e.g. `CS → UK`. Use a short “by brief” line if the pair varies. |
-| `service` | `Translation`, `Review`, `LQA`, `Patent translation`, or similar. |
+| `pair` | Language pair as shown, e.g. `CS → UK` or `EN/CS → RU/UK`. Never use a “by brief” placeholder. |
+| `service` | `Translation`, `Review`, `LQA`, or similar. |
 | `title` | Detail heading. |
 | `description` | One or two short sentences. |
 | `challenges` | Two to four short bullets, each with `en` / `cs` / `ru`. |
@@ -78,7 +78,7 @@ Each case in `src/_data/portfolio.json` is one button in the Examples (`#work`) 
 
 Keep EN British, Czech with a non-breaking space after one-letter prepositions (`v`, `s`, `z`, `k`, `o`, `u`, `i`, `a`), Russian with a non-breaking space before em dashes. Do not invent clients, volumes or extra facts. The first case in the array is selected by default.
 
-Specialisation cards live in `src/_data/specializations.json`. Each item has `id`, localized `title` / `why`, and `docTypes` drawn from the shared `tags` vocabulary in that file. Work cases point at those ids; a card with no matching case hides its Examples row.
+Specialisation cards live in `src/_data/specializations.json`. Each item has `id`, localized `title` / `why`, and `docTypes` drawn from the shared `tags` vocabulary in that file. Work cases point at those ids; a card with no matching case hides its Work examples row.
 
 ```json
 {

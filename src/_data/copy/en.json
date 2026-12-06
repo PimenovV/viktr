@@ -12,7 +12,7 @@
     "specializations": "Specialisations",
     "about": "About",
     "process": "Process",
-    "portfolio": "Examples",
+    "portfolio": "Work examples",
     "tools": "Tools",
     "contact": "Contact",
     "menu": "Open menu",
@@ -48,7 +48,7 @@
     "title": "I translate in the fields I know as an engineer.",
     "intro": "Five fields I translate, with the document types that usually come with them.",
     "why_label": "Why my engineering background helps",
-    "examples_label": "Examples"
+    "examples_label": "Work examples"
   },
   "about": {
     "kicker": "About",
@@ -79,12 +79,14 @@
     "progress_of": "%current% of %total%"
   },
   "portfolio": {
-    "kicker": "Examples",
-    "title": "Anonymised examples — no client names, logos or volumes.",
+    "kicker": "Work examples",
+    "title": "Work examples",
     "intro": "Typical jobs I take on. Files stay confidential; no client is named here.",
-    "list_label": "Examples",
+    "list_label": "Work examples",
     "description_label": "Document description",
     "challenges_label": "Key challenges",
+    "docs_label": "Document types",
+    "spec_label": "Specialisation",
     "client_label": "Client",
     "client_nda": "Client under NDA",
     "sample_label": "Sample PDF"
@@ -151,10 +153,15 @@
       "message": "Message",
       "submit": "Send message",
       "sending": "Sending…",
-      "success": "Message sent. I will reply by email.",
-      "error": "The message could not be sent. Write to the address below instead.",
+      "sent_title": "Message sent",
+      "sent_reply": "I'll reply to %email% as soon as possible.",
+      "again": "Send another message",
+      "error_title": "Message not sent",
+      "error": "The message could not be sent. Write to the address below instead, or try again.",
+      "retry": "Try again",
+      "required": "Please fill in this field.",
+      "invalid_email": "Please enter a valid email address.",
       "subject_template": "Website inquiry (EN) from %name%",
-      "send_note": "Your message is sent to me directly from this page.",
       "or_write": "or write to"
     }
   },

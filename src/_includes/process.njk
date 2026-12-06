@@ -108,16 +108,20 @@
       <h2 id="process-title">{{ t.process.title }}</h2>
       <p>{{ t.process.intro }}</p>
     </div>
-    <div class="process-story-art" data-process-art aria-hidden="true">
-      {% for step in process.steps %}
-        <div class="process-art-stage{% if loop.first %} is-active{% endif %}" data-art-stage="{{ loop.index0 }}">
-          {{ docArt(step.art) }}
-        </div>
-      {% endfor %}
+    <div class="process-story-art-slot">
+      <div class="process-story-art" data-process-art aria-hidden="true">
+        {% for step in process.steps %}
+          <div class="process-art-stage{% if loop.first %} is-active{% endif %}" data-art-stage="{{ loop.index0 }}">
+            {{ docArt(step.art) }}
+          </div>
+        {% endfor %}
+      </div>
     </div>
     <nav class="process-progress" data-process-progress aria-label="{{ t.process.kicker }}">
-      <p class="process-progress-num" data-progress-num>01</p>
-      <p class="process-progress-meta" data-progress-meta>{{ t.process.progress_of | replace("%current%", "01") | replace("%total%", "08") }}</p>
+      <div class="process-progress-index">
+        <p class="process-progress-num" data-progress-num>01</p>
+        <p class="process-progress-meta" data-progress-meta>{{ t.process.progress_of | replace("%current%", "01") | replace("%total%", "08") }}</p>
+      </div>
       <ol class="process-progress-dots">
         {% for step in process.steps %}
           <li>

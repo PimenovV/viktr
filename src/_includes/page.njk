@@ -99,7 +99,7 @@
       </section>
 
       <section class="section" aria-labelledby="work-title">
-        <div class="section-heading" id="work">
+        <div class="section-heading work-heading" id="work">
           <p class="kicker">{{ t.portfolio.kicker }}</p>
           <h2 id="work-title">{{ t.portfolio.title }}</h2>
           <p>{{ t.portfolio.intro }}</p>
@@ -215,39 +215,101 @@
             data-from-name="pimenov website"
             data-subject-template="{{ t.contact.form.subject_template }}"
             data-label-pair="{{ t.contact.form.pair }}"
-            data-success="{{ t.contact.form.success }}"
-            data-error="{{ t.contact.form.error }}"
-            data-sending="{{ t.contact.form.sending }}"
+            data-sent-reply="{{ t.contact.form.sent_reply }}"
+            data-required="{{ t.contact.form.required }}"
+            data-invalid-email="{{ t.contact.form.invalid_email }}"
           >
-            <label class="form-honeypot" aria-hidden="true">
-              <span>botcheck</span>
-              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
-            </label>
-            <label>
-              <span>{{ t.contact.form.name }}</span>
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label>
-              <span>{{ t.contact.form.email }}</span>
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
-            <label>
-              <span>{{ t.contact.form.pair }}</span>
-              <input type="text" name="pair" placeholder="{{ t.contact.form.pair_placeholder }}" autocomplete="off">
-            </label>
-            <label>
-              <span>{{ t.contact.form.message }}</span>
-              <textarea name="message" rows="6" required></textarea>
-            </label>
-            <button class="button button-primary" type="submit" data-form-submit>
-              {{ t.contact.form.submit }}
-            </button>
-            <p class="form-status" data-form-status hidden></p>
-            <p class="hint">{{ t.contact.form.send_note }}</p>
-            <p class="form-alt">
-              {{ t.contact.form.or_write }}
-              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-            </p>
+            <div class="form-fields" data-form-fields>
+              <label class="form-honeypot" aria-hidden="true">
+                <span>botcheck</span>
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+              </label>
+              <label>
+                <span>{{ t.contact.form.name }}</span>
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <label>
+                <span>{{ t.contact.form.email }}</span>
+                <input type="email" name="email" autocomplete="email" required>
+              </label>
+              <label>
+                <span>{{ t.contact.form.pair }}</span>
+                <input type="text" name="pair" placeholder="{{ t.contact.form.pair_placeholder }}" autocomplete="off">
+              </label>
+              <label>
+                <span>{{ t.contact.form.message }}</span>
+                <textarea name="message" rows="6" required></textarea>
+              </label>
+              <button class="button button-primary" type="submit" data-form-submit>
+                <span data-submit-idle>{{ t.contact.form.submit }}</span>
+                <span class="form-submit-busy" data-submit-busy hidden>
+                  <span class="form-spinner" aria-hidden="true"></span>
+                  {{ t.contact.form.sending }}
+                </span>
+              </button>
+              <p class="form-alt">
+                {{ t.contact.form.or_write }}
+                <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+              </p>
+            </div>
+            <div
+              class="form-overlay"
+              data-form-overlay
+              hidden
+              aria-hidden="true"
+            >
+              <div class="form-overlay-success" data-overlay-success>
+                <div class="form-overlay-icon" aria-hidden="true">{{ svg("check") }}</div>
+                <h3
+                  class="form-overlay-title"
+                  id="form-overlay-title"
+                  tabindex="-1"
+                  data-overlay-success-title
+                >{{ t.contact.form.sent_title }}</h3>
+                <p class="form-overlay-lead" data-overlay-reply></p>
+                <dl class="form-overlay-summary">
+                  <div>
+                    <dt>{{ t.contact.form.name }}</dt>
+                    <dd data-summary-name></dd>
+                  </div>
+                  <div>
+                    <dt>{{ t.contact.form.email }}</dt>
+                    <dd data-summary-email></dd>
+                  </div>
+                  <div data-summary-pair-row hidden>
+                    <dt>{{ t.contact.form.pair }}</dt>
+                    <dd data-summary-pair></dd>
+                  </div>
+                  <div class="form-overlay-message">
+                    <dt>{{ t.contact.form.message }}</dt>
+                    <dd data-summary-message></dd>
+                  </div>
+                </dl>
+                <button class="button button-primary" type="button" data-form-again>
+                  {{ t.contact.form.again }}
+                </button>
+                <p class="form-alt">
+                  {{ t.contact.form.or_write }}
+                  <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                </p>
+              </div>
+              <div class="form-overlay-error" data-overlay-error hidden>
+                <h3
+                  class="form-overlay-title"
+                  id="form-overlay-error-title"
+                  tabindex="-1"
+                  data-overlay-error-title
+                >{{ t.contact.form.error_title }}</h3>
+                <p class="form-overlay-lead">{{ t.contact.form.error }}</p>
+                <button class="button button-primary" type="button" data-form-retry>
+                  {{ t.contact.form.retry }}
+                </button>
+                <p class="form-alt">
+                  {{ t.contact.form.or_write }}
+                  <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                </p>
+              </div>
+            </div>
           </form>
         </div>
       </section>

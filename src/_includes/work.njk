@@ -13,7 +13,6 @@
         type="button"
         class="work-tab{% if loop.first %} is-active{% endif %}"
         id="work-tab-{{ item.id }}"
-        style="--i: {{ loop.index0 }}"
         role="tab"
         aria-selected="{{ 'true' if loop.first else 'false' }}"
         aria-controls="work-{{ item.id }}"
@@ -33,7 +32,6 @@
       <article
         class="work-panel{% if loop.first %} is-active{% endif %}"
         id="work-{{ item.id }}"
-        style="--i: {{ loop.index0 }}"
         role="tabpanel"
         aria-labelledby="work-tab-{{ item.id }}"
         tabindex="0"
@@ -42,45 +40,63 @@
         {% if not loop.first %}hidden{% endif %}
       >
         <h3 class="work-panel-title">{{ item.title[lang] }}</h3>
-        <p class="work-panel-tags">
+        <p class="work-panel-tags work-panel-meta">
           <span class="pill">{{ item.industry[lang] }}</span>
           <span class="pill">{{ item.pair[lang] }}</span>
           <span class="pill">{{ item.service[lang] }}</span>
         </p>
-        {% if item.specializations or item.docTypes %}
-          <p class="work-panel-xrefs">
-            {% for specId in item.specializations %}
-              {% for spec in specializations.items %}
-                {% if spec.id == specId %}
-                  <a class="pill pill-link" href="#spec-{{ spec.id }}">{{ spec.title[lang] }}</a>
+        {% if item.docTypes and item.docTypes.length %}
+          <div class="work-panel-docs">
+            <h4 class="work-panel-label">{{ t.portfolio.docs_label }}</h4>
+            <p class="work-panel-tags">
+              {% for tagId in item.docTypes %}
+                {% if specializations.tags[tagId] %}
+                  <span class="pill pill-muted">{{ specializations.tags[tagId][lang] }}</span>
                 {% endif %}
               {% endfor %}
-            {% endfor %}
-            {% for tagId in item.docTypes %}
-              {% if specializations.tags[tagId] %}
-                <span class="pill pill-muted">{{ specializations.tags[tagId][lang] }}</span>
-              {% endif %}
-            {% endfor %}
+            </p>
+          </div>
+        {% endif %}
+        {% if item.specializations and item.specializations.length %}
+          <div class="work-panel-specs">
+            <h4 class="work-panel-label">{{ t.portfolio.spec_label }}</h4>
+            <p class="work-panel-tags">
+              {% for specId in item.specializations %}
+                {% for spec in specializations.items %}
+                  {% if spec.id == specId %}
+                    <a class="pill pill-link" href="#spec-{{ spec.id }}">{{ spec.title[lang] }}</a>
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+            </p>
+          </div>
+        {% endif %}
+        <div class="work-panel-body">
+          <div class="work-panel-copy">
+            <h4 class="work-panel-label">{{ t.portfolio.description_label }}</h4>
+            <p>{{ item.description[lang] }}</p>
+          </div>
+          {% if item.challenges and item.challenges.length %}
+            <div class="work-panel-challenges">
+              <h4 class="work-panel-label">{{ t.portfolio.challenges_label }}</h4>
+              <ul class="work-challenges">
+                {% for challenge in item.challenges %}
+                  <li>{{ challenge[lang] }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+        <div class="work-client{% if not (item.clientAllowed and clientName) %} is-nda{% endif %}">
+          <span class="work-panel-label">{{ t.portfolio.client_label }}</span>
+          <p>
+            {% if item.clientAllowed and clientName %}
+              {{ clientName }}
+            {% else %}
+              {{ t.portfolio.client_nda }}
+            {% endif %}
           </p>
-        {% endif %}
-        <h4 class="work-panel-label">{{ t.portfolio.description_label }}</h4>
-        <p>{{ item.description[lang] }}</p>
-        {% if item.challenges and item.challenges.length %}
-          <h4 class="work-panel-label">{{ t.portfolio.challenges_label }}</h4>
-          <ul class="work-challenges">
-            {% for challenge in item.challenges %}
-              <li>{{ challenge[lang] }}</li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-        {% if item.clientAllowed and clientName %}
-          <p class="work-client">
-            <span class="work-panel-label">{{ t.portfolio.client_label }}</span>
-            {{ clientName }}
-          </p>
-        {% else %}
-          <p class="work-client is-nda">{{ t.portfolio.client_nda }}</p>
-        {% endif %}
+        </div>
         {% if item.sample %}
           <p class="work-sample">
             <a class="button button-ghost" href="{{ ('/' + item.sample) | url }}">{{ t.portfolio.sample_label }}</a>
