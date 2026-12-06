@@ -482,66 +482,63 @@
   const requiredMsg = form.getAttribute("data-required") || "";
   const invalidEmailMsg = form.getAttribute("data-invalid-email") || "";
 
-  function setSending(on) {
-    if (!submitBtn) {
-      return;
-    }
-    submitBtn.disabled = on;
-    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
-    if (submitIdle) {
-      submitIdle.hidden = on;
-    }
-    if (submitBusy) {
-      submitBusy.hidden = !on;
-    }
-  }
-
-  function hideOverlay() {
-    if (!overlay) {
-      return;
-    }
-    overlay.hidden = true;
-    overlay.removeAttribute("role");
-    overlay.removeAttribute("aria-live");
-    overlay.setAttribute("aria-hidden", "true");
-    form.classList.remove("has-overlay");
-    if (fieldsEl && "inert" in fieldsEl) {
-      fieldsEl.inert = false;
-    }
-  }
-
-  function showOverlay(kind) {
-    if (!overlay || !successPanel || !errorPanel) {
-      return;
-    }
-    switch (kind) {
+  function setFormState(state) {
+    switch (state) {
+      case "idle":
+      case "sending":
       case "success":
-        successPanel.hidden = false;
-        errorPanel.hidden = true;
-        overlay.setAttribute("role", "status");
-        overlay.setAttribute("aria-live", "polite");
-        break;
       case "error":
-        successPanel.hidden = true;
-        errorPanel.hidden = false;
-        overlay.setAttribute("role", "alert");
-        overlay.setAttribute("aria-live", "assertive");
         break;
       default: {
-        const _exhaustive = kind;
+        const _exhaustive = state;
         void _exhaustive;
         return;
       }
     }
-    overlay.hidden = false;
-    overlay.setAttribute("aria-hidden", "false");
-    form.classList.add("has-overlay");
-    if (fieldsEl && "inert" in fieldsEl) {
-      fieldsEl.inert = true;
+
+    form.dataset.state = state;
+
+    if (submitBtn) {
+      const sending = state === "sending";
+      submitBtn.disabled = sending;
+      submitBtn.setAttribute("aria-busy", sending ? "true" : "false");
     }
-    const title = kind === "error" ? errorTitle : successTitle;
-    if (title) {
-      title.focus({ preventScroll: true });
+    if (submitIdle) {
+      submitIdle.hidden = state === "sending";
+    }
+    if (submitBusy) {
+      submitBusy.hidden = state !== "sending";
+    }
+
+    const overlayOn = state === "success" || state === "error";
+    if (overlay) {
+      overlay.hidden = !overlayOn;
+      overlay.setAttribute("aria-hidden", overlayOn ? "false" : "true");
+      if (state === "success") {
+        overlay.setAttribute("role", "status");
+        overlay.setAttribute("aria-live", "polite");
+      } else if (state === "error") {
+        overlay.setAttribute("role", "alert");
+        overlay.setAttribute("aria-live", "assertive");
+      } else {
+        overlay.removeAttribute("role");
+        overlay.removeAttribute("aria-live");
+      }
+    }
+    if (successPanel) {
+      successPanel.hidden = state !== "success";
+    }
+    if (errorPanel) {
+      errorPanel.hidden = state !== "error";
+    }
+    if (fieldsEl && "inert" in fieldsEl) {
+      fieldsEl.inert = overlayOn;
+    }
+
+    if (state === "success" && successTitle) {
+      successTitle.focus({ preventScroll: true });
+    } else if (state === "error" && errorTitle) {
+      errorTitle.focus({ preventScroll: true });
     }
   }
 
@@ -596,6 +593,7 @@
   }
 
   form.querySelectorAll("input[required], textarea[required]").forEach(bindValidity);
+  setFormState("idle");
 
   function formPayload(provider) {
     const snapshot = snapshotForm();
@@ -636,11 +634,11 @@
     const snapshot = snapshotForm();
     const payload = formPayload(provider);
     if (!payload) {
-      showOverlay("error");
+      setFormState("error");
       return;
     }
 
-    setSending(true);
+    setFormState("sending");
     try {
       const response = await fetch(url, {
         method: "POST",
@@ -651,22 +649,21 @@
         body: JSON.stringify(payload),
       });
       const json = await response.json().catch(() => ({}));
-      if (!response.ok || json.success === false) {
-        throw new Error("send failed");
+      if (json.success === true) {
+        fillSuccess(snapshot);
+        setFormState("success");
+        return;
       }
-      fillSuccess(snapshot);
-      showOverlay("success");
+      setFormState("error");
     } catch {
-      showOverlay("error");
-    } finally {
-      setSending(false);
+      setFormState("error");
     }
   }
 
   if (againBtn) {
     againBtn.addEventListener("click", () => {
       form.reset();
-      hideOverlay();
+      setFormState("idle");
       const first = form.querySelector("input[name='name']");
       if (first) {
         first.focus();
@@ -676,7 +673,7 @@
 
   if (retryBtn) {
     retryBtn.addEventListener("click", () => {
-      hideOverlay();
+      setFormState("idle");
       if (submitBtn) {
         submitBtn.focus();
       }
@@ -694,7 +691,7 @@
       default: {
         const _never = provider;
         void _never;
-        showOverlay("error");
+        setFormState("error");
       }
     }
   });

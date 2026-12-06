@@ -18,6 +18,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--bg);
@@ -760,9 +764,21 @@ h3 {
 }
 
 .form-submit-busy {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.5rem;
+}
+
+.contact-form[data-state="sending"] [data-submit-idle] {
+  display: none !important;
+}
+
+.contact-form[data-state="sending"] [data-submit-busy] {
+  display: inline-flex !important;
+}
+
+.contact-form:not([data-state="sending"]) [data-submit-busy] {
+  display: none !important;
 }
 
 .form-spinner {
@@ -775,7 +791,8 @@ h3 {
   animation: form-spin 0.7s linear infinite;
 }
 
-.contact-form.has-overlay {
+.contact-form[data-state="success"],
+.contact-form[data-state="error"] {
   overflow: hidden;
 }
 
@@ -783,29 +800,39 @@ h3 {
   position: absolute;
   inset: 0;
   z-index: 3;
-  display: flex;
+  display: none;
   flex-direction: column;
-  padding: 1.35rem 1.4rem 1.25rem;
+  padding: 1.35rem 1.4rem;
   overflow: auto;
   border-radius: inherit;
   background: var(--bg-elev);
   animation: form-overlay-in 320ms ease;
 }
 
-.form-overlay[hidden] {
-  display: none;
+.contact-form[data-state="success"] .form-overlay,
+.contact-form[data-state="error"] .form-overlay {
+  display: flex;
+}
+
+.contact-form:not([data-state="success"]):not([data-state="error"]) .form-overlay {
+  display: none !important;
 }
 
 .form-overlay-success,
 .form-overlay-error {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+}
+
+.contact-form[data-state="success"] [data-overlay-error],
+.contact-form[data-state="error"] [data-overlay-success] {
+  display: none !important;
 }
 
 .form-overlay-icon {
-  margin-bottom: 0.35rem;
+  margin: 0;
 }
 
 .form-overlay-icon .icon {
@@ -824,7 +851,7 @@ h3 {
 }
 
 .form-overlay-title {
-  margin: 0 0 0.45rem;
+  margin: 0;
   font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
   letter-spacing: -0.04em;
   line-height: 1.2;
@@ -835,7 +862,7 @@ h3 {
 }
 
 .form-overlay-lead {
-  margin: 0 0 1rem;
+  margin: 0;
   color: var(--muted);
   font-size: 1.02rem;
   line-height: 1.45;
@@ -844,18 +871,12 @@ h3 {
 .form-overlay-summary {
   display: grid;
   gap: 0.75rem;
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 0 0 1.15rem;
+  margin: 0;
 }
 
 .form-overlay-summary > div {
   display: grid;
   gap: 0.2rem;
-}
-
-.form-overlay-summary > div[hidden] {
-  display: none !important;
 }
 
 .form-overlay-summary dt {
@@ -884,19 +905,19 @@ h3 {
   white-space: pre-wrap;
 }
 
-.form-overlay-error {
-  justify-content: center;
-  gap: 0.35rem;
-}
-
 .form-overlay-error .form-overlay-title {
   color: #b42318;
 }
 
 .form-overlay .button {
-  justify-self: start;
+  flex: 0 0 auto;
+  align-self: start;
   width: max-content;
-  margin-bottom: 0.85rem;
+  margin: 0.15rem 0 0;
+}
+
+.form-overlay .form-alt {
+  margin: 0;
 }
 
 .form-alt {

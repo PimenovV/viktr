@@ -209,6 +209,7 @@
             class="contact-form card"
             id="contact-form"
             method="post"
+            data-state="idle"
             data-provider="{{ site.formProvider }}"
             data-key="{{ site.form.key if site.formProvider == 'web3forms' else '' }}"
             data-endpoint="{% if site.formProvider == 'web3forms' %}https://api.web3forms.com/submit{% elif site.formProvider == 'formspree' %}{{ site.form.endpoint }}{% endif %}"

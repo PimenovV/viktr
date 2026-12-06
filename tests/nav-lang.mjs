@@ -483,6 +483,56 @@ async function testSpecLinks(browser) {
   await context.close();
 }
 
+const FORM_VIEWPORTS = [
+  { name: "1920x1080", width: 1920, height: 1080 },
+  { name: "390x844", width: 390, height: 844 },
+];
+
+async function formUi(page) {
+  return page.evaluate(() => {
+    const form = document.getElementById("contact-form");
+    const idle = form.querySelector("[data-submit-idle]");
+    const busy = form.querySelector("[data-submit-busy]");
+    const overlay = form.querySelector("[data-form-overlay]");
+    const success = form.querySelector("[data-overlay-success]");
+    const error = form.querySelector("[data-overlay-error]");
+    const again = form.querySelector("[data-form-again]");
+    const message = form.querySelector("[data-summary-message]");
+    const alts = [...form.querySelectorAll(".form-overlay .form-alt")].filter(
+      (el) => el.offsetParent !== null || (el.getClientRects().length > 0 && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden"),
+    );
+    function vis(el) {
+      if (!el) {
+        return false;
+      }
+      const style = getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") {
+        return false;
+      }
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    }
+    function overlap(a, b) {
+      if (!a || !b || !vis(a) || !vis(b)) {
+        return false;
+      }
+      const ar = a.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+      return ar.left < br.right - 1 && ar.right > br.left + 1 && ar.top < br.bottom - 1 && ar.bottom > br.top + 1;
+    }
+    return {
+      state: form.getAttribute("data-state"),
+      idleVisible: vis(idle),
+      busyVisible: vis(busy),
+      overlayVisible: vis(overlay),
+      successVisible: vis(success),
+      errorVisible: vis(error),
+      againOverMessage: overlap(again, message),
+      visibleOverlayAlts: alts.filter((el) => vis(el)).length,
+    };
+  });
+}
+
 async function testContactForm(browser) {
   const cases = [
     {
@@ -515,96 +565,125 @@ async function testContactForm(browser) {
   ];
 
   for (const item of cases) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    const page = await context.newPage();
-    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const vp of FORM_VIEWPORTS) {
+      const label = `${item.lang} ${vp.name}`;
+      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const page = await context.newPage();
+      await page.emulateMedia({ reducedMotion: "reduce" });
 
-    let releaseSuccess;
-    const holdSuccess = new Promise((resolve) => {
-      releaseSuccess = resolve;
-    });
-
-    await page.route("https://api.web3forms.com/submit", async (route) => {
-      await holdSuccess;
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({ success: true }),
+      let releaseSuccess;
+      const holdSuccess = new Promise((resolve) => {
+        releaseSuccess = resolve;
       });
-    });
 
-    await page.goto(`${BASE}/${item.lang}/#contact`, { waitUntil: "networkidle" });
-    await page.waitForSelector("#contact-form");
-
-    await page.locator("[data-form-submit]").click();
-    const requiredMessage = await page.locator('#contact-form input[name="name"]').evaluate((el) => el.validationMessage);
-    assert(requiredMessage === item.required, `${item.lang} required validation is localized (got ${requiredMessage})`);
-
-    await page.locator('#contact-form input[name="name"]').fill("Site test");
-    await page.locator('#contact-form input[name="email"]').fill("overlay@example.com");
-    await page.locator('#contact-form input[name="pair"]').fill("EN→CS");
-    await page.locator('#contact-form textarea[name="message"]').fill("Hello\n\nLine two");
-
-    const submitClick = page.locator("[data-form-submit]").click();
-    await page.waitForFunction(() => document.querySelector("[data-form-submit]")?.getAttribute("aria-busy") === "true");
-    assert(await page.locator("[data-form-submit]").isDisabled(), `${item.lang} submit is disabled while sending`);
-    assert(await page.locator("[data-submit-busy]").isVisible(), `${item.lang} shows Sending state`);
-    releaseSuccess();
-    await submitClick;
-    await page.waitForSelector("[data-form-overlay]:not([hidden])");
-
-    const overlay = page.locator("[data-form-overlay]");
-    assert(await overlay.isVisible(), `${item.lang} success overlay is visible`);
-    assert((await overlay.getAttribute("role")) === "status", `${item.lang} success overlay is role=status`);
-    assert((await page.locator("[data-overlay-success-title]").textContent()).trim() === item.sent, `${item.lang} overlay heading`);
-    assert((await page.locator("[data-overlay-reply]").textContent()).trim() === item.reply, `${item.lang} overlay reply line`);
-    assert((await page.locator("[data-summary-name]").textContent()) === "Site test", `${item.lang} summary name`);
-    assert((await page.locator("[data-summary-email]").textContent()) === "overlay@example.com", `${item.lang} summary email`);
-    assert((await page.locator("[data-summary-pair]").textContent()) === "EN→CS", `${item.lang} summary pair`);
-    assert((await page.locator("[data-summary-message]").textContent()) === "Hello\n\nLine two", `${item.lang} summary keeps line breaks`);
-    assert(await page.locator("#contact-form input[name='name']").inputValue() === "Site test", `${item.lang} keeps typed values under overlay`);
-    assert((await page.locator("[data-form-again]").textContent()).trim() === item.again, `${item.lang} send-another label`);
-
-    await page.locator("[data-form-again]").click();
-    assert(await overlay.isHidden(), `${item.lang} overlay hides after send another`);
-    assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "", `${item.lang} send another resets the form`);
-
-    await page.locator('#contact-form input[name="name"]').fill("Site test");
-    await page.locator('#contact-form input[name="email"]').fill("overlay@example.com");
-    await page.locator('#contact-form input[name="pair"]').fill("");
-    await page.locator('#contact-form textarea[name="message"]').fill("No pair");
-    await page.locator("[data-form-submit]").click();
-    await page.waitForSelector("[data-form-overlay]:not([hidden])");
-    assert(
-      (await page.locator("[data-summary-pair-row]").getAttribute("hidden")) !== null,
-      `${item.lang} omits empty language pair`,
-    );
-    await page.locator("[data-form-again]").click();
-
-    await page.unroute("https://api.web3forms.com/submit");
-    await page.route("https://api.web3forms.com/submit", async (route) => {
-      await route.fulfill({
-        status: 500,
-        contentType: "application/json",
-        body: JSON.stringify({ success: false }),
+      await page.route("https://api.web3forms.com/submit", async (route) => {
+        await holdSuccess;
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({ success: true }),
+        });
       });
-    });
 
-    await page.locator('#contact-form input[name="name"]').fill("Keep me");
-    await page.locator('#contact-form input[name="email"]').fill("keep@example.com");
-    await page.locator('#contact-form textarea[name="message"]').fill("Still here");
-    await page.locator("[data-form-submit]").click();
-    await page.waitForSelector("[data-form-overlay]:not([hidden]) [data-overlay-error]:not([hidden])");
-    assert((await page.locator("[data-overlay-error-title]").textContent()).trim() === item.error, `${item.lang} error heading`);
-    assert((await page.locator("[data-form-retry]").textContent()).trim() === item.retry, `${item.lang} retry label`);
-    assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "Keep me", `${item.lang} error keeps typed content`);
-    assert((await overlay.getAttribute("role")) === "alert", `${item.lang} error overlay is role=alert`);
+      await page.goto(`${BASE}/${item.lang}/#contact`, { waitUntil: "networkidle" });
+      await page.waitForSelector("#contact-form");
 
-    await page.locator("[data-form-retry]").click();
-    assert(await overlay.isHidden(), `${item.lang} retry hides the error overlay`);
-    assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "Keep me", `${item.lang} retry still keeps content`);
+      let ui = await formUi(page);
+      assert(ui.state === "idle", `${label} starts idle (got ${ui.state})`);
+      assert(ui.idleVisible, `${label} idle shows the send label`);
+      assert(!ui.busyVisible, `${label} spinner is hidden on load`);
+      assert(!ui.overlayVisible, `${label} overlay is hidden on load`);
+      assert(!ui.successVisible && !ui.errorVisible, `${label} no overlay panels on load`);
 
-    await context.close();
+      await page.locator("[data-form-submit]").click();
+      const requiredMessage = await page.locator('#contact-form input[name="name"]').evaluate((el) => el.validationMessage);
+      assert(requiredMessage === item.required, `${label} required validation is localized (got ${requiredMessage})`);
+
+      await page.locator('#contact-form input[name="name"]').fill("Site test");
+      ui = await formUi(page);
+      assert(!ui.busyVisible, `${label} spinner stays hidden while typing`);
+      assert(ui.state === "idle", `${label} stays idle while typing`);
+
+      await page.locator('#contact-form input[name="email"]').fill("overlay@example.com");
+      await page.locator('#contact-form input[name="pair"]').fill("EN→CS");
+      await page.locator('#contact-form textarea[name="message"]').fill("Hello\n\nLine two");
+
+      const submitClick = page.locator("[data-form-submit]").click();
+      await page.waitForFunction(() => document.getElementById("contact-form")?.getAttribute("data-state") === "sending");
+      ui = await formUi(page);
+      assert(ui.state === "sending", `${label} state is sending`);
+      assert(await page.locator("[data-form-submit]").isDisabled(), `${label} submit is disabled while sending`);
+      assert(ui.busyVisible, `${label} shows spinner and Sending`);
+      assert(!ui.idleVisible, `${label} send label is replaced, not appended`);
+      assert(!ui.overlayVisible, `${label} overlay stays hidden while sending`);
+      releaseSuccess();
+      await submitClick;
+      await page.waitForFunction(() => document.getElementById("contact-form")?.getAttribute("data-state") === "success");
+
+      ui = await formUi(page);
+      assert(ui.state === "success", `${label} state is success`);
+      assert(ui.overlayVisible && ui.successVisible, `${label} success overlay is visible`);
+      assert(!ui.errorVisible, `${label} error block is not rendered on success`);
+      assert(!ui.againOverMessage, `${label} send-another does not overlap the message box`);
+      assert(ui.visibleOverlayAlts === 1, `${label} success overlay has one email line (got ${ui.visibleOverlayAlts})`);
+      assert((await page.locator("[data-form-overlay]").getAttribute("role")) === "status", `${label} success overlay is role=status`);
+      assert((await page.locator("[data-overlay-success-title]").textContent()).trim() === item.sent, `${label} overlay heading`);
+      assert((await page.locator("[data-overlay-reply]").textContent()).trim() === item.reply, `${label} overlay reply line`);
+      assert((await page.locator("[data-summary-name]").textContent()) === "Site test", `${label} summary name`);
+      assert((await page.locator("[data-summary-pair]").textContent()) === "EN→CS", `${label} summary pair`);
+      assert((await page.locator("[data-summary-message]").textContent()) === "Hello\n\nLine two", `${label} summary keeps line breaks`);
+      assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "Site test", `${label} keeps typed values under overlay`);
+      assert((await page.locator("[data-form-again]").textContent()).trim() === item.again, `${label} send-another label`);
+
+      await page.locator("[data-form-again]").click();
+      ui = await formUi(page);
+      assert(ui.state === "idle", `${label} send another returns to idle`);
+      assert(!ui.overlayVisible, `${label} overlay hides after send another`);
+      assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "", `${label} send another resets the form`);
+
+      await page.locator('#contact-form input[name="name"]').fill("Site test");
+      await page.locator('#contact-form input[name="email"]').fill("overlay@example.com");
+      await page.locator('#contact-form input[name="pair"]').fill("");
+      await page.locator('#contact-form textarea[name="message"]').fill("No pair");
+      await page.locator("[data-form-submit]").click();
+      await page.waitForFunction(() => document.getElementById("contact-form")?.getAttribute("data-state") === "success");
+      assert(
+        (await page.locator("[data-summary-pair-row]").getAttribute("hidden")) !== null,
+        `${label} omits empty language pair`,
+      );
+      await page.locator("[data-form-again]").click();
+
+      await page.unroute("https://api.web3forms.com/submit");
+      await page.route("https://api.web3forms.com/submit", async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({ success: false, message: "blocked" }),
+        });
+      });
+
+      await page.locator('#contact-form input[name="name"]').fill("Keep me");
+      await page.locator('#contact-form input[name="email"]').fill("keep@example.com");
+      await page.locator('#contact-form textarea[name="message"]').fill("Still here");
+      await page.locator("[data-form-submit]").click();
+      await page.waitForFunction(() => document.getElementById("contact-form")?.getAttribute("data-state") === "error");
+      ui = await formUi(page);
+      assert(ui.state === "error", `${label} HTTP 200 with success:false is error`);
+      assert(ui.errorVisible, `${label} error overlay is visible`);
+      assert(!ui.successVisible, `${label} success is not rendered on error`);
+      assert((await page.locator("[data-overlay-error-title]").textContent()).trim() === item.error, `${label} error heading`);
+      assert((await page.locator("[data-form-retry]").textContent()).trim() === item.retry, `${label} retry label`);
+      assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "Keep me", `${label} error keeps typed content`);
+      assert((await page.locator("[data-form-overlay]").getAttribute("role")) === "alert", `${label} error overlay is role=alert`);
+
+      await page.locator("[data-form-retry]").click();
+      ui = await formUi(page);
+      assert(ui.state === "idle", `${label} retry returns to idle`);
+      assert(!ui.overlayVisible, `${label} retry hides the error overlay`);
+      assert((await page.locator('#contact-form input[name="name"]').inputValue()) === "Keep me", `${label} retry still keeps content`);
+
+      await context.close();
+    }
   }
 }
 
