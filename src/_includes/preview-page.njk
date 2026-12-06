@@ -82,7 +82,7 @@
     </header>
 
     <main id="content">
-      <div class="band">
+      <div class="band band-hero">
         <section class="wrap hero" id="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
             <h1 id="hero-title">{{ t.hero.title }}</h1>
@@ -101,12 +101,12 @@
                 <source
                   type="image/webp"
                   srcset="{{ ('/' + site.portrait.webp400) | url }} 400w, {{ ('/' + site.portrait.webp) | url }} 800w"
-                  sizes="(max-width: 720px) min(100vw - 3rem, 22rem), min(38vw, 28rem)"
+                  sizes="(max-width: 720px) min(100vw - 3rem, 20rem), min(32vw, 21.5rem)"
                 >
                 <img
                   src="{{ ('/' + site.portrait.jpg) | url }}"
                   srcset="{{ ('/' + site.portrait.jpg400) | url }} 400w, {{ ('/' + site.portrait.jpg) | url }} 800w"
-                  sizes="(max-width: 720px) min(100vw - 3rem, 22rem), min(38vw, 28rem)"
+                  sizes="(max-width: 720px) min(100vw - 3rem, 20rem), min(32vw, 21.5rem)"
                   width="{{ site.portrait.width }}"
                   height="{{ site.portrait.height }}"
                   alt="{{ t.about.photo_alt }}"
@@ -166,43 +166,40 @@
       </section>
 
       <section class="band" aria-labelledby="process-title">
-        <div class="wrap split">
-          <header class="split-head">
+        <div class="wrap split process-split">
+          <header class="process-head">
             <h2 class="section-heading" id="process">{{ t.process.title }}</h2>
             <p class="section-lead">{{ t.process.intro }}</p>
           </header>
-          <div class="split-body">
-            <ol class="job-steps">
-              {% for step in process.steps %}
-                {% set stepKey = loop.index0 | string %}
-                {% set lead = t.process.step_leads[stepKey] if t.process.step_leads and t.process.step_leads[stepKey] else step.lead[lang] %}
-                <li>
-                  <span class="step-num" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
-                  <h3>
-                    {{ step.title[lang] }}
-                    {% if step.optional %}
-                      <span class="tag">{{ t.process.optional }}</span>
-                    {% endif %}
-                  </h3>
-                  <p>{{ lead }}</p>
-                  <p class="deliverable"><span class="quiet">{{ t.process.deliverable }}</span> {{ step.deliverable[lang] }}</p>
-                </li>
-              {% endfor %}
-            </ol>
-            <p class="formats-line"><span class="quiet">{{ t.process.formats_label }}.</span> {{ process.formats | join(", ") }}. {{ t.process.formats_note }}</p>
-            <p class="nda-line">{{ t.process.nda_body }}</p>
-          </div>
+          <ol class="job-steps">
+            {% for step in process.steps %}
+              {% set stepKey = loop.index0 | string %}
+              {% set lead = t.process.step_leads[stepKey] if t.process.step_leads and t.process.step_leads[stepKey] else step.lead[lang] %}
+              <li>
+                <span class="step-num" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+                <h3>
+                  {{ step.title[lang] }}
+                  {% if step.optional %}
+                    <span class="tag">{{ t.process.optional }}</span>
+                  {% endif %}
+                </h3>
+                <p>{{ lead }}</p>
+                <p class="deliverable"><span class="quiet">{{ t.process.deliverable }}</span> {{ step.deliverable[lang] }}</p>
+              </li>
+            {% endfor %}
+          </ol>
+          <p class="formats-line"><span class="quiet">{{ t.process.formats_label }}.</span> {{ process.formats | join(", ") }}. {{ t.process.formats_note }}</p>
+          <p class="nda-line">{{ t.process.nda_body }}</p>
         </div>
       </section>
 
       <section class="band band-alt" aria-labelledby="spec-title">
-        <div class="wrap split">
-          <header class="split-head">
+        <div class="wrap split fields-split">
+          <header class="fields-head">
             <h2 class="section-heading" id="specializations">{{ t.specializations.title }}</h2>
             <p class="section-lead">{{ t.specializations.intro }}</p>
           </header>
-          <div class="split-body">
-            <ul class="field-grid">
+          <ul class="field-grid">
               {% for item in specializations.items %}
                 {% set related = portfolio.cases | workExamplesFor(item.id) %}
                 <li class="field-item" id="spec-{{ item.id }}">
@@ -218,7 +215,6 @@
                 </li>
               {% endfor %}
             </ul>
-          </div>
         </div>
       </section>
 

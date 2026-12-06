@@ -58,7 +58,7 @@
   },
   "process": {
     "title": "Jak zakázka probíhá",
-    "intro": "Osm kroků od prvních souborů k opravenému předání. Krok 5 jen na vyžádání.",
+    "intro": "Osm kroků. Krok 5 jen na vyžádání.",
     "deliverable": "Výstup:",
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Tyto a další formáty, které jdou otevřít v nástroji CAT (computer-assisted translation).",

@@ -58,7 +58,7 @@
   },
   "process": {
     "title": "How a job runs",
-    "intro": "Eight steps from the first files to a corrected delivery. Step 5 is only when you ask for it.",
+    "intro": "Eight steps. Step 5 only on request.",
     "deliverable": "Deliverable:",
     "formats_label": "Typical file formats",
     "formats_note": "These and other formats that open in a computer-assisted translation (CAT) tool.",
