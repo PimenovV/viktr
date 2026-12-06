@@ -118,9 +118,9 @@
         "ru": "Итоговый формат и вёрстка"
       },
       "lead": {
-        "en": "I export the bilingual file back to the original format (Word, Excel, InDesign, PDF and others) and check layout, fonts, text length, dates and units in the final document.",
-        "cs": "Exportuji bilingální soubor zpět do původního formátu (Word, Excel, InDesign, PDF a další) a zkontroluji rozvržení, písma, délku textu, data a jednotky ve finálním dokumentu.",
-        "ru": "Экспортирую двуязычный файл в исходный формат (Word, Excel, InDesign, PDF и др.) и проверяю вёрстку, шрифты, длину текста, даты и единицы в итоговом документе."
+        "en": "I export the bilingual file back to the original format (Word, Excel, PowerPoint, PDF, IDML and others) and check text, dates and units. IDML is handled as text only, not as layout work.",
+        "cs": "Exportuji bilingální soubor zpět do původního formátu (Word, Excel, PowerPoint, PDF, IDML a další) a zkontroluji text, data a jednotky. IDML zpracovávám jen jako text, ne jako sazbu.",
+        "ru": "Экспортирую двуязычный файл в исходный формат (Word, Excel, PowerPoint, PDF, IDML и др.) и проверяю текст, даты и единицы. IDML обрабатываю только как текст, не как вёрстку."
       },
       "icon": "layout",
       "optional": false,

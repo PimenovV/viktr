@@ -71,7 +71,7 @@
               {% for pair in pairs %}
                 <li>
                   <span class="pair-code">{{ pair.code }}</span>
-                  <span class="pair-names">{{ pair.left[lang] }} <span aria-hidden="true">↔</span> {{ pair.right[lang] }}</span>
+                  <span class="pair-names">{{ pair.left[lang] }} <span aria-hidden="true">{{ pair.arrow or "→" }}</span> {{ pair.right[lang] }}</span>
                 </li>
               {% endfor %}
             </ul>

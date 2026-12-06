@@ -46,7 +46,7 @@
   "specializations": {
     "kicker": "Subject matter",
     "title": "I translate in the fields I know as an engineer.",
-    "intro": "Five fields I translate, with the document types that usually come with them.",
+    "intro": "Fields I translate, with the document types that usually come with them.",
     "why_label": "Why my engineering background helps",
     "examples_label": "Work examples",
     "examples_fallback": "See work examples"
@@ -56,13 +56,13 @@
     "title": "Mechanical engineer and linguist based in the Czech Republic.",
     "paragraphs": [
       "I have been a freelance technical translator since 2012, based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
-      "I graduated from Kharkiv Polytechnic Institute in 2014 with a master’s degree in mechanical engineering. Mechanical and power engineering are also the fields I translate.",
-      "That combination is what I offer: translations by someone who reads drawings, operating instructions and safety rules as an engineer, not only as a linguist."
+      "I hold a master’s in mechanical engineering from Kharkiv Polytechnic Institute (NTU KhPI, 2014). The degree is recognised in the Czech Republic (title Ing.). I worked as a design engineer in 2014–2015.",
+      "I have worked at Synthesia a.s. in Pardubice since 2016: chemist, then technician, and power plant engineer since 2023, so I know plant documentation from the inside."
     ],
     "languages_label": "Working languages",
     "languages": "English, Czech, Russian, Ukrainian",
     "education_label": "Education",
-    "education": "Master’s in mechanical engineering, Kharkiv Polytechnic Institute (2014)",
+    "education": "Master’s in mechanical engineering, Kharkiv Polytechnic Institute (NTU KhPI, 2014); recognised in the Czech Republic (Ing.)",
     "photo_todo": "TODO: add a portrait — replace assets/img/portrait-placeholder.svg or set site.portrait in src/_data/site.js",
     "photo_alt": "Viktor Pimenov, technical translator",
     "cv": "Download CV"

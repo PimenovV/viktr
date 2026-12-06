@@ -26,42 +26,55 @@
         "label": "Technický překladatel na volné noze"
       },
       {
-        "value": "5",
-        "label": "Jazykové kombinace",
-        "detail": "EN, CS, RU, UK"
+        "value": "3M+",
+        "kicker": "Slov",
+        "label": "Přeloženo a redigováno"
       },
       {
-        "value": "2014",
-        "kicker": "Inženýr",
-        "label": "Magisterské studium strojního inženýrství"
+        "value": "Ing.",
+        "kicker": "2014",
+        "label": "Magisterské studium strojního inženýrství, uznané v České republice",
+        "wide": true
       },
       {
         "value": "Trados Studio",
-        "label": "Také Phrase a memoQ",
+        "label": "memoQ, Phrase",
         "wide": true
       }
     ]
   },
   "services": {
     "title": "Služby",
-    "intro": "Technická dokumentace a bodované hodnocení kvality hotových překladů, když ho potřebujete.",
-    "translation": {
-      "title": "Překlad",
-      "body": "Překlad technické dokumentace s jednotnou terminologií v celé zakázce. Standardně pracuji v nástroji Trados Studio, případně v Phrase nebo memoQ, pokud to projekt vyžaduje."
-    },
-    "lqa": {
-      "title": "Hodnocení kvality překladu (LQA)",
-      "body": "Strukturovaná revize hotového překladu se skórováním podle typologie chyb DQF-MQM. Hodí se, když potřebujete bodovanou zprávu o kvalitě, nikoli nový překlad."
-    },
-    "pairs_title": "Jazykové kombinace",
-    "pairs_both": "oběma směry"
+    "intro": "Překlad, redakce, post-editing strojového překladu a bodované hodnocení kvality.",
+    "items": [
+      {
+        "title": "Překlad",
+        "body": "Technická dokumentace s jednotnou terminologií. Pro zakázku sestavím nebo použiji glosář a terminologickou databázi. Standardně Trados Studio; Phrase nebo memoQ, pokud to projekt vyžaduje."
+      },
+      {
+        "title": "Redakce / revize",
+        "body": "Bilingvní redakce hotového překladu proti zdroji."
+      },
+      {
+        "title": "Post-editing strojového překladu (MTPE)",
+        "body": "Post-editing strojově přeloženého technického textu v CAT nástroji, v kvalitě, kterou zakázka vyžaduje."
+      },
+      {
+        "title": "Hodnocení kvality překladu (LQA)",
+        "body": "Strukturovaná revize hotového překladu se skórováním podle typologie chyb DQF-MQM."
+      }
+    ],
+    "pairs_title": "Jazykové kombinace podle objemu",
+    "pairs_also": "Také: RU→CS, EN↔CS na vyžádání",
+    "pairs_footnote": "Doložené objemy od roku 2013, zaokrouhleno; skutečné úhrny jsou vyšší."
   },
   "process": {
     "title": "Jak zakázka probíhá",
     "intro": "Osm kroků. Krok 5 jen na vyžádání.",
     "deliverable": "Výstup:",
     "formats_label": "Běžné formáty souborů",
-    "formats_note": "Tyto a další formáty, které jdou otevřít v nástroji CAT (computer-assisted translation).",
+    "formats_note": "Word, Excel, PowerPoint, PDF, IDML a další formáty, které jdou otevřít v nástroji CAT (computer-assisted translation). IDML zpracovávám jen jako text.",
+    "tm_rate": "Opakování a plné shody z vaší překladové paměti účtuji sníženou sazbou.",
     "on_request": "Na vyžádání",
     "optional": "Volitelně",
     "step_leads": {
@@ -70,49 +83,54 @@
   },
   "specializations": {
     "title": "Obory, ve kterých pracuji",
-    "intro": "Znám je z praxe; u každého uvádím typické dokumenty.",
+    "intro": "Obory s doloženými zakázkami a typy dokumentů, které k nim obvykle patří.",
     "typical_docs": "Typické dokumenty:",
     "see_example": "Ukázka →",
     "examples_label": "Ukázka →",
     "examples_fallback": "Ukázky práce",
     "fields": {
-      "mechanical": "Manuály, výkresy a kusovníky – čtu je jako inženýr, ne odhadem.",
-      "power": "Provozní manuály, datové listy a zprávy k průmyslovým a energetickým zařízením.",
-      "chemical": "Kroky v procesní bezpečnosti musejí zůstat jednoznačné; SOP a bezpečnostní text beru jako bezpečnostně kritický.",
-      "automation": "Texty řídicího systému a rozhraní musejí odpovídat tomu, jak stroj funguje.",
-      "automotive": "Provozní postupy a dílenské pokyny, nejen výroba pneumatik."
+      "automotive": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky.",
+      "agri": "Návody k obsluze a servisní manuály pro John Deere, Caterpillar, Terex a SANY.",
+      "machine-tools": "Dokumentace k obráběcím strojům a průmyslovým zařízením, včetně Makino a Dürr.",
+      "it-software": "Uživatelské rozhraní a dokumentace pro Dell, Cisco a Apple.",
+      "safety-chemical": "Dokumenty BOZP, procesní bezpečnosti a školení, včetně provozních předpisů chemického závodu.",
+      "power": "Dokumentace k energetickým zařízením, včetně zprávy z jaderného průmyslu.",
+      "aerospace": "Uživatelské a servisní manuály k elektronice sledování letového provozu."
     }
   },
   "portfolio": {
     "title": "Ukázky práce",
-    "intro": "Typické zakázky. Soubory zůstávají důvěrné; klienta zde nejmenuji.",
+    "intro": "Zakázky z evidence. Názvy agentur neuvádím; značky koncových klientů jen tam, kde to je možné.",
     "open": "Podrobnosti",
+    "year_label": "Rok",
     "field_label": "Obor",
     "pair_label": "Kombinace",
     "service_label": "Služba",
     "docs_label": "Dokument",
+    "volume_label": "Rozsah",
     "description_label": "Popis",
     "hard_label": "Co bylo obtížné",
-    "facts": {
-      "tyre-sops": "SOP a bezpečnostní pokyny pro automobilovou pneumatikárnu, čeština → ukrajinština. Úkolem bylo držet názvy rizik a OOPP v souladu s existující ukrajinskou dokumentací závodu a nechat rozkazovací dílenský jazyk jednoznačný.",
-      "mech-power-docs": "Provozní, servisní a technická dokumentace ve strojírenství a energetice, angličtina/čeština → ruština/ukrajinština. Terminologie musela zůstat jednotná v celém souboru dokumentů v CAT nástroji; provozní a servisní pokyny jasně oddělené.",
-      "lqa-en-uk": "Revize překladů z angličtiny do ukrajinštiny se skórováním DQF-MQM – strukturovaná zpráva o kvalitě, nikoli nový překlad. Stejné kategorie chyb i závažnost v celém souboru."
-    }
+    "client_label": "Klient",
+    "client_nda": "Klient pod NDA"
   },
   "about": {
     "title": "O mně",
     "approved_title": "Strojní inženýr a lingvista působící v České republice",
     "paragraphs": [
-      "Jsem <strong>technický překladatel na volné noze od roku 2012</strong>, žiji v Pardubicích. Původem jsem z Ukrajiny.",
-      "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil <strong>magisterské studium strojního inženýrství</strong>. Strojírenství a energetika jsou také obory, které překládám.",
-      "V tom spočívá smysl mé práce: překlady od člověka, který výkresy, provozní předpisy i bezpečnostní pravidla čte jako inženýr, nejen jako překladatel."
+      "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Magisterské studium strojního inženýrství jsem dokončil v roce 2014 na Charkovském polytechnickém institutu (NTU KhPI); titul je v České republice uznaný (Ing.). Provozní dokumentaci znám zevnitř: od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích."
+    ],
+    "timeline": [
+      { "when": "2014–2015", "what": "Konstruktér, Poltavský turbomechanický závod" },
+      { "when": "2016", "what": "Chemik, Synthesia a.s., Pardubice" },
+      { "when": "2019", "what": "Technik, Synthesia a.s." },
+      { "when": "2023–", "what": "Energetik, Synthesia a.s." }
     ],
     "tools_title": "Nástroje",
-    "tools_intro": "Pracuji v CAT nástrojích: standardně Trados Studio, Phrase nebo memoQ, pokud v nich už klient pracuje.",
+    "tools_intro": "Trados Studio, memoQ, Phrase.",
     "languages_label": "Pracovní jazyky",
     "languages": "angličtina, čeština, ruština, ukrajinština",
     "education_label": "Vzdělání",
-    "education": "Magisterské studium strojního inženýrství, Charkovský polytechnický institut (2014)"
+    "education": "Magisterské studium strojního inženýrství, Charkovský polytechnický institut (NTU KhPI, 2014); v České republice uznáno (Ing.)"
   },
   "contact": {
     "title": "Kontakt",

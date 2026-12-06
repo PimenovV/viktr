@@ -1,12 +1,62 @@
 {
-  "_comment": "Viktor: please review Key challenges. They are generic, inferred only from the existing descriptions — no clients, numbers or extra facts.",
   "cases": [
     {
-      "id": "tyre-sops",
+      "id": "air-traffic-manual",
+      "year": "2026",
       "industry": {
-        "en": "Tyre manufacturing",
-        "cs": "Výroba pneumatik",
-        "ru": "Производство шин"
+        "en": "Aerospace and air-traffic electronics",
+        "cs": "Letectví a elektronika řízení letového provozu",
+        "ru": "Авиация и электроника наблюдения за воздушным движением"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "service": {
+        "en": "Translation",
+        "cs": "Překlad",
+        "ru": "Перевод"
+      },
+      "title": {
+        "en": "Air-traffic surveillance system manual",
+        "cs": "Manuál systému sledování letového provozu",
+        "ru": "Руководство системы наблюдения за воздушным движением"
+      },
+      "description": {
+        "en": "User and maintenance manual for an air-traffic surveillance system.",
+        "cs": "Uživatelský a servisní manuál systému sledování letového provozu.",
+        "ru": "Руководство пользователя и обслуживания системы наблюдения за воздушным движением."
+      },
+      "volume": {
+        "en": "28.6k words",
+        "cs": "28,6 tis. slov",
+        "ru": "28,6 тыс. слов"
+      },
+      "challenges": [
+        {
+          "en": "Heavy tag load and strict terminology",
+          "cs": "Vysoká zátěž tagů a přísná terminologie",
+          "ru": "Большая нагрузка тегами и строгая терминология"
+        }
+      ],
+      "client": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "clientAllowed": false,
+      "sample": "",
+      "specializations": ["aerospace"],
+      "docTypes": ["manuals", "maintenance"]
+    },
+    {
+      "id": "plant-instructions",
+      "year": "2022–2026",
+      "industry": {
+        "en": "Automotive and manufacturing",
+        "cs": "Automobilový průmysl a výroba",
+        "ru": "Автомобильная промышленность и производство"
       },
       "pair": {
         "en": "CS → UK",
@@ -14,37 +64,26 @@
         "ru": "CS → UK"
       },
       "service": {
-        "en": "Translation",
-        "cs": "Překlad",
-        "ru": "Перевод"
+        "en": "Translation and post-editing",
+        "cs": "Překlad a post-editing",
+        "ru": "Перевод и постредактирование"
       },
       "title": {
-        "en": "SOPs and safety documents for tyre production",
-        "cs": "SOP a bezpečnostní dokumenty pro výrobu pneumatik",
-        "ru": "SOP и документы по технике безопасности для производства шин"
+        "en": "Plant work instructions and safety training",
+        "cs": "Pracovní instrukce a školení bezpečnosti ve výrobě",
+        "ru": "Рабочие инструкции и обучение по технике безопасности на производстве"
       },
       "description": {
-        "en": "Standard operating procedures and safety documents for car-tyre production. Shop-floor language that has to stay unambiguous in Ukrainian.",
-        "cs": "Standardní operační postupy a bezpečnostní dokumenty pro výrobu automobilových pneumatik. Provozní jazyk, který musí zůstat v ukrajinštině jednoznačný.",
-        "ru": "Стандартные операционные процедуры и документы по технике безопасности для производства автомобильных шин. Цеховой язык, который в украинском тексте должен оставаться однозначным."
+        "en": "Work instructions and safety training for automotive and tyre plants.",
+        "cs": "Pracovní instrukce a školení bezpečnosti pro automobilovou a pneumatikářskou výrobu.",
+        "ru": "Рабочие инструкции и обучение по технике безопасности для автомобильных и шинных заводов."
       },
-      "challenges": [
-        {
-          "en": "Consistent names for hazards and personal protective equipment (PPE)",
-          "cs": "Jednotné názvy rizik a OOPP",
-          "ru": "Единые названия опасностей и СИЗ"
-        },
-        {
-          "en": "Imperative mood in shop-floor instructions",
-          "cs": "Rozkazovací způsob v dílenských pokynech",
-          "ru": "Повелительное наклонение в цеховых инструкциях"
-        },
-        {
-          "en": "Safety and regulatory references kept exact",
-          "cs": "Přesné odkazy na bezpečnostní normy a předpisy",
-          "ru": "Точные отсылки к нормам безопасности"
-        }
-      ],
+      "volume": {
+        "en": "~364k words",
+        "cs": "~364 tis. slov",
+        "ru": "~364 тыс. слов"
+      },
+      "challenges": [],
       "client": {
         "en": "",
         "cs": "",
@@ -52,69 +91,16 @@
       },
       "clientAllowed": false,
       "sample": "",
-      "specializations": ["automotive", "chemical"],
-      "docTypes": ["sops", "safety"]
+      "specializations": ["automotive", "safety-chemical"],
+      "docTypes": ["work-instructions", "safety", "training"]
     },
     {
-      "id": "mech-power-docs",
+      "id": "forestry-revision",
+      "year": "2026",
       "industry": {
-        "en": "Mechanical and power engineering",
-        "cs": "Strojírenství a energetika",
-        "ru": "Машиностроение и энергетика"
-      },
-      "pair": {
-        "en": "EN/CS → RU/UK",
-        "cs": "EN/CS → RU/UK",
-        "ru": "EN/CS → RU/UK"
-      },
-      "service": {
-        "en": "Translation",
-        "cs": "Překlad",
-        "ru": "Перевод"
-      },
-      "title": {
-        "en": "Mechanical and power-engineering documents",
-        "cs": "Strojírenská a energetická dokumentace",
-        "ru": "Документация по машиностроению и энергетике"
-      },
-      "description": {
-        "en": "Operating, maintenance and equipment documents in mechanical and power engineering. Terminology kept consistent across the file set in a CAT tool.",
-        "cs": "Provozní, servisní a technická dokumentace k zařízením ve strojírenství a energetice. Jednotná terminologie v celém souboru dokumentů díky CAT nástroji.",
-        "ru": "Эксплуатационная, сервисная и техническая документация по оборудованию в машиностроении и энергетике. Единая терминология по всему комплекту файлов в CAT-системе."
-      },
-      "challenges": [
-        {
-          "en": "The same terms across the whole file set",
-          "cs": "Stejné termíny v celém souboru dokumentů",
-          "ru": "Одни и те же термины во всём комплекте файлов"
-        },
-        {
-          "en": "Operating and maintenance instructions kept clearly apart",
-          "cs": "Provozní a servisní pokyny jasně odlišené",
-          "ru": "Чёткое разделение эксплуатационных и сервисных инструкций"
-        },
-        {
-          "en": "Numbers, units and tags preserved in the CAT tool",
-          "cs": "Čísla, jednotky a tagy zachované v CAT nástroji",
-          "ru": "Числа, единицы и теги сохранены в CAT-системе"
-        }
-      ],
-      "client": {
-        "en": "",
-        "cs": "",
-        "ru": ""
-      },
-      "clientAllowed": false,
-      "sample": "",
-      "specializations": ["mechanical", "power"],
-      "docTypes": ["manuals", "maintenance"]
-    },
-    {
-      "id": "lqa-en-uk",
-      "industry": {
-        "en": "Linguistic quality assessment",
-        "cs": "Jazykové hodnocení kvality",
-        "ru": "Лингвистическая оценка качества"
+        "en": "Agricultural and construction machinery",
+        "cs": "Zemědělská a stavební technika",
+        "ru": "Сельскохозяйственная и строительная техника"
       },
       "pair": {
         "en": "EN → UK",
@@ -122,37 +108,26 @@
         "ru": "EN → UK"
       },
       "service": {
-        "en": "LQA",
-        "cs": "LQA",
-        "ru": "LQA"
+        "en": "Revision",
+        "cs": "Revize",
+        "ru": "Редактура"
       },
       "title": {
-        "en": "English-to-Ukrainian LQA",
-        "cs": "LQA z angličtiny do ukrajinštiny",
-        "ru": "LQA с английского на украинский"
+        "en": "Forestry machine manuals",
+        "cs": "Manuály lesnických strojů",
+        "ru": "Руководства лесных машин"
       },
       "description": {
-        "en": "Review of English-to-Ukrainian translations with DQF-MQM scoring — a structured quality report, not a new translation.",
-        "cs": "Revize hotových překladů z angličtiny do ukrajinštiny se skórováním DQF-MQM – strukturovaná zpráva o kvalitě, nikoli nový překlad.",
-        "ru": "Оценка готовых переводов с английского на украинский по модели DQF-MQM — структурированный отчёт о качестве, а не новый перевод."
+        "en": "Revision of forestry-machine user manuals.",
+        "cs": "Revize uživatelských manuálů lesnických strojů.",
+        "ru": "Редактура руководств пользователя лесных машин."
       },
-      "challenges": [
-        {
-          "en": "The same error categories throughout the file",
-          "cs": "Stejné kategorie chyb v celém souboru",
-          "ru": "Одни и те же категории ошибок по всему файлу"
-        },
-        {
-          "en": "Severity applied consistently (DQF-MQM)",
-          "cs": "Jednotné posuzování závažnosti chyb (DQF-MQM)",
-          "ru": "Единый подход к оценке серьёзности ошибок (DQF-MQM)"
-        },
-        {
-          "en": "A quality report, not a rewrite",
-          "cs": "Zpráva o kvalitě, ne nový překlad",
-          "ru": "Отчёт о качестве, а не новый перевод"
-        }
-      ],
+      "volume": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "challenges": [],
       "client": {
         "en": "",
         "cs": "",
@@ -160,8 +135,52 @@
       },
       "clientAllowed": false,
       "sample": "",
-      "specializations": [],
-      "docTypes": []
+      "specializations": ["agri"],
+      "docTypes": ["operator-manuals", "manuals"]
+    },
+    {
+      "id": "machine-agri-docs",
+      "year": "2018–2021",
+      "industry": {
+        "en": "Machine tools and agricultural machinery",
+        "cs": "Obráběcí stroje a zemědělská technika",
+        "ru": "Станки и сельхозтехника"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "service": {
+        "en": "Editing",
+        "cs": "Redakce",
+        "ru": "Редактирование"
+      },
+      "title": {
+        "en": "Machine-tool and agricultural machinery documentation",
+        "cs": "Dokumentace obráběcích strojů a zemědělské techniky",
+        "ru": "Документация станков и сельхозтехники"
+      },
+      "description": {
+        "en": "Machine-tool and agricultural machinery documentation, including John Deere and Makino.",
+        "cs": "Dokumentace obráběcích strojů a zemědělské techniky, včetně John Deere a Makino.",
+        "ru": "Документация станков и сельхозтехники, в том числе John Deere и Makino."
+      },
+      "volume": {
+        "en": "~470k words edited for John Deere",
+        "cs": "~470 tis. slov redakce pro John Deere",
+        "ru": "~470 тыс. слов правки для John Deere"
+      },
+      "challenges": [],
+      "client": {
+        "en": "End client: John Deere",
+        "cs": "Koncový klient: John Deere",
+        "ru": "Конечный заказчик: John Deere"
+      },
+      "clientAllowed": true,
+      "sample": "",
+      "specializations": ["machine-tools", "agri"],
+      "docTypes": ["manuals", "maintenance"]
     }
   ]
 }
