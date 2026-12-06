@@ -87,7 +87,7 @@
     "education_label": "Образование",
     "education": "Магистр, машиностроение, Харьковский политехнический институт (2014)",
     "photo_todo": "TODO: добавьте портрет — замените assets/img/portrait-placeholder.svg или задайте site.portrait в src/_data/site.js",
-    "photo_alt": "Заполнитель портрета Виктора Пименова",
+    "photo_alt": "Виктор Пименов, технический переводчик",
     "cv": "Скачать резюме"
   },
   "process": {

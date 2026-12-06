@@ -34,11 +34,16 @@
   <meta property="og:description" content="{{ metaDescription or t.meta.description }}">
   <meta property="og:url" content="{{ page.url | canonicalUrl(site.url) }}">
   <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:image" content="{{ (ogImage or '/assets/img/og-image.png') | canonicalUrl(site.url) }}">
+  {% set shareImage = ogImage or site.ogImage[lang] or '/assets/img/og-image-en.jpg' %}
+  <meta property="og:image" content="{{ shareImage | canonicalUrl(site.url) }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.about.photo_alt }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ metaTitle or t.meta.title }}">
   <meta name="twitter:description" content="{{ metaDescription or t.meta.description }}">
-  <meta name="twitter:image" content="{{ (ogImage or '/assets/img/og-image.png') | canonicalUrl(site.url) }}">
+  <meta name="twitter:image" content="{{ shareImage | canonicalUrl(site.url) }}">
+  <meta name="twitter:image:alt" content="{{ t.about.photo_alt }}">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +66,8 @@
         "addressLocality": {{ site.city | dump | safe }},
         "addressCountry": {{ site.countryCode | dump | safe }}
       },
-      "knowsLanguage": ["en", "cs", "ru", "uk"]{% if site.linkedin %},
+      "knowsLanguage": ["en", "cs", "ru", "uk"]{% if site.portrait %},
+      "image": {{ (('/' + site.portrait.webp) | canonicalUrl(site.url)) | dump | safe }}{% endif %}{% if site.linkedin %},
       "sameAs": [{{ site.linkedin | dump | safe }}]{% endif %}
     }
   </script>

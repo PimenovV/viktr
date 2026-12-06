@@ -19,7 +19,10 @@ export default {
     ogLocales: () => OG_LOCALES,
     isBlog: () => true,
     ogType: () => "article",
-    ogImage: (data) => data.cover || "/assets/img/og-image.png",
+    ogImage: (data) =>
+      data.cover ||
+      (data.site.ogImage && data.site.ogImage[langFromInputPath(data.page.inputPath)]) ||
+      "/assets/img/og-image-en.jpg",
     metaTitle: (data) => (data.title ? `${data.title} — ${data.site.name}` : data.site.name),
     metaDescription: (data) => data.description || "",
     permalink: (data) => {

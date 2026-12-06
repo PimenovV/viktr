@@ -66,10 +66,25 @@ export default {
    */
   proz: "",
   /**
-   * TODO: After adding a portrait file, set this to "assets/img/portrait.jpg"
-   * (or .webp/.png). Leave empty to keep the placeholder.
+   * Hero portrait. Paths are relative to the site root (no leading slash).
+   * ~800px wide plus a 400px variant, WebP with JPEG fallback.
    */
-  portrait: "",
+  portrait: {
+    jpg: "assets/img/viktor-pimenov.jpg",
+    webp: "assets/img/viktor-pimenov.webp",
+    jpg400: "assets/img/viktor-pimenov-400.jpg",
+    webp400: "assets/img/viktor-pimenov-400.webp",
+    width: 800,
+    height: 1067,
+  },
+  /**
+   * Open Graph 1200×630 cards, one per language.
+   */
+  ogImage: {
+    en: "/assets/img/og-image-en.jpg",
+    cs: "/assets/img/og-image-cs.jpg",
+    ru: "/assets/img/og-image-ru.jpg",
+  },
   /**
    * TODO: Optional Formspree endpoint, e.g. "https://formspree.io/f/xxxxxxxx".
    * When empty, the contact form opens a mailto: draft instead.

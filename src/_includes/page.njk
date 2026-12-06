@@ -18,9 +18,26 @@
             <a class="button button-ghost" href="#services">{{ t.hero.cta_services }}</a>
           </div>
         </div>
-        <figure class="hero-portrait">
+        <figure class="hero-portrait{% if site.portrait %} has-photo{% endif %}">
           {% if site.portrait %}
-            <img src="{{ ('/' + site.portrait) | url }}" width="640" height="800" alt="{{ site.name }}">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="{{ ('/' + site.portrait.webp400) | url }} 400w, {{ ('/' + site.portrait.webp) | url }} 800w"
+                sizes="(max-width: 1080px) min(100vw - 2rem, 28rem), min(42vw, 36rem)"
+              >
+              <img
+                src="{{ ('/' + site.portrait.jpg) | url }}"
+                srcset="{{ ('/' + site.portrait.jpg400) | url }} 400w, {{ ('/' + site.portrait.jpg) | url }} 800w"
+                sizes="(max-width: 1080px) min(100vw - 2rem, 28rem), min(42vw, 36rem)"
+                width="{{ site.portrait.width }}"
+                height="{{ site.portrait.height }}"
+                alt="{{ t.about.photo_alt }}"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </picture>
           {% else %}
             <img src="{{ '/assets/img/portrait-placeholder.svg' | url }}" width="640" height="800" alt="{{ t.about.photo_alt }}">
           {% endif %}
