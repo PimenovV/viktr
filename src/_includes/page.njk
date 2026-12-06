@@ -156,9 +156,6 @@
           {% for tool in t.tools.tools %}
             <li>
               <span>{{ tool.name }}</span>
-              {% if tool.preferred %}
-                <span class="badge">{{ t.tools.preferred }}</span>
-              {% endif %}
             </li>
           {% endfor %}
         </ul>

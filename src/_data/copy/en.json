@@ -95,19 +95,15 @@
     "kicker": "Tools",
     "title": "CAT tools keep terminology consistent across a project.",
     "intro": "I translate in CAT (computer-assisted translation) tools: Trados Studio by default, and Phrase or memoQ when the client already works in them. The full workflow is described under Process.",
-    "preferred": "Main",
     "tools": [
       {
-        "name": "Trados Studio",
-        "preferred": true
+        "name": "Trados Studio"
       },
       {
-        "name": "Phrase",
-        "preferred": false
+        "name": "Phrase"
       },
       {
-        "name": "memoQ",
-        "preferred": false
+        "name": "memoQ"
       }
     ],
     "steps_title": "A typical job",

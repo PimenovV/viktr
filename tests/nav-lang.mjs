@@ -687,6 +687,22 @@ async function testContactForm(browser) {
   }
 }
 
+async function testToolsChips(browser) {
+  for (const lang of ["en", "cs", "ru"]) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto(`${BASE}/${lang}/`, { waitUntil: "networkidle" });
+    const list = page.locator(".tool-list");
+    assert((await page.locator(".tool-list .badge").count()) === 0, `${lang} tools have no preferred badge`);
+    assert((await page.locator("#tools .badge").count()) === 0, `${lang} tools section has no badge`);
+    assert((await page.locator(".tool-list li").count()) === 3, `${lang} has three tool chips`);
+    assert((await list.textContent()).includes("Trados Studio"), `${lang} keeps Trados Studio`);
+    const text = (await list.textContent()) || "";
+    assert(!/Primary|Hlavní|Основной/i.test(text), `${lang} tool chips have no preferred label`);
+    await context.close();
+  }
+}
+
 async function testFooterContact(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
@@ -774,6 +790,7 @@ try {
   await testWorkLayout(browser);
   await testSpecLinks(browser);
   await testContactForm(browser);
+  await testToolsChips(browser);
   await testFooterContact(browser);
   await testRootRedirect(browser);
 } finally {

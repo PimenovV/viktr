@@ -95,19 +95,15 @@
     "kicker": "Nástroje",
     "title": "CAT nástroje drží terminologii jednotnou v celém projektu.",
     "intro": "Překládám v CAT nástrojích (computer-assisted translation). Hlavním nástrojem je Trados Studio, dále Phrase a memoQ, pokud v nich už klient pracuje. Celý postup najdete v části Postup.",
-    "preferred": "Hlavní",
     "tools": [
       {
-        "name": "Trados Studio",
-        "preferred": true
+        "name": "Trados Studio"
       },
       {
-        "name": "Phrase",
-        "preferred": false
+        "name": "Phrase"
       },
       {
-        "name": "memoQ",
-        "preferred": false
+        "name": "memoQ"
       }
     ],
     "steps_title": "Typická zakázka",
