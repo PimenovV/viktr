@@ -51,7 +51,9 @@
         "ru": ""
       },
       "clientAllowed": false,
-      "sample": ""
+      "sample": "",
+      "specializations": ["automotive"],
+      "docTypes": ["sops", "safety"]
     },
     {
       "id": "mech-power-docs",
@@ -103,7 +105,9 @@
         "ru": ""
       },
       "clientAllowed": false,
-      "sample": ""
+      "sample": "",
+      "specializations": ["mechanical", "power"],
+      "docTypes": ["manuals", "maintenance"]
     },
     {
       "id": "patents",
@@ -155,7 +159,9 @@
         "ru": ""
       },
       "clientAllowed": false,
-      "sample": ""
+      "sample": "",
+      "specializations": ["mechanical", "power"],
+      "docTypes": ["specifications"]
     },
     {
       "id": "lqa-en-uk",
@@ -207,7 +213,9 @@
         "ru": ""
       },
       "clientAllowed": false,
-      "sample": ""
+      "sample": "",
+      "specializations": [],
+      "docTypes": []
     }
   ]
 }

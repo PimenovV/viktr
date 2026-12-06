@@ -176,7 +176,6 @@ a:hover {
 
 .site-nav ul,
 .pair-list,
-.bento-specs,
 .tool-list,
 .steps,
 .contact-details,
@@ -483,10 +482,6 @@ h3 {
   grid-template-columns: 1fr 1fr;
 }
 
-.bento-specs {
-  grid-template-columns: repeat(3, 1fr);
-}
-
 .card {
   background: var(--bg-elev);
   border: 1px solid var(--line);
@@ -497,7 +492,6 @@ h3 {
 }
 
 .card-lg,
-.bento-specs .card:hover,
 .card-lg:hover,
 .pair-list li:hover {
   transform: translateY(-2px);
@@ -903,10 +897,6 @@ a.pill:hover {
   .process-meta {
     grid-template-columns: 1fr 1fr;
   }
-
-  .bento-specs {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media (max-width: 1080px) {
@@ -961,7 +951,6 @@ a.pill:hover {
   .bento-services,
   .about-grid,
   .contact-grid,
-  .bento-specs,
   .pair-list,
   .steps,
   .timeline,
@@ -1012,7 +1001,6 @@ a.pill:hover {
   }
 
   .card-lg:hover,
-  .bento-specs .card:hover,
   .pair-list li:hover,
   .button:hover {
     transform: none;

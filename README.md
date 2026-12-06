@@ -48,6 +48,7 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 | Language pairs (all languages) | `src/_data/pairs.json` |
 | Translation process steps | `src/_data/process.json` |
 | Portfolio / example cases | `src/_data/portfolio.json` |
+| Specialisations (fields + document-type tags) | `src/_data/specializations.json` |
 | Email, LinkedIn, ProZ, photo, Formspree, CV, **theme** | `src/_data/site.js` |
 | Layout / section order | `src/_includes/page.njk` |
 | Shared layout CSS | `src/assets/css/style.css` |
@@ -72,8 +73,12 @@ Each case in `src/_data/portfolio.json` is one button in the Examples (`#work`) 
 | `client` | Localized name. Leave empty unless the client may be named. |
 | `clientAllowed` | `true` only with written permission to show the name. Otherwise the page shows a “Client under NDA” line and hides `client`. |
 | `sample` | Optional path such as `assets/samples/excerpt.pdf`. Omit or leave `""` for no link. |
+| `specializations` | Array of specialisation `id`s from `specializations.json` (e.g. `mechanical`). Empty if none. |
+| `docTypes` | Array of shared tag ids from `specializations.json` → `tags` (e.g. `sops`, `manuals`). |
 
 Keep EN British, Czech with a non-breaking space after one-letter prepositions (`v`, `s`, `z`, `k`, `o`, `u`, `i`, `a`), Russian with a non-breaking space before em dashes. Do not invent clients, volumes or extra facts. The first case in the array is selected by default.
+
+Specialisation cards live in `src/_data/specializations.json`. Each item has `id`, localized `title` / `why`, and `docTypes` drawn from the shared `tags` vocabulary in that file. Work cases point at those ids; a card with no matching case hides its Examples row.
 
 ```json
 {

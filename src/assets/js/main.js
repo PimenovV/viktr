@@ -110,6 +110,7 @@
       ...homeSections,
       ...document.querySelectorAll("[data-story-step]"),
       ...document.querySelectorAll("[data-work-panel]"),
+      ...document.querySelectorAll("[data-spec-card]"),
     ];
     if (!candidates.length) {
       return document.getElementById("content");

@@ -47,6 +47,22 @@
           <span class="pill">{{ item.pair[lang] }}</span>
           <span class="pill">{{ item.service[lang] }}</span>
         </p>
+        {% if item.specializations or item.docTypes %}
+          <p class="work-panel-xrefs">
+            {% for specId in item.specializations %}
+              {% for spec in specializations.items %}
+                {% if spec.id == specId %}
+                  <a class="pill pill-link" href="#spec-{{ spec.id }}">{{ spec.title[lang] }}</a>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+            {% for tagId in item.docTypes %}
+              {% if specializations.tags[tagId] %}
+                <span class="pill pill-muted">{{ specializations.tags[tagId][lang] }}</span>
+              {% endif %}
+            {% endfor %}
+          </p>
+        {% endif %}
         <h4 class="work-panel-label">{{ t.portfolio.description_label }}</h4>
         <p>{{ item.description[lang] }}</p>
         {% if item.challenges and item.challenges.length %}

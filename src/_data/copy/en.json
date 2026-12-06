@@ -46,33 +46,9 @@
   "specializations": {
     "kicker": "Subject matter",
     "title": "I translate in the fields I know as an engineer.",
-    "intro": "I focus on mechanical and power engineering, which is also my engineering background.",
-    "items": [
-      {
-        "title": "Mechanical engineering",
-        "body": "Drawings, specifications, and the language of machines and industrial equipment."
-      },
-      {
-        "title": "Power engineering",
-        "body": "Documentation for the power and energy industry: equipment, systems and industry terminology."
-      },
-      {
-        "title": "Technical documentation",
-        "body": "Structured technical files where consistency of terms matters as much as fluency."
-      },
-      {
-        "title": "SOPs and safety documents",
-        "body": "Procedures and safety texts that have to stay unambiguous in use."
-      },
-      {
-        "title": "Manuals",
-        "body": "Operating, maintenance and installation manuals for equipment and systems."
-      },
-      {
-        "title": "Patents (occasional)",
-        "body": "Occasional patent translation, not a main specialisation."
-      }
-    ]
+    "intro": "Five fields I translate, with the document types that usually come with them.",
+    "why_label": "Why my engineering background helps",
+    "examples_label": "Examples"
   },
   "about": {
     "kicker": "About",

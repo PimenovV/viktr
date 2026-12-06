@@ -113,16 +113,7 @@
           <h2 id="spec-title">{{ t.specializations.title }}</h2>
           <p>{{ t.specializations.intro }}</p>
         </div>
-        {% set specIcons = ["gear", "bolt", "file", "shield", "book", "award"] %}
-        <ul class="bento bento-specs">
-          {% for item in t.specializations.items %}
-            <li class="card">
-              {{ svg(specIcons[loop.index0]) }}
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.body }}</p>
-            </li>
-          {% endfor %}
-        </ul>
+        {% include "specializations.njk" %}
       </section>
 
       <section class="section about" aria-labelledby="about-title">

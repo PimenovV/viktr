@@ -237,6 +237,34 @@ async function testWorkTabs(browser) {
   await mobile.close();
 }
 
+async function testSpecLinks(browser) {
+  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+  const page = await context.newPage();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${BASE}/en/#spec-automotive`, { waitUntil: "networkidle" });
+  await page.waitForSelector("#spec-automotive");
+  await waitForScrollSettle(page);
+  const spec = await measure(page, "spec-automotive");
+  assert(spec.hash === "#spec-automotive", `deep link keeps #spec-automotive (got ${spec.hash})`);
+  assert(spec.headingTop >= spec.headerBottom - 3, `spec card not under header (offset ${spec.offset.toFixed(1)}px)`);
+  assert((await page.locator(".spec-card").count()) === 5, "five specialisation cards");
+  assert((await page.locator("#spec-chemical .spec-examples a").count()) === 0, "chemical spec hides examples when none match");
+  assert((await page.locator("#spec-automotive .spec-examples a").count()) >= 1, "automotive spec lists matching work");
+
+  await page.locator('#spec-automotive .spec-examples a[href="#work-tyre-sops"]').click();
+  await waitForScrollSettle(page);
+  const work = await measure(page, "work-tyre-sops");
+  assert(work.hash === "#work-tyre-sops", `spec example opens #work-tyre-sops (got ${work.hash})`);
+  assert(await page.locator("#work-tyre-sops").isVisible(), "work item selected from spec link");
+  assert(await page.locator('#work-tyre-sops a[href="#spec-automotive"]').isVisible(), "work panel links back to the spec");
+
+  await page.locator('#work-tyre-sops a[href="#spec-automotive"]').click();
+  await waitForScrollSettle(page);
+  const back = await measure(page, "spec-automotive");
+  assert(back.hash === "#spec-automotive", `work spec tag returns to #spec-automotive (got ${back.hash})`);
+  await context.close();
+}
+
 async function testRootRedirect(browser) {
   const cases = [
     { languages: ["cs-CZ", "cs"], expect: "/cs/" },
@@ -299,6 +327,7 @@ try {
   await testLangSwitch(browser);
   await testProcessSteps(browser);
   await testWorkTabs(browser);
+  await testSpecLinks(browser);
   await testRootRedirect(browser);
 } finally {
   await browser.close();

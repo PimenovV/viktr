@@ -1,0 +1,131 @@
+{
+  "tags": {
+    "manuals": {
+      "en": "Manuals",
+      "cs": "Manuály",
+      "ru": "Руководства"
+    },
+    "sops": {
+      "en": "SOPs",
+      "cs": "SOP",
+      "ru": "SOP"
+    },
+    "safety": {
+      "en": "Safety instructions",
+      "cs": "Bezpečnostní předpisy",
+      "ru": "Инструкции по технике безопасности"
+    },
+    "specifications": {
+      "en": "Specifications",
+      "cs": "Specifikace",
+      "ru": "Спецификации"
+    },
+    "drawings-boms": {
+      "en": "Drawings & BOMs",
+      "cs": "Výkresy a kusovníky",
+      "ru": "Чертежи и спецификации материалов"
+    },
+    "reports": {
+      "en": "Technical reports",
+      "cs": "Technické zprávy",
+      "ru": "Технические отчёты"
+    },
+    "datasheets": {
+      "en": "Datasheets",
+      "cs": "Datové listy",
+      "ru": "Паспорта и даташиты"
+    },
+    "maintenance": {
+      "en": "Maintenance documentation",
+      "cs": "Servisní dokumentace",
+      "ru": "Документация по обслуживанию"
+    },
+    "software-ui": {
+      "en": "Software/UI strings",
+      "cs": "Texty softwaru a UI",
+      "ru": "Строки ПО и интерфейса"
+    },
+    "training": {
+      "en": "Training materials",
+      "cs": "Školicí materiály",
+      "ru": "Учебные материалы"
+    },
+    "regulatory": {
+      "en": "Regulatory/compliance docs",
+      "cs": "Předpisy a compliance",
+      "ru": "Нормативные документы"
+    }
+  },
+  "items": [
+    {
+      "id": "mechanical",
+      "title": {
+        "en": "Mechanical engineering",
+        "cs": "Strojírenství",
+        "ru": "Машиностроение"
+      },
+      "docTypes": ["manuals", "specifications", "drawings-boms", "maintenance"],
+      "why": {
+        "en": "I have a master’s in mechanical engineering, so drawings and machine language are not guesswork. I have translated this material freelance since 2012.",
+        "cs": "Mám magisterský titul ve strojním inženýrství, takže výkresy a jazyk strojů nehádám. Tento typ textů překládám na volné noze od roku 2012.",
+        "ru": "У меня магистратура по машиностроению, поэтому чертежи и язык машин — не догадки. Такие тексты перевожу как фрилансер с 2012 года."
+      }
+    },
+    {
+      "id": "power",
+      "title": {
+        "en": "Power engineering and energy",
+        "cs": "Energetika",
+        "ru": "Энергетика"
+      },
+      "docTypes": ["manuals", "specifications", "maintenance", "datasheets", "reports"],
+      "why": {
+        "en": "I know industrial and power-plant equipment from an engineering and operations background. I have translated that documentation freelance since 2012.",
+        "cs": "Průmyslová a energetická zařízení znám z inženýrské a provozní praxe. Tuto dokumentaci překládám na volné noze od roku 2012.",
+        "ru": "Промышленное и энергетическое оборудование знаю с инженерной и эксплуатационной стороны. Эту документацию перевожу как фрилансер с 2012 года."
+      }
+    },
+    {
+      "id": "chemical",
+      "title": {
+        "en": "Chemical industry and process safety",
+        "cs": "Chemický průmysl a procesní bezpečnost",
+        "ru": "Химическая промышленность и безопасность процессов"
+      },
+      "docTypes": ["sops", "safety", "regulatory", "datasheets"],
+      "why": {
+        "en": "Process-safety steps have to stay unambiguous. I come to that language as an engineer, and I have translated SOPs and safety documents freelance since 2012.",
+        "cs": "Kroky v procesní bezpečnosti musejí zůstat jednoznačné. K tomuto jazyku přistupuji jako inženýr a SOP i bezpečnostní dokumenty překládám na volné noze od roku 2012.",
+        "ru": "Шаги по безопасности процессов должны оставаться однозначными. К этому языку подхожу как инженер и перевожу SOP и документы по технике безопасности как фрилансер с 2012 года."
+      }
+    },
+    {
+      "id": "automation",
+      "title": {
+        "en": "Industrial automation, PLC and IT",
+        "cs": "Průmyslová automatizace, PLC a IT",
+        "ru": "Промышленная автоматизация, ПЛК и IT"
+      },
+      "docTypes": ["software-ui", "manuals", "specifications", "training"],
+      "why": {
+        "en": "Control-system and interface strings still have to match how the machine works. A mechanical-engineering background helps keep that language consistent.",
+        "cs": "Texty řídicího systému a rozhraní musejí odpovídat tomu, jak stroj funguje. Strojírenské zázemí pomáhá udržet ten jazyk jednotný.",
+        "ru": "Строки системы управления и интерфейса должны соответствовать работе машины. Инженерное образование помогает держать этот язык единым."
+      }
+    },
+    {
+      "id": "automotive",
+      "title": {
+        "en": "Automotive, mining and agricultural machinery",
+        "cs": "Automobilový průmysl, těžba a zemědělská technika",
+        "ru": "Автомобильная техника, добыча и сельхозмашины"
+      },
+      "docTypes": ["sops", "safety", "manuals", "maintenance"],
+      "why": {
+        "en": "Automotive here is broad: plant procedures and machinery, not only tyres. Shop-floor instructions have to stay exact; I have translated them freelance since 2012.",
+        "cs": "Automobilový obor beru šířeji: provozní postupy a stroje, nejen pneumatiky. Dílenské instrukce musejí zůstat přesné; překládám je na volné noze od roku 2012.",
+        "ru": "Автомобильная тематика здесь широкая: цеховые процедуры и техника, не только шины. Цеховые инструкции должны оставаться точными; перевожу их как фрилансер с 2012 года."
+      }
+    }
+  ]
+}

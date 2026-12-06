@@ -46,33 +46,9 @@
   "specializations": {
     "kicker": "Obory",
     "title": "Překládám texty z oborů, které znám jako inženýr.",
-    "intro": "Soustředím se na strojírenství a energetiku, tedy na obory mého inženýrského zázemí.",
-    "items": [
-      {
-        "title": "Strojírenství",
-        "body": "Výkresy, specifikace a jazyk strojů a průmyslového zařízení."
-      },
-      {
-        "title": "Energetika",
-        "body": "Dokumentace pro energetiku: zařízení, systémy a terminologie oboru."
-      },
-      {
-        "title": "Technická dokumentace",
-        "body": "Strukturovaná technická dokumentace, u které záleží na jednotnosti termínů stejně jako na plynulosti textu."
-      },
-      {
-        "title": "SOP a bezpečnostní dokumenty",
-        "body": "Postupy a bezpečnostní texty, které musejí být v praxi jednoznačné."
-      },
-      {
-        "title": "Manuály",
-        "body": "Provozní, servisní a montážní příručky k zařízením a systémům."
-      },
-      {
-        "title": "Patenty (příležitostně)",
-        "body": "Příležitostné patentové překlady, nikoli hlavní specializace."
-      }
-    ]
+    "intro": "Pět oborů, které překládám, a typy dokumentů, které k nim obvykle patří.",
+    "why_label": "Proč pomáhá inženýrské zázemí",
+    "examples_label": "Ukázky"
   },
   "about": {
     "kicker": "O mně",

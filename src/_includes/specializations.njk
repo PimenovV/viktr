@@ -1,0 +1,22 @@
+<ul class="spec-grid">
+  {% for spec in specializations.items %}
+    <li class="spec-card" id="spec-{{ spec.id }}" data-spec-card>
+      <h3>{{ spec.title[lang] }}</h3>
+      <p class="spec-tags">
+        {% for tagId in spec.docTypes %}
+          <span class="pill pill-muted">{{ specializations.tags[tagId][lang] }}</span>
+        {% endfor %}
+      </p>
+      <h4 class="spec-label">{{ t.specializations.why_label }}</h4>
+      <p>{{ spec.why[lang] }}</p>
+      <div class="spec-examples">
+        <h4 class="spec-label">{{ t.specializations.examples_label }}</h4>
+        {% for case in portfolio.cases %}
+          {% if case.specializations and spec.id in case.specializations %}
+            <a class="pill pill-link" href="#work-{{ case.id }}">{{ case.title[lang] }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
