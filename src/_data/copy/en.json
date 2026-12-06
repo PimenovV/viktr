@@ -68,8 +68,8 @@
   },
   "process": {
     "kicker": "Process",
-    "title": "From the first files to an updated translation memory.",
-    "intro": "Eight clear steps from your files to a finished translation. Steps 5 and 6 only when you need them.",
+    "title": "From your files to a finished, consistent translation.",
+    "intro": "Eight clear steps from your files to a finished translation. Step 5 only when you need it.",
     "formats_label": "Typical file formats",
     "formats_note": "These and other formats that open in a CAT tool.",
     "nda_title": "Confidentiality",

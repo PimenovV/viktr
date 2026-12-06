@@ -56,7 +56,7 @@ html[data-theme="dark"] .pair-list li {
   background: rgba(62, 224, 196, 0.08);
 }
 
-html[data-theme="dark"] .format-list li {
+html[data-theme="dark"] .format-list .term-trigger {
   background: rgba(16, 22, 28, 0.7);
 }
 

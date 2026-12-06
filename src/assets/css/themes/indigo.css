@@ -87,8 +87,8 @@ html[data-theme="indigo"] {
     background: rgba(62, 224, 196, 0.08);
   }
 
-  html:not([data-theme]) .format-list li,
-  html[data-theme="indigo"] .format-list li {
+  html:not([data-theme]) .format-list .term-trigger,
+  html[data-theme="indigo"] .format-list .term-trigger {
     background: rgba(16, 22, 28, 0.7);
   }
 

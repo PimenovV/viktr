@@ -47,6 +47,7 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 | Russian copy | `src/_data/copy/ru.json` |
 | Language pairs (all languages) | `src/_data/pairs.json` |
 | Translation process steps | `src/_data/process.json` |
+| Term pop-ups (glossary) | `src/_data/terms.js` |
 | Portfolio / example cases | `src/_data/portfolio.json` |
 | Specialisations (fields + document-type tags) | `src/_data/specializations.json` |
 | Email, LinkedIn, ProZ, photo, Formspree, CV, **theme** | `src/_data/site.js` |
@@ -56,6 +57,17 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 | Blog posts (how to publish) | [`BLOG.md`](BLOG.md) — Markdown in `src/blog/en/`, `src/blog/cs/`, `src/blog/ru/` |
 
 When you add a sentence in one language, add it in the other two files as well, using the same JSON keys. Language pairs are the exception: edit `pairs.json` once. Each pair has `code` plus `left` / `right` labels for `en`, `cs` and `ru`.
+
+### Term pop-ups
+
+Client-facing explanations for TM, CAT tools, file formats and similar sit in `src/_data/terms.js`. Each entry needs `title`, `aliases` and `definition` in `en`, `cs` and `ru`. Running copy is marked automatically (first hit in a section). To mark a word yourself in a template or blog post:
+
+```njk
+{% term "tm" %}
+{% term "tm", "translation memory" %}
+```
+
+Set `auto: false` on an entry (as with DOCX, XLSX, …) if it should only appear where you call `{% term %}`. Rebuild, or leave `npm start` running.
 
 ### Add or edit a Work examples item
 

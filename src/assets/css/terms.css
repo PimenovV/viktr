@@ -1,0 +1,84 @@
+.term {
+  position: relative;
+  display: inline;
+}
+
+.term-trigger {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 58%, var(--muted));
+}
+
+.term-trigger:hover,
+.term-trigger:focus-visible {
+  text-decoration-color: var(--accent);
+  color: inherit;
+}
+
+.term-text {
+  position: relative;
+  padding-inline-end: 0.42em;
+}
+
+.term-dot {
+  position: absolute;
+  top: 0.08em;
+  right: 0;
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.term-popover {
+  display: block;
+  position: fixed;
+  z-index: 80;
+  max-width: 17.5rem;
+  padding: 0.7rem 0.85rem 0.8rem;
+  border-radius: 0.8rem;
+  background: var(--bg-elev);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.term-popover-title {
+  display: block;
+  margin-bottom: 0.28rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.term-popover-body {
+  display: block;
+}
+
+.process-chip .term-trigger,
+.pill .term-trigger,
+.tool-list .term-trigger,
+.format-list .term-trigger {
+  color: inherit;
+}
+
+.is-reduced-motion .term-popover {
+  transition: none;
+}

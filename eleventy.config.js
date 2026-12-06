@@ -4,6 +4,8 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import markdownIt from "markdown-it";
 import markdownItMultimdTable from "markdown-it-multimd-table";
+import terms from "./src/_data/terms.js";
+import { renderTerm, termifyAll, termifyText } from "./src/lib/term-markup.js";
 
 const DATE_LOCALES = {
   en: "en-GB",
@@ -155,6 +157,23 @@ export default function (eleventyConfig) {
     const cls = extraClass ? ` class="${extraClass}"` : "";
     const altText = String(alt || "").replace(/"/g, "&quot;");
     return `<img src="${url}" alt="${altText}"${cls} loading="lazy" decoding="async">`;
+  });
+
+  eleventyConfig.addShortcode("term", function (id, display, lang) {
+    const resolvedLang = lang || this.ctx?.lang || this.page?.lang || "en";
+    const key = String(id || "").toLowerCase();
+    return renderTerm(terms, key, resolvedLang, display);
+  });
+
+  eleventyConfig.addFilter("termify", function (text, section, lang) {
+    const resolvedLang = lang || this.ctx?.lang || this.page?.lang || "en";
+    const pageUrl = this.page?.url || "";
+    return termifyText(terms, text, section, resolvedLang, pageUrl);
+  });
+
+  eleventyConfig.addFilter("termifyAll", function (text, lang) {
+    const resolvedLang = lang || this.ctx?.lang || this.page?.lang || "en";
+    return termifyAll(terms, text, resolvedLang);
   });
 
   // Do not name this `absoluteUrl`: the RSS plugin overwrites that filter after

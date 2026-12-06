@@ -68,8 +68,8 @@
   },
   "process": {
     "kicker": "Postup",
-    "title": "Od prvních souborů po aktualizovanou překladovou paměť.",
-    "intro": "Osm jasných kroků od vašich souborů k hotovému překladu. Kroky 5 a 6 jen tehdy, když je potřebujete.",
+    "title": "Od vašich souborů k hotovému, jednotnému překladu.",
+    "intro": "Osm jasných kroků od vašich souborů k hotovému překladu. Krok 5 jen tehdy, když ho potřebujete.",
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Typické formáty a další soubory, které jdou otevřít v CAT nástroji.",
     "nda_title": "Důvěrnost",

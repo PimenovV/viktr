@@ -83,7 +83,7 @@
   font-size: 0.92rem;
 }
 
-.process-chip span {
+.process-chip > span:first-child {
   color: var(--accent);
   font-size: 0.68rem;
   font-weight: 650;
@@ -104,6 +104,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  height: calc(100svh - var(--header-offset) - 0.75rem);
   max-height: calc(100svh - var(--header-offset) - 0.75rem);
   min-height: 0;
   padding-bottom: 0.35rem;
@@ -111,7 +112,11 @@
 
 .process-story-art-slot {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 13.75rem;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   container-type: size;
 }
 
@@ -119,6 +124,8 @@
   position: relative;
   width: min(100cqw, calc(100cqh * 5 / 6));
   height: min(100cqh, calc(100cqw * 6 / 5));
+  max-width: 100%;
+  max-height: 100%;
   aspect-ratio: 5 / 6;
   margin: 0;
   border-radius: 1.15rem;
@@ -278,16 +285,16 @@
 
 .process-story-copy h3 {
   margin: 0 0 0.4rem;
-  font-size: clamp(1.15rem, 1.05rem + 0.3vw, 1.4rem);
+  font-size: clamp(1.08rem, 0.98rem + 0.28vw, 1.35rem);
   letter-spacing: -0.04em;
 }
 
 .process-story-copy p {
   margin: 0;
-  max-width: 60ch;
+  max-width: 62ch;
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.55;
+  font-size: clamp(0.98rem, 0.9rem + 0.22vw, 1.05rem);
+  line-height: 1.5;
 }
 
 .process-story-top {
@@ -320,6 +327,45 @@
 .doc-sheet {
   fill: color-mix(in srgb, var(--bg) 55%, var(--bg-elev));
   stroke: var(--line);
+}
+
+.doc-stamp circle {
+  fill: color-mix(in srgb, var(--accent) 14%, var(--bg-elev));
+  stroke: var(--accent);
+  stroke-width: 1.7;
+}
+
+.doc-stamp-inner {
+  fill: none;
+  stroke-dasharray: 2.4 1.8;
+  stroke-width: 1;
+}
+
+.doc-stamp text {
+  fill: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.doc-gloss > rect:first-child {
+  fill: color-mix(in srgb, var(--bg-elev) 92%, white);
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+}
+
+.doc-tag {
+  fill: color-mix(in srgb, var(--accent) 22%, var(--bg-elev));
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+}
+
+.doc-arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .doc-fold {
@@ -415,7 +461,22 @@
   }
 }
 
-@media (max-width: 900px), (max-height: 620px) {
+@media (max-height: 620px) and (min-width: 901px) {
+  .process-story-sticky {
+    position: static;
+    height: auto;
+    max-height: none;
+    padding-bottom: 0;
+  }
+
+  .process-story-art-slot {
+    flex: 0 0 auto;
+    height: min(22rem, 46svh);
+    min-height: 13.75rem;
+  }
+}
+
+@media (max-width: 900px) {
   .process-story {
     grid-template-columns: 1fr;
     gap: 1.2rem;
@@ -423,7 +484,8 @@
 
   .process-story-sticky {
     position: static;
-    display: block;
+    display: flex;
+    height: auto;
     max-height: none;
     padding-bottom: 0;
   }
@@ -442,24 +504,31 @@
   }
 
   .process-story-step {
-    grid-template-columns: 1fr;
-    padding: 1.35rem 0 1.6rem;
+    grid-template-columns: minmax(5.25rem, 6.5rem) minmax(0, 1fr);
+    grid-template-areas:
+      "art index"
+      "art copy";
+    column-gap: 0.85rem;
+    row-gap: 0.15rem;
+    padding: 1.2rem 0 1.45rem;
   }
 
   .process-story-index {
-    position: absolute;
-    left: 0;
-    top: 1.5rem;
-    font-size: 2.1rem;
+    grid-area: index;
+    position: static;
+    font-size: 1.7rem;
   }
 
   .process-step-art {
+    grid-area: art;
     display: grid;
     place-items: center;
-    width: min(100%, 16rem);
+    width: 100%;
+    max-width: 6.5rem;
     aspect-ratio: 5 / 6;
-    margin: 0 0 0.8rem 3.2rem;
-    border-radius: 1rem;
+    margin: 0.15rem 0 0;
+    align-self: start;
+    border-radius: 0.85rem;
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--bg-elev) 88%, white), var(--bg-elev));
     border: 1px solid var(--line);
@@ -467,18 +536,17 @@
   }
 
   .process-step-art .doc-art {
-    width: 78%;
-    height: 86%;
+    width: 82%;
+    height: 88%;
   }
 
   .process-story-copy {
-    margin-left: 3.2rem;
+    grid-area: copy;
+    margin-left: 0;
   }
 
   .process-story-rail {
-    left: 0.85rem;
-    top: 2.4rem;
-    bottom: 2.4rem;
+    display: none;
   }
 
   .process-heading {

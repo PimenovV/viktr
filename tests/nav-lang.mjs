@@ -183,11 +183,16 @@ async function testProcessSteps(browser) {
   await context.close();
 }
 
-const PROCESS_FIT_VIEWPORTS = [
+const PROCESS_ART_VIEWPORTS = [
   { name: "1920x1080", width: 1920, height: 1080 },
   { name: "1536x864", width: 1536, height: 864 },
   { name: "1280x720", width: 1280, height: 720 },
   { name: "1366x768", width: 1366, height: 768 },
+  { name: "1024x768", width: 1024, height: 768 },
+];
+
+const PROCESS_FIT_VIEWPORTS = [
+  ...PROCESS_ART_VIEWPORTS,
   { name: "1024x600", width: 1024, height: 600 },
 ];
 
@@ -210,6 +215,9 @@ async function testProcessStickyFit(browser) {
         const heading = document.querySelector(".process-heading h2");
         const intro = document.querySelector(".process-heading h2 + p");
         const lastDot = document.querySelector("[data-progress-dot='7']");
+        const art = document.querySelector("[data-process-art]");
+        const slot = document.querySelector(".process-story-art-slot");
+        const stepArt = document.querySelector(".process-step-art");
         if (!panel || !heading || !intro) {
           return { missing: true };
         }
@@ -217,16 +225,39 @@ async function testProcessStickyFit(browser) {
         const headingRect = heading.getBoundingClientRect();
         const introRect = intro.getBoundingClientRect();
         const dotRect = lastDot ? lastDot.getBoundingClientRect() : null;
+        const artRect = art ? art.getBoundingClientRect() : null;
+        const slotCs = slot ? getComputedStyle(slot) : null;
+        const artCs = art ? getComputedStyle(art) : null;
+        const stepArtRect = stepArt ? stepArt.getBoundingClientRect() : null;
+        const stepArtCs = stepArt ? getComputedStyle(stepArt) : null;
+        const uniqueArts = new Set(
+          [...document.querySelectorAll(".process-story-art .doc-art, .process-step-art .doc-art")].map(
+            (node) => node.innerHTML,
+          ),
+        ).size;
         return {
           missing: false,
           position: getComputedStyle(panel).position,
           top: panelRect.top,
           bottom: panelRect.bottom,
+          viewW: window.innerWidth,
           viewH: window.innerHeight,
           introAlign: Math.abs(headingRect.left - introRect.left),
           introBelow: introRect.top >= headingRect.bottom - 2,
           dotBottom: dotRect ? dotRect.bottom : null,
           dotTop: dotRect ? dotRect.top : null,
+          artDisplay: artCs ? artCs.display : "none",
+          slotDisplay: slotCs ? slotCs.display : "none",
+          artWidth: artRect ? artRect.width : 0,
+          artHeight: artRect ? artRect.height : 0,
+          artTop: artRect ? artRect.top : 0,
+          artBottom: artRect ? artRect.bottom : 0,
+          artLeft: artRect ? artRect.left : 0,
+          artRight: artRect ? artRect.right : 0,
+          stepArtDisplay: stepArtCs ? stepArtCs.display : "none",
+          stepArtWidth: stepArtRect ? stepArtRect.width : 0,
+          stepArtHeight: stepArtRect ? stepArtRect.height : 0,
+          uniqueArts,
         };
       });
 
@@ -260,9 +291,75 @@ async function testProcessStickyFit(browser) {
         );
       }
 
+      const expectPanelArt = PROCESS_ART_VIEWPORTS.some((artVp) => artVp.name === vp.name);
+      if (expectPanelArt) {
+        const inViewport =
+          fit.artWidth > 1 &&
+          fit.artHeight > 1 &&
+          fit.artBottom > 1 &&
+          fit.artTop < fit.viewH - 1 &&
+          fit.artRight > 1 &&
+          fit.artLeft < fit.viewW - 1;
+        assert(
+          fit.artDisplay !== "none" && fit.slotDisplay !== "none",
+          `${lang} ${vp.name} process document art is displayed (art ${fit.artDisplay}, slot ${fit.slotDisplay})`,
+        );
+        assert(
+          fit.artWidth >= 120 && fit.artHeight >= 144,
+          `${lang} ${vp.name} process document art has size (${fit.artWidth.toFixed(1)}×${fit.artHeight.toFixed(1)})`,
+        );
+        assert(
+          inViewport,
+          `${lang} ${vp.name} process document art is in viewport (t ${fit.artTop.toFixed(1)} b ${fit.artBottom.toFixed(1)} ${fit.artWidth.toFixed(1)}×${fit.artHeight.toFixed(1)})`,
+        );
+        assert(fit.uniqueArts >= 8, `${lang} ${vp.name} each process step has distinct document art (${fit.uniqueArts})`);
+      } else if (vp.width > 900) {
+        assert(
+          fit.artDisplay !== "none" && fit.slotDisplay !== "none" && fit.artWidth > 80 && fit.artHeight > 80,
+          `${lang} ${vp.name} short desktop still shows document art (${fit.artDisplay} ${fit.artWidth.toFixed(1)}×${fit.artHeight.toFixed(1)})`,
+        );
+      }
+
       await context.close();
     }
   }
+
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mobilePage = await mobile.newPage();
+  await mobilePage.emulateMedia({ reducedMotion: "reduce" });
+  await mobilePage.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+  await openNavIfNeeded(mobilePage);
+  await mobilePage.locator('.site-nav a[data-nav-section="process"]').click();
+  await waitForScrollSettle(mobilePage);
+  const mobileArt = await mobilePage.evaluate(() => {
+    const slot = document.querySelector(".process-story-art-slot");
+    const stepArt = document.querySelector(".process-step-art");
+    const slotCs = slot ? getComputedStyle(slot) : null;
+    const stepRect = stepArt ? stepArt.getBoundingClientRect() : null;
+    const stepCs = stepArt ? getComputedStyle(stepArt) : null;
+    return {
+      slotDisplay: slotCs ? slotCs.display : "none",
+      stepDisplay: stepCs ? stepCs.display : "none",
+      width: stepRect ? stepRect.width : 0,
+      height: stepRect ? stepRect.height : 0,
+      top: stepRect ? stepRect.top : 0,
+      bottom: stepRect ? stepRect.bottom : 0,
+      viewH: window.innerHeight,
+    };
+  });
+  assert(
+    mobileArt.slotDisplay === "none",
+    `390x844 hides the sticky process art slot (got ${mobileArt.slotDisplay})`,
+  );
+  assert(
+    mobileArt.stepDisplay !== "none" &&
+      mobileArt.width > 48 &&
+      mobileArt.height > 48 &&
+      mobileArt.bottom > 1 &&
+      mobileArt.top < mobileArt.viewH - 1,
+    `390x844 shows inline per-step document art (${mobileArt.stepDisplay} ${mobileArt.width.toFixed(1)}×${mobileArt.height.toFixed(1)})`,
+  );
+  await mobile.close();
 }
 
 const WORK_LAYOUT_VIEWPORTS = [
@@ -780,12 +877,171 @@ async function testRootRedirect(browser) {
   await bot.close();
 }
 
+async function testProcessCopy(browser) {
+  const expected = {
+    en: {
+      heading: "From your files to a finished, consistent translation.",
+      intro: "Step 5 only when you need it",
+      step2: "Terminology and reference",
+      step3chip: "Bilingual file",
+      step5: "Peer review or comprehensive LQA",
+      step6: "Final format & layout",
+      step8: "Feedback & corrections",
+    },
+    cs: {
+      heading: "Od vašich souborů k",
+      intro: "Krok 5 jen tehdy, když ho potřebujete",
+      step2: "Terminologie a",
+      step3chip: "Bilingální soubor",
+      step5: "Revize druhým lingvistou",
+      step6: "Finální formát",
+      step8: "Zpětná vazba a",
+    },
+    ru: {
+      heading: "готового и",
+      intro: "Шаг 5",
+      step2: "Терминология и",
+      step3chip: "Двуязычный файл",
+      step5: "Редактура вторым лингвистом",
+      step6: "Итоговый формат",
+      step8: "Обратная связь и",
+    },
+  };
+
+  for (const lang of ["en", "cs", "ru"]) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto(`${BASE}/${lang}/`, { waitUntil: "networkidle" });
+    const copy = expected[lang];
+    const visible = (locator) => locator.evaluate((el) => (el.innerText || "").replace(/\s+/g, " ").trim());
+    const heading = await visible(page.locator("#process-title"));
+    const intro = await visible(page.locator(".process-heading h2 + p"));
+    assert(heading.includes(copy.heading), `${lang} process heading updated (got ${heading})`);
+    assert(intro.includes(copy.intro), `${lang} process intro mentions only step 5 (got ${intro})`);
+    assert((await visible(page.locator("#process-step-2 h3"))).includes(copy.step2), `${lang} step 2 title`);
+    assert(
+      (await visible(page.locator("#process-step-3 .process-chip"))).includes(copy.step3chip),
+      `${lang} step 3 bilingual chip`,
+    );
+    assert((await visible(page.locator("#process-step-5 h3"))).includes(copy.step5), `${lang} step 5 title`);
+    assert((await page.locator("#process-step-5 .process-tag").count()) === 1, `${lang} step 5 stays optional`);
+    assert((await visible(page.locator("#process-step-6 h3"))).includes(copy.step6), `${lang} step 6 title`);
+    assert((await page.locator("#process-step-6 .process-tag").count()) === 0, `${lang} step 6 is not optional`);
+    assert((await visible(page.locator("#process-step-8 h3"))).includes(copy.step8), `${lang} step 8 title`);
+    assert((await page.locator(".format-list [data-term-trigger]").count()) === 8, `${lang} has 8 format term badges`);
+    await context.close();
+  }
+}
+
+function popoverInViewport(box) {
+  return Boolean(
+    box &&
+      box.width > 8 &&
+      box.height > 8 &&
+      box.top >= -2 &&
+      box.left >= -2 &&
+      box.bottom <= box.viewH + 2 &&
+      box.right <= box.viewW + 2,
+  );
+}
+
+async function measureOpenPopover(page) {
+  return page.evaluate(() => {
+    const pop = document.querySelector(".term-popover.is-open, .term-popover:not([hidden])");
+    if (!pop || pop.hidden) {
+      return null;
+    }
+    const rect = pop.getBoundingClientRect();
+    return {
+      width: rect.width,
+      height: rect.height,
+      top: rect.top,
+      bottom: rect.bottom,
+      left: rect.left,
+      right: rect.right,
+      viewW: window.innerWidth,
+      viewH: window.innerHeight,
+      text: (pop.textContent || "").trim(),
+    };
+  });
+}
+
+async function testTermPopovers(browser) {
+  const viewports = [
+    { name: "1920x1080", width: 1920, height: 1080 },
+    { name: "390x844", width: 390, height: 844 },
+  ];
+
+  for (const lang of ["en", "cs", "ru"]) {
+    for (const vp of viewports) {
+      const label = `${lang} ${vp.name}`;
+      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const page = await context.newPage();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`${BASE}/${lang}/`, { waitUntil: "networkidle" });
+      await openNavIfNeeded(page);
+      await page.locator('.site-nav a[data-nav-section="process"]').click();
+      await waitForScrollSettle(page);
+
+      const trigger = page.locator("[data-term-trigger]").first();
+      assert((await page.locator("[data-term-trigger]").count()) >= 8, `${label} has term triggers`);
+      await trigger.scrollIntoViewIfNeeded();
+
+      await trigger.hover();
+      await page.waitForTimeout(160);
+      let box = await measureOpenPopover(page);
+      assert(popoverInViewport(box), `${label} hover popover in viewport (${box ? `${box.width.toFixed(0)}×${box.height.toFixed(0)}` : "none"})`);
+      assert(box.text.length > 20, `${label} hover popover has a definition`);
+
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(60);
+      box = await measureOpenPopover(page);
+      assert(!box, `${label} Escape closes the popover`);
+
+      await trigger.focus();
+      await page.waitForTimeout(80);
+      box = await measureOpenPopover(page);
+      assert(popoverInViewport(box), `${label} focus popover in viewport`);
+
+      await page.keyboard.press("Escape");
+      await trigger.click();
+      await page.waitForTimeout(80);
+      box = await measureOpenPopover(page);
+      assert(popoverInViewport(box), `${label} tap/click popover in viewport`);
+
+      await page.locator("#process-title").click({ position: { x: 4, y: 4 } });
+      await page.waitForTimeout(80);
+      box = await measureOpenPopover(page);
+      assert(!box, `${label} outside click closes the popover`);
+
+      const format = page.locator('.format-list [data-term="docx"]');
+      await format.evaluate((el) => {
+        el.scrollIntoView({ block: "center", inline: "nearest" });
+        el.click();
+      });
+      await page.waitForTimeout(120);
+      box = await measureOpenPopover(page);
+      assert(popoverInViewport(box), `${label} DOCX format badge popover in viewport`);
+      if (box && lang === "en") {
+        assert(
+          box.text.toLowerCase().includes("word"),
+          `${label} DOCX definition mentions Word`,
+        );
+      }
+
+      await context.close();
+    }
+  }
+}
+
 const browser = await launch();
 try {
   await testNavOffsets(browser);
   await testLangSwitch(browser);
   await testProcessSteps(browser);
   await testProcessStickyFit(browser);
+  await testProcessCopy(browser);
+  await testTermPopovers(browser);
   await testWorkTabs(browser);
   await testWorkLayout(browser);
   await testSpecLinks(browser);

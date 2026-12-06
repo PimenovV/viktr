@@ -43,7 +43,7 @@
         <p class="work-panel-tags work-panel-meta">
           <span class="pill">{{ item.industry[lang] }}</span>
           <span class="pill">{{ item.pair[lang] }}</span>
-          <span class="pill">{{ item.service[lang] }}</span>
+          <span class="pill">{{ item.service[lang] | termify("work", lang) | safe }}</span>
         </p>
         {% if item.docTypes and item.docTypes.length %}
           <div class="work-panel-docs">
@@ -74,14 +74,14 @@
         <div class="work-panel-body">
           <div class="work-panel-copy">
             <h4 class="work-panel-label">{{ t.portfolio.description_label }}</h4>
-            <p>{{ item.description[lang] }}</p>
+            <p>{{ item.description[lang] | termify("work", lang) | safe }}</p>
           </div>
           {% if item.challenges and item.challenges.length %}
             <div class="work-panel-challenges">
               <h4 class="work-panel-label">{{ t.portfolio.challenges_label }}</h4>
               <ul class="work-challenges">
                 {% for challenge in item.challenges %}
-                  <li>{{ challenge[lang] }}</li>
+                  <li>{{ challenge[lang] | termify("work", lang) | safe }}</li>
                 {% endfor %}
               </ul>
             </div>

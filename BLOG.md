@@ -65,6 +65,15 @@ or:
 
 The build adds the `/viktr/` prefix. Do not type `/viktr/` in the path.
 
+Term pop-ups use the same `{% term %}` shortcode as the homepage. Definitions live in [`src/_data/terms.js`](src/_data/terms.js). In the post body:
+
+```njk
+{% term "tm" %}
+{% term "cat", "CAT tool" %}
+```
+
+Add a new id in `terms.js` (EN, CS and RU) if the word is not there yet.
+
 Set `cover: /assets/blog/my-photo.jpg` in the front matter if the same image should appear above the article and on the index card.
 
 ### Drafts
@@ -137,6 +146,15 @@ nebo:
 Předponu `/viktr/` doplní sestavení samo, do cesty ji nepište.
 
 Chcete-li stejný obrázek nad článkem i na kartě v přehledu, přidejte `cover: /assets/blog/moje-foto.jpg`.
+
+Vysvětlivky termínů používají stejný shortcode `{% term %}` jako úvodní stránka. Definice jsou v [`src/_data/terms.js`](src/_data/terms.js). V těle příspěvku:
+
+```njk
+{% term "tm" %}
+{% term "cat", "CAT nástroj" %}
+```
+
+Nové heslo přidejte do `terms.js` (EN, CS i RU), pokud tam ještě není.
 
 ### Rozpracované příspěvky (drafty)
 

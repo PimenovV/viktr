@@ -1020,11 +1020,20 @@ a.pill:hover {
 }
 
 .format-list li {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.format-list .term-trigger {
+  display: inline-block;
   padding: 0.28rem 0.65rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.16em;
 }
 
 .site-footer {

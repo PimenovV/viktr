@@ -8,7 +8,7 @@
         {% endfor %}
       </p>
       <h4 class="spec-label">{{ t.specializations.why_label }}</h4>
-      <p>{{ spec.why[lang] }}</p>
+      <p>{{ spec.why[lang] | termify("specializations", lang) | safe }}</p>
       <div class="spec-examples">
         <h4 class="spec-label">{{ t.specializations.examples_label }}</h4>
         {% for case in portfolio.cases %}

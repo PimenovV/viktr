@@ -48,19 +48,19 @@
         <div class="section-heading" id="services">
           <p class="kicker">{{ t.services.kicker }}</p>
           <h2 id="services-title">{{ t.services.title }}</h2>
-          <p>{{ t.services.intro }}</p>
+          <p>{{ t.services.intro | termify("services", lang) | safe }}</p>
         </div>
 
         <div class="bento bento-services">
           <article class="card card-lg">
             {{ svg("doc") }}
-            <h3>{{ t.services.translation.title }}</h3>
-            <p>{{ t.services.translation.body }}</p>
+            <h3>{{ t.services.translation.title | termify("services", lang) | safe }}</h3>
+            <p>{{ t.services.translation.body | termify("services", lang) | safe }}</p>
           </article>
           <article class="card card-lg">
             {{ svg("scan") }}
-            <h3>{{ t.services.lqa.title }}</h3>
-            <p>{{ t.services.lqa.body }}</p>
+            <h3>{{ t.services.lqa.title | termify("services", lang) | safe }}</h3>
+            <p>{{ t.services.lqa.body | termify("services", lang) | safe }}</p>
           </article>
           <div class="card card-wide pairs">
             <div class="pairs-head">
@@ -86,10 +86,10 @@
             <h3>{{ t.process.formats_label }}</h3>
             <ul class="format-list">
               {% for format in process.formats %}
-                <li>{{ format }}</li>
+                <li>{% term format, format, lang %}</li>
               {% endfor %}
             </ul>
-            <p class="hint">{{ t.process.formats_note }}</p>
+            <p class="hint">{{ t.process.formats_note | termify("process", lang) | safe }}</p>
           </div>
           <aside class="card nda">
             <h3>{{ t.process.nda_title }}</h3>
@@ -110,8 +110,8 @@
       <section class="section" aria-labelledby="spec-title">
         <div class="section-heading" id="specializations">
           <p class="kicker">{{ t.specializations.kicker }}</p>
-          <h2 id="spec-title">{{ t.specializations.title }}</h2>
-          <p>{{ t.specializations.intro }}</p>
+          <h2 id="spec-title">{{ t.specializations.title | termify("specializations", lang) | safe }}</h2>
+          <p>{{ t.specializations.intro | termify("specializations", lang) | safe }}</p>
         </div>
         {% include "specializations.njk" %}
       </section>
@@ -124,7 +124,7 @@
         <div class="about-grid">
           <div class="card about-prose">
             {% for paragraph in t.about.paragraphs %}
-              <p>{{ paragraph }}</p>
+              <p>{{ paragraph | termify("about", lang) | safe }}</p>
             {% endfor %}
           </div>
           <dl class="facts">
@@ -148,14 +148,14 @@
       <section class="section" aria-labelledby="tools-title">
         <div class="section-heading" id="tools">
           <p class="kicker">{{ t.tools.kicker }}</p>
-          <h2 id="tools-title">{{ t.tools.title }}</h2>
-          <p>{{ t.tools.intro }}</p>
+          <h2 id="tools-title">{{ t.tools.title | termify("tools", lang) | safe }}</h2>
+          <p>{{ t.tools.intro | termify("tools", lang) | safe }}</p>
         </div>
 
         <ul class="tool-list">
           {% for tool in t.tools.tools %}
             <li>
-              <span>{{ tool.name }}</span>
+              <span>{{ tool.name | termify("tools", lang) | safe }}</span>
             </li>
           {% endfor %}
         </ul>

@@ -23,14 +23,14 @@
     },
     {
       "title": {
-        "en": "Terminology",
-        "cs": "Terminologie",
-        "ru": "Терминология"
+        "en": "Terminology and reference",
+        "cs": "Terminologie a podklady",
+        "ru": "Терминология и справочные материалы"
       },
       "lead": {
-        "en": "I collect your glossaries and references, or build a term list.",
-        "cs": "Shromáždím vaše glosáře a podklady, nebo sestavím seznam termínů.",
-        "ru": "Собираю ваши глоссарии и справочные материалы или составляю список терминов."
+        "en": "I collect your glossaries, TM, TB, style guides and references, or build a glossary myself and prepare relevant references.",
+        "cs": "Shromáždím vaše glosáře, TM, TB, stylové příručky a referenční materiály, nebo sám vytvořím glosář a připravím potřebné podklady.",
+        "ru": "Собираю ваши глоссарии, TM, TB, руководства по стилю и справочные материалы или сам составляю глоссарий и подбираю нужные материалы."
       },
       "icon": "tags",
       "optional": false,
@@ -48,17 +48,17 @@
         "ru": "Перевод"
       },
       "lead": {
-        "en": "I translate in Trados Studio, or in Phrase or memoQ if you use them.",
-        "cs": "Překládám v Trados Studio, nebo v Phrase či memoQ, pokud je používáte.",
-        "ru": "Перевожу в Trados Studio или в Phrase либо memoQ, если вы в них работаете."
+        "en": "I translate using the agreed CAT tool.",
+        "cs": "Překládám v dohodnutém CAT nástroji.",
+        "ru": "Перевожу в согласованном CAT-инструменте."
       },
       "icon": "languages",
       "optional": false,
       "art": "cat",
       "deliverable": {
-        "en": "Translated file",
-        "cs": "Přeložený soubor",
-        "ru": "Переведённый файл"
+        "en": "Bilingual file",
+        "cs": "Bilingální soubor",
+        "ru": "Двуязычный файл"
       }
     },
     {
@@ -68,9 +68,9 @@
         "ru": "Проверка качества"
       },
       "lead": {
-        "en": "I check terms, numbers, units and tags in every file.",
-        "cs": "Zkontroluji termíny, čísla, jednotky a tagy v každém souboru.",
-        "ru": "Проверяю термины, числа, единицы и теги в каждом файле."
+        "en": "I proofread the translation against the source and run automated QA checks for terminology, consistency, numbers, units, tags, spelling and missing text.",
+        "cs": "Zkontroluji překlad proti zdroji a provedu automatické QA kontroly: terminologie, konzistence, čísla, jednotky, tagy, pravopis a chybějící text.",
+        "ru": "Сверяю перевод с оригиналом и провожу автоматические QA-проверки: терминология, единообразие, числа, единицы, теги, орфография и пропуски."
       },
       "icon": "checks",
       "optional": false,
@@ -83,42 +83,47 @@
     },
     {
       "title": {
-        "en": "Second review",
-        "cs": "Druhá revize",
-        "ru": "Вторая проверка"
+        "en": "Peer review or comprehensive LQA",
+        "cs": "Revize druhým lingvistou nebo komplexní LQA",
+        "ru": "Редактура вторым лингвистом или полная LQA"
+      },
+      "nav": {
+        "en": "Peer review / LQA",
+        "cs": "Revize / LQA",
+        "ru": "Редактура / LQA"
       },
       "lead": {
-        "en": "A second linguist reviews and scores the text (DQF-MQM).",
-        "cs": "Druhý lingvista text zkontroluje a ohodnotí (DQF-MQM).",
-        "ru": "Второй лингвист проверяет и оценивает текст (DQF-MQM)."
+        "en": "A second linguist reviews the translation, or runs a full LQA with error scoring (DQF-MQM).",
+        "cs": "Druhý lingvista zreviduje překlad, nebo provede komplexní LQA s hodnocením chyb (DQF-MQM).",
+        "ru": "Второй лингвист редактирует перевод или проводит полную оценку LQA с балльной оценкой ошибок (DQF-MQM)."
       },
       "icon": "users",
       "optional": true,
       "art": "lqa",
       "deliverable": {
-        "en": "LQA score",
-        "cs": "Skóre LQA",
-        "ru": "Оценка LQA"
+        "en": "Review notes or LQA score",
+        "cs": "Poznámky z revize nebo skóre LQA",
+        "ru": "Замечания редактора или оценка LQA"
       }
     },
     {
       "title": {
-        "en": "Layout & locale",
-        "cs": "Sazba a locale",
-        "ru": "Вёрстка и locale"
+        "en": "Final format & layout",
+        "cs": "Finální formát a sazba",
+        "ru": "Итоговый формат и вёрстка"
       },
       "lead": {
-        "en": "I check dates, units, layout and text length in the final format.",
-        "cs": "Zkontroluji data, jednotky, sazbu a délku textu ve finálním formátu.",
-        "ru": "Проверяю даты, единицы, вёрстку и длину текста в итоговом формате."
+        "en": "I export the bilingual file back to the original format (Word, Excel, InDesign, PDF and others) and check layout, fonts, text length, dates and units in the final document.",
+        "cs": "Exportuji bilingální soubor zpět do původního formátu (Word, Excel, InDesign, PDF a další) a zkontroluji rozvržení, písma, délku textu, data a jednotky ve finálním dokumentu.",
+        "ru": "Экспортирую двуязычный файл в исходный формат (Word, Excel, InDesign, PDF и др.) и проверяю вёрстку, шрифты, длину текста, даты и единицы в итоговом документе."
       },
       "icon": "layout",
-      "optional": true,
+      "optional": false,
       "art": "layout",
       "deliverable": {
-        "en": "Ready-to-use files",
-        "cs": "Soubory k použití",
-        "ru": "Файлы к использованию"
+        "en": "Formatted final files",
+        "cs": "Hotové formátované soubory",
+        "ru": "Готовые свёрстанные файлы"
       }
     },
     {
@@ -136,29 +141,29 @@
       "optional": false,
       "art": "deliver",
       "deliverable": {
-        "en": "Final files + TM",
-        "cs": "Finální soubory + TM",
-        "ru": "Итоговые файлы + TM"
+        "en": "Final files + updated TM",
+        "cs": "Finální soubory + aktualizovaná TM",
+        "ru": "Итоговые файлы + обновлённая TM"
       }
     },
     {
       "title": {
-        "en": "Feedback",
-        "cs": "Zpětná vazba",
-        "ru": "Обратная связь"
+        "en": "Feedback & corrections",
+        "cs": "Zpětná vazba a opravy",
+        "ru": "Обратная связь и правки"
       },
       "lead": {
-        "en": "Your comments are fixed and added to the termbase for next time.",
-        "cs": "Vaše připomínky opravím a zapíšu do terminologické databáze.",
-        "ru": "Ваши замечания исправляю и вношу в терминологическую базу."
+        "en": "I apply your review comments or change requests to the bilingual file, TM, TB and final files, so everything stays in sync.",
+        "cs": "Vaše připomínky nebo požadavky na změny zapracuji do bilingálního souboru, TM, TB i finálních souborů, aby vše zůstalo v souladu.",
+        "ru": "Вношу ваши замечания или запросы на изменения в двуязычный файл, TM, TB и итоговые файлы, чтобы всё было согласовано."
       },
       "icon": "message",
       "optional": false,
       "art": "feedback",
       "deliverable": {
-        "en": "Updated termbase",
-        "cs": "Aktualizovaná termbase",
-        "ru": "Обновлённая терминобаза"
+        "en": "Corrected files, TM and TB",
+        "cs": "Opravené soubory, TM a TB",
+        "ru": "Исправленные файлы, TM и TB"
       }
     }
   ]
