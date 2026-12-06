@@ -1,15 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isPreviewBuild } from "../lib/preview-flag.js";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 
-function loadJson(name) {
-  return JSON.parse(readFileSync(path.join(dir, name), "utf8"));
-}
-
-const live = loadJson("portfolio.live.json");
-const preview = loadJson("portfolio.preview.json");
-
-export default isPreviewBuild() ? preview : live;
+export default JSON.parse(readFileSync(path.join(dir, "portfolio.preview.json"), "utf8"));

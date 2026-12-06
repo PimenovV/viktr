@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PREVIEW_DIR = path.join(ROOT, "_preview");
-const PREFIX = "/viktr/preview";
+const SITE_DIR = path.join(ROOT, "_site");
+const PREFIX = "/viktr";
 const CHROME = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
 const MIN_CONTENT_RATIO = 0.8;
 const MIN_COL_PX = 180;
@@ -55,7 +55,7 @@ function overlap(a, b) {
 
 async function fileFor(urlPath) {
   const relative = urlPath.slice(PREFIX.length) || "/";
-  let filePath = path.join(PREVIEW_DIR, relative);
+  let filePath = path.join(SITE_DIR, relative);
   try {
     const info = await stat(filePath);
     if (info.isDirectory()) {
@@ -69,7 +69,7 @@ async function fileFor(urlPath) {
   return filePath;
 }
 
-function servePreview() {
+function serveSite() {
   const server = createServer(async (req, res) => {
     const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
     if (urlPath === "/" || urlPath === "/viktr" || urlPath === "/viktr/") {
@@ -101,19 +101,18 @@ function servePreview() {
   });
 }
 
-function buildPreview(port) {
-  const result = spawnSync("npx", ["eleventy", "--output=_preview"], {
+function buildSite(port) {
+  const result = spawnSync("npx", ["eleventy"], {
     cwd: ROOT,
     env: {
       ...process.env,
-      PREVIEW: "1",
-      PATH_PREFIX: "/viktr/preview/",
-      SITE_URL: `http://127.0.0.1:${port}/viktr/preview`,
+      PATH_PREFIX: "/viktr/",
+      SITE_URL: `http://127.0.0.1:${port}/viktr`,
     },
     encoding: "utf8",
   });
   if (result.status !== 0) {
-    throw new Error(result.stderr || result.stdout || "preview build failed");
+    throw new Error(result.stderr || result.stdout || "site build failed");
   }
 }
 
@@ -146,9 +145,9 @@ async function measureSection(page, sectionId) {
   }, sectionId);
 }
 
-const { server, port } = await servePreview();
-if (!process.env.SKIP_PREVIEW_BUILD) {
-  buildPreview(port);
+const { server, port } = await serveSite();
+if (!process.env.SKIP_SITE_BUILD && !process.env.SKIP_PREVIEW_BUILD) {
+  buildSite(port);
 }
 const base = `http://127.0.0.1:${port}${PREFIX}`;
 const browser = await chromium.launch({
@@ -199,14 +198,63 @@ try {
       await page.close();
     }
   }
+
+  // PUBLISH-APPROVED smoke + SEO for all languages
+  for (const lang of LANGS) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
+    const smoke = await page.evaluate(() => {
+      const text = document.body.innerText;
+      const robots = document.querySelector('meta[name="robots"]');
+      const canonical = document.querySelector('link[rel="canonical"]')?.href || "";
+      const hreflangs = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(
+        (el) => el.getAttribute("hreflang"),
+      );
+      const form = document.getElementById("contact-form");
+      const banned = ["Terex", "SANY", "Chrysler", "Apple", "aerospace", "air-traffic", "ITI", "GORR", "EDLINE", "Market Lingua"].filter(
+        (term) => text.includes(term),
+      );
+      return {
+        banned,
+        robots: robots ? robots.getAttribute("content") : null,
+        canonical,
+        hreflangs,
+        workCount: document.querySelectorAll("details.work-row").length,
+        formKey: form?.getAttribute("data-key") || "",
+        formProvider: form?.getAttribute("data-provider") || "",
+        hasNoindex: Boolean(robots && /noindex/i.test(robots.getAttribute("content") || "")),
+      };
+    });
+    assert(smoke.banned.length === 0, `${lang} has no banned terms (${smoke.banned.join(", ")})`);
+    assert(!smoke.hasNoindex, `${lang} is indexable`);
+    assert(smoke.workCount === 5, `${lang} has 5 work examples (got ${smoke.workCount})`);
+    assert(smoke.formProvider === "web3forms", `${lang} form uses web3forms`);
+    assert(
+      smoke.formKey === "e36250d9-c2e2-4ef4-aff7-2983a5c860fe",
+      `${lang} form keeps Web3Forms key`,
+    );
+    assert(smoke.hreflangs.includes("en") && smoke.hreflangs.includes("x-default"), `${lang} has hreflang`);
+    assert(/\/viktr\/(en|cs|ru)\/?$/.test(new URL(smoke.canonical).pathname) || smoke.canonical.includes(`/${lang}/`), `${lang} canonical ok (${smoke.canonical})`);
+    await page.close();
+  }
+
+  // /preview/ redirects to live root
+  const redirectPage = await browser.newPage();
+  const redirectRes = await redirectPage.goto(`${base}/preview/en/`, { waitUntil: "domcontentloaded" });
+  const redirectHtml = await redirectPage.content();
+  assert(
+    /url=\/?viktr\/en\/|location\.replace/.test(redirectHtml) || (redirectRes && redirectRes.url().includes("/en/")),
+    "preview/en redirects toward live /en/",
+  );
+  await redirectPage.close();
 } finally {
   await browser.close();
   server.close();
 }
 
 if (failed) {
-  console.error(`\n${failed} preview layout assertion(s) failed`);
+  console.error(`\n${failed} layout assertion(s) failed`);
   process.exit(1);
 }
 
-console.log("\npreview layout assertions passed");
+console.log("\nlayout assertions passed");

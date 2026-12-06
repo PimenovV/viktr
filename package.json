@@ -8,8 +8,8 @@
     "start": "eleventy --serve --port=43123",
     "dev": "eleventy --serve --port=43123",
     "build": "eleventy",
-    "build:preview": "PREVIEW=1 eleventy --output=_preview",
     "test:nav": "node tests/nav-lang.mjs",
+    "test:layout": "node tests/preview-layout.mjs",
     "test:preview-layout": "node tests/preview-layout.mjs"
   },
   "engines": {

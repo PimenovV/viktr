@@ -1,0 +1,28 @@
+---
+pagination:
+  data: previewRedirects
+  size: 1
+  alias: target
+permalink: "{{ target.from }}"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="refresh" content="0; url={{ target.to | url }}">
+    <link rel="canonical" href="{{ target.to | canonicalUrl(site.url) }}">
+    <title>Redirecting…</title>
+    <script>
+      (function () {
+        var target = {{ target.to | url | dump | safe }};
+        location.replace(target + location.search + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="{{ target.to | url }}">Continue</a></p>
+  </body>
+</html>

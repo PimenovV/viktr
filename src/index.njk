@@ -10,9 +10,6 @@ eleventyExcludeFromCollections: true
     {% include "theme-boot.njk" %}
     <title>{{ copy.en.meta.title }}</title>
     <meta name="description" content="{{ copy.en.meta.description }}">
-    {% if site.preview %}
-    <meta name="robots" content="noindex, nofollow">
-    {% endif %}
     <link rel="canonical" href="{{ '/' | canonicalUrl(site.url) }}">
     {% for language in site.languages %}
     <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | canonicalUrl(site.url) }}">
@@ -67,12 +64,8 @@ eleventyExcludeFromCollections: true
       })();
     </script>
     <style>
-      body { font-family: Inter, Segoe UI, system-ui, sans-serif; margin: 2rem; color: #0b1220; background: #f6f7fb; }
-      a { color: #3d5afe; }
-      @media (prefers-color-scheme: dark) {
-        body { color: #eef7f4; background: #05070a; }
-        a { color: #3ee0c4; }
-      }
+      body { font-family: "IBM Plex Sans", Segoe UI, system-ui, sans-serif; margin: 2rem; color: #1a1a1a; background: #F7F5F0; }
+      a { color: #1c3d5a; }
     </style>
   </head>
   <body>

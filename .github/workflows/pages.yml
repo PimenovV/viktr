@@ -48,12 +48,6 @@ jobs:
           export PATH_PREFIX="${LIVE_PREFIX}/"
           export SITE_URL="${LIVE_URL}"
           npm run build
-          export PREVIEW=1
-          export PATH_PREFIX="${LIVE_PREFIX}/preview/"
-          export SITE_URL="${LIVE_URL}/preview"
-          npx eleventy --output=_preview
-          mkdir -p _site/preview
-          cp -a _preview/. _site/preview/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
