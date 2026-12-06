@@ -1,0 +1,76 @@
+{# Key challenges in portfolio.json are generic and inferred from the existing
+   descriptions only. Viktor should review them before treating them as final. #}
+<div class="work-browser" data-work-root>
+  <div
+    class="work-tabs"
+    role="tablist"
+    aria-label="{{ t.portfolio.list_label }}"
+    aria-orientation="vertical"
+    data-work-tablist
+  >
+    {% for item in portfolio.cases %}
+      <button
+        type="button"
+        class="work-tab{% if loop.first %} is-active{% endif %}"
+        id="work-tab-{{ item.id }}"
+        style="--i: {{ loop.index0 }}"
+        role="tab"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+        aria-controls="work-{{ item.id }}"
+        tabindex="{{ 0 if loop.first else -1 }}"
+        data-work-tab
+        data-work-id="{{ item.id }}"
+      >
+        <span class="work-tab-industry">{{ item.industry[lang] }}</span>
+        <span class="work-tab-pair">{{ item.pair[lang] }}</span>
+        <span class="work-tab-service">{{ item.service[lang] }}</span>
+      </button>
+    {% endfor %}
+  </div>
+  <div class="work-stage">
+    {% for item in portfolio.cases %}
+      {% set clientName = item.client[lang] if item.client else "" %}
+      <article
+        class="work-panel{% if loop.first %} is-active{% endif %}"
+        id="work-{{ item.id }}"
+        style="--i: {{ loop.index0 }}"
+        role="tabpanel"
+        aria-labelledby="work-tab-{{ item.id }}"
+        tabindex="0"
+        data-work-panel
+        data-work-id="{{ item.id }}"
+        {% if not loop.first %}hidden{% endif %}
+      >
+        <h3 class="work-panel-title">{{ item.title[lang] }}</h3>
+        <p class="work-panel-tags">
+          <span class="pill">{{ item.industry[lang] }}</span>
+          <span class="pill">{{ item.pair[lang] }}</span>
+          <span class="pill">{{ item.service[lang] }}</span>
+        </p>
+        <h4 class="work-panel-label">{{ t.portfolio.description_label }}</h4>
+        <p>{{ item.description[lang] }}</p>
+        {% if item.challenges and item.challenges.length %}
+          <h4 class="work-panel-label">{{ t.portfolio.challenges_label }}</h4>
+          <ul class="work-challenges">
+            {% for challenge in item.challenges %}
+              <li>{{ challenge[lang] }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if item.clientAllowed and clientName %}
+          <p class="work-client">
+            <span class="work-panel-label">{{ t.portfolio.client_label }}</span>
+            {{ clientName }}
+          </p>
+        {% else %}
+          <p class="work-client is-nda">{{ t.portfolio.client_nda }}</p>
+        {% endif %}
+        {% if item.sample %}
+          <p class="work-sample">
+            <a class="button button-ghost" href="{{ ('/' + item.sample) | url }}">{{ t.portfolio.sample_label }}</a>
+          </p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</div>

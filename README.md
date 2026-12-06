@@ -47,7 +47,7 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 | Russian copy | `src/_data/copy/ru.json` |
 | Language pairs (all languages) | `src/_data/pairs.json` |
 | Translation process steps | `src/_data/process.json` |
-| Portfolio / example cards | `src/_data/portfolio.json` |
+| Portfolio / example cases | `src/_data/portfolio.json` |
 | Email, LinkedIn, ProZ, photo, Formspree, CV, **theme** | `src/_data/site.js` |
 | Layout / section order | `src/_includes/page.njk` |
 | Shared layout CSS | `src/assets/css/style.css` |
@@ -55,6 +55,25 @@ Copy is **not** hard-coded in the HTML. Change the language files, then rebuild 
 | Blog posts (how to publish) | [`BLOG.md`](BLOG.md) — Markdown in `src/blog/en/`, `src/blog/cs/`, `src/blog/ru/` |
 
 When you add a sentence in one language, add it in the other two files as well, using the same JSON keys. Language pairs are the exception: edit `pairs.json` once. Each pair has `code` plus `left` / `right` labels for `en`, `cs` and `ru`.
+
+### Add or edit an Examples item
+
+Each case in `src/_data/portfolio.json` is one button in the Examples (`#work`) list. Copy the nearest existing object in `cases` and set:
+
+| Field | What it is |
+| --- | --- |
+| `id` | URL hash slug, unique, lowercase. The panel is `#work-<id>` (e.g. `tyre-sops` → `#work-tyre-sops`). |
+| `industry` | Short field label on the button (`en` / `cs` / `ru`). |
+| `pair` | Language pair as shown, e.g. `CS → UK`. Use a short “by brief” line if the pair varies. |
+| `service` | `Translation`, `Review`, `LQA`, `Patent translation`, or similar. |
+| `title` | Detail heading. |
+| `description` | One or two short sentences. |
+| `challenges` | Two to four short bullets, each with `en` / `cs` / `ru`. |
+| `client` | Localized name. Leave empty unless the client may be named. |
+| `clientAllowed` | `true` only with written permission to show the name. Otherwise the page shows a “Client under NDA” line and hides `client`. |
+| `sample` | Optional path such as `assets/samples/excerpt.pdf`. Omit or leave `""` for no link. |
+
+Keep EN British, Czech with a non-breaking space after one-letter prepositions (`v`, `s`, `z`, `k`, `o`, `u`, `i`, `a`), Russian with a non-breaking space before em dashes. Do not invent clients, volumes or extra facts. The first case in the array is selected by default.
 
 ```json
 {
@@ -75,7 +94,7 @@ All of these are marked `TODO` in the source. Search the repo for `TODO` if you 
 5. **Live URL** — already defaults to `https://pimenovv.github.io/viktr`. GitHub Actions also sets `SITE_URL` from Pages. Override only if you add a custom domain and want that hostname in canonical / Open Graph tags during local builds.
 6. **Formspree (optional)** — `site.js` → `formspree`, e.g. `https://formspree.io/f/xxxxxxxx`. The contact form stays mailto until that is set.
 7. **Open Graph image (optional)** — replace `src/assets/img/og-image.png` with a 1200×630 image.
-8. **Portfolio sample PDFs** — put NDA-safe files in `src/assets/samples/` and set `sample` on a card in `src/_data/portfolio.json`.
+8. **Portfolio sample PDFs** — put NDA-safe files in `src/assets/samples/` and set `sample` on a case in `src/_data/portfolio.json`.
 9. **CV PDFs (optional)** — add `src/assets/cv/Viktor-Pimenov-CV-en.pdf` (and `-cs`, `-ru`), then set `CV_ENABLED` / `cv` to `true` in `src/_data/site.js`. The button stays hidden until both the flag is on and that language’s file exists.
 
 **Email** is already set to `pimenov@protonmail.com` in `src/_data/site.js`. The contact form opens a mailto draft with a subject and body labels in the page language (EN / CS / RU).

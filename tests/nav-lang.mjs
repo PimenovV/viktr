@@ -183,6 +183,60 @@ async function testProcessSteps(browser) {
   await context.close();
 }
 
+async function testWorkTabs(browser) {
+  const desktop = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+  const page = await desktop.newPage();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+  await page.waitForSelector("[data-work-root] [data-work-tab]");
+
+  const tabs = page.locator("[data-work-tab]");
+  assert((await tabs.count()) === 4, `work has 4 tabs (got ${await tabs.count()})`);
+  assert((await tabs.nth(0).getAttribute("aria-selected")) === "true", "first work tab selected by default");
+  assert(await page.locator("#work-tyre-sops").isVisible(), "first work panel visible by default");
+
+  await page.goto(`${BASE}/en/#work-patents`, { waitUntil: "networkidle" });
+  await page.waitForSelector("#work-patents");
+  await waitForScrollSettle(page);
+  const deep = await measure(page, "work-patents");
+  assert(deep.hash === "#work-patents", `deep link keeps #work-patents (got ${deep.hash})`);
+  assert(await page.locator("#work-patents").isVisible(), "deep link shows patents panel");
+  assert((await page.locator('[data-work-id="patents"][data-work-tab]').getAttribute("aria-selected")) === "true", "deep link selects patents tab");
+  assert(deep.headingTop >= deep.headerBottom - 3, `work panel not under header (offset ${deep.offset.toFixed(1)}px)`);
+
+  await tabs.nth(1).click();
+  await waitForScrollSettle(page);
+  const second = await measure(page, "work-mech-power-docs");
+  assert(second.hash === "#work-mech-power-docs", `second tab sets hash (got ${second.hash})`);
+  assert(await page.locator("#work-mech-power-docs").isVisible(), "second work panel visible");
+
+  await page.locator('[data-work-id="tyre-sops"][data-work-tab]').focus();
+  await page.keyboard.press("ArrowDown");
+  assert((await page.locator('[data-work-id="mech-power-docs"][data-work-tab]').getAttribute("aria-selected")) === "true", "ArrowDown selects the next work tab");
+
+  await page.locator('.lang-switch a[data-lang="cs"]').click();
+  await page.waitForURL(/\/cs\//);
+  await waitForScrollSettle(page);
+  const cs = new URL(page.url());
+  assert(cs.hash === "#work-mech-power-docs", `lang switch keeps work hash (got ${cs.hash})`);
+  assert(await page.locator("#work-mech-power-docs").isVisible(), "CS shows the same work item");
+  await desktop.close();
+
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mPage = await mobile.newPage();
+  await mPage.emulateMedia({ reducedMotion: "reduce" });
+  await mPage.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+  await mPage.waitForSelector("[data-work-root] [data-work-tab]");
+  const expanded = await mPage.locator("[data-work-tab]").nth(0).getAttribute("aria-expanded");
+  assert(expanded === "true", `mobile first work button is expanded (got ${expanded})`);
+  await mPage.locator("[data-work-tab]").nth(2).click();
+  await waitForScrollSettle(mPage);
+  assert(await mPage.locator("#work-patents").isVisible(), "mobile accordion shows patents details inline");
+  const afterClick = await mPage.locator("[data-work-tab]").nth(2).getAttribute("aria-expanded");
+  assert(afterClick === "true", "mobile patents button expanded");
+  await mobile.close();
+}
+
 async function testRootRedirect(browser) {
   const cases = [
     { languages: ["cs-CZ", "cs"], expect: "/cs/" },
@@ -244,6 +298,7 @@ try {
   await testNavOffsets(browser);
   await testLangSwitch(browser);
   await testProcessSteps(browser);
+  await testWorkTabs(browser);
   await testRootRedirect(browser);
 } finally {
   await browser.close();

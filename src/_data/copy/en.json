@@ -76,7 +76,7 @@
   },
   "about": {
     "kicker": "About",
-    "title": "An engineer from Ukraine, translating from Pardubice.",
+    "title": "Mechanical engineer and linguist based in the Czech Republic.",
     "paragraphs": [
       "I have been a freelance technical translator since 2012, based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
       "I graduated from Kharkiv Polytechnic Institute in 2014 with a master’s degree in mechanical engineering. Mechanical and power engineering are also the fields I translate.",
@@ -105,14 +105,13 @@
   "portfolio": {
     "kicker": "Examples",
     "title": "Anonymised examples — no client names, logos or volumes.",
-    "intro": "These cards describe the kinds of work I do. The files themselves are confidential, so no client can be identified here.",
-    "domain_label": "Domain",
-    "pair_label": "Language pair",
-    "type_label": "Document type",
-    "tools_label": "Tools and standards",
-    "sample_label": "Sample PDF",
-    "sample_todo": "TODO: add a downloadable, NDA-safe sample PDF in src/assets/samples/ and set the sample path on this card in src/_data/portfolio.json.",
-    "sample_missing": "No public sample yet"
+    "intro": "Typical jobs I take on. Files stay confidential; no client is named here.",
+    "list_label": "Examples",
+    "description_label": "Document description",
+    "challenges_label": "Key challenges",
+    "client_label": "Client",
+    "client_nda": "Client under NDA",
+    "sample_label": "Sample PDF"
   },
   "tools": {
     "kicker": "Tools",

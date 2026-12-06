@@ -84,12 +84,6 @@ html[data-theme="indigo"] {
     border-color: rgba(90, 255, 214, 0.2);
   }
 
-  html:not([data-theme]) .sample-todo,
-  html[data-theme="indigo"] .sample-todo {
-    background: rgba(62, 224, 196, 0.08);
-    border-color: #3ee0c4;
-  }
-
   html:not([data-theme]) .pair-list li,
   html[data-theme="indigo"] .pair-list li {
     background: rgba(62, 224, 196, 0.08);

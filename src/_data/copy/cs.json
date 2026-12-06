@@ -76,7 +76,7 @@
   },
   "about": {
     "kicker": "O mně",
-    "title": "Inženýr z Ukrajiny, překlady z Pardubic.",
+    "title": "Strojní inženýr a lingvista z České republiky.",
     "paragraphs": [
       "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Původem jsem z Ukrajiny.",
       "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil magisterské studium strojního inženýrství. Strojírenství a energetika jsou také obory, které překládám.",
@@ -105,14 +105,13 @@
   "portfolio": {
     "kicker": "Ukázky",
     "title": "Anonymizované ukázky – bez jmen klientů, log a objemů.",
-    "intro": "Karty popisují druhy práce, kterou dělám. Samotné soubory jsou důvěrné, proto zde nelze klienty identifikovat.",
-    "domain_label": "Obor",
-    "pair_label": "Jazyková kombinace",
-    "type_label": "Typ dokumentu",
-    "tools_label": "Nástroje a standardy",
-    "sample_label": "Vzorové PDF",
-    "sample_todo": "TODO: vložte ke stažení vzorové PDF bez důvěrných údajů do src/assets/samples/ a doplňte cestu u karty v src/_data/portfolio.json.",
-    "sample_missing": "Veřejný vzorek zatím chybí"
+    "intro": "Typické zakázky, které beru. Soubory zůstávají důvěrné; klienta zde nejmenuji.",
+    "list_label": "Ukázky",
+    "description_label": "Popis dokumentu",
+    "challenges_label": "Hlavní úskalí",
+    "client_label": "Klient",
+    "client_nda": "Klient pod NDA",
+    "sample_label": "Vzorové PDF"
   },
   "tools": {
     "kicker": "Nástroje",

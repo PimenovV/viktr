@@ -109,6 +109,7 @@
     const candidates = [
       ...homeSections,
       ...document.querySelectorAll("[data-story-step]"),
+      ...document.querySelectorAll("[data-work-panel]"),
     ];
     if (!candidates.length) {
       return document.getElementById("content");
@@ -227,13 +228,30 @@
     }
   }
 
+  function navIdFromHash(id) {
+    if (!id) {
+      return id;
+    }
+    if (id.startsWith("process-step-")) {
+      return "process";
+    }
+    if (id.startsWith("work-")) {
+      return "work";
+    }
+    if (id.startsWith("spec-")) {
+      return "specializations";
+    }
+    return id;
+  }
+
   function setActiveSection(id) {
+    const navId = navIdFromHash(id);
     navLinks.forEach((link) => {
       const section = link.getAttribute("data-nav-section");
       if (section === "blog") {
         return;
       }
-      if (section === id) {
+      if (section === navId) {
         link.setAttribute("aria-current", "true");
       } else if (link.getAttribute("aria-current") === "true") {
         link.removeAttribute("aria-current");

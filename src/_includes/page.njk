@@ -104,34 +104,7 @@
           <h2 id="work-title">{{ t.portfolio.title }}</h2>
           <p>{{ t.portfolio.intro }}</p>
         </div>
-        <ul class="bento bento-work">
-          {% for item in portfolio.cases %}
-            <li class="card work-card">
-              {% if item.pair.code and item.pair.code != "—" %}
-              <p class="work-pair">{{ item.pair.code }}</p>
-              {% endif %}
-              <h3>{{ item.domain[lang] }}</h3>
-              <dl>
-                <div>
-                  <dt>{{ t.portfolio.pair_label }}</dt>
-                  <dd>{{ item.pair[lang] }}</dd>
-                </div>
-                <div>
-                  <dt>{{ t.portfolio.type_label }}</dt>
-                  <dd>{{ item.type[lang] }}</dd>
-                </div>
-              </dl>
-              <p>{{ item.description[lang] }}</p>
-              <p class="work-tools">
-                <span class="detail-label">{{ t.portfolio.tools_label }}</span>
-                {{ item.tools | join(" · ") }}
-              </p>
-              {% if item.sample %}
-                <a class="button button-ghost" href="{{ ('/' + item.sample) | url }}">{{ t.portfolio.sample_label }}</a>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ul>
+        {% include "work.njk" %}
       </section>
 
       <section class="section" aria-labelledby="spec-title">
