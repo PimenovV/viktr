@@ -311,6 +311,19 @@
   scroll-margin-top: var(--header-offset);
 }
 
+@media (min-width: 901px) {
+  /* JS toggles .process-snap only while settling; leaving it on for free
+     wheel pulls the first snap back toward the pin on short viewports. */
+  html.process-snap {
+    scroll-snap-type: y proximity;
+  }
+
+  html.process-snap .process-story-step {
+    scroll-snap-align: start;
+    scroll-margin-top: var(--process-activation);
+  }
+}
+
 .process-story-index {
   margin: 0;
   font-size: clamp(2rem, 2.8vw, 3.1rem);
@@ -514,6 +527,15 @@
 }
 
 @media (max-width: 900px) {
+  html.process-snap {
+    scroll-snap-type: none;
+  }
+
+  .process-story-step {
+    scroll-snap-align: none;
+    scroll-margin-top: var(--header-offset);
+  }
+
   .process-story {
     grid-template-columns: 1fr;
     gap: 1.2rem;

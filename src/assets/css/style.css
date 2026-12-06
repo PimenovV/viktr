@@ -5,6 +5,7 @@
   --header-top: 0.7rem;
   --header-gap: 0.5rem;
   --header-offset: calc(var(--header-top) + var(--header) + var(--header-gap));
+  --process-activation: calc(var(--header-offset) + 0.3 * (100svh - var(--header-offset)));
   --font-display: var(--font);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-header: 999px;

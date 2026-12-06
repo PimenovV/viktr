@@ -24,6 +24,14 @@
   let lockIndex = null;
   let lockTimer = 0;
   let unlockOnEnd = null;
+  let settleTimer = 0;
+  let settling = false;
+  let snapSuppressed = false;
+  let suppressTimer = 0;
+  let ignoreStartLock = false;
+  let wasPastPin = false;
+  let lastScrollY = window.scrollY;
+  let scrollDir = 0;
 
   function headerOffset() {
     const raw = getComputedStyle(document.documentElement).getPropertyValue("--header-offset");
@@ -32,7 +40,8 @@
   }
 
   function activationY() {
-    return headerOffset() + 16;
+    const header = headerOffset();
+    return header + 0.3 * Math.max(0, window.innerHeight - header);
   }
 
   function stickyLayout() {
@@ -42,6 +51,50 @@
   function pinY() {
     const el = story || root;
     return Math.max(0, window.scrollY + el.getBoundingClientRect().top - headerOffset());
+  }
+
+  function storyEnded() {
+    if (!stickyLayout() || !sticky || !story) {
+      return false;
+    }
+    return story.getBoundingClientRect().bottom <= sticky.getBoundingClientRect().bottom + 1;
+  }
+
+  function desktopSnap() {
+    return (
+      window.matchMedia("(min-width: 901px)").matches &&
+      window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(pointer: coarse)").matches
+    );
+  }
+
+  function canAssist() {
+    return desktopSnap() && !snapSuppressed && !atPin() && !storyEnded();
+  }
+
+  function syncActivationVar() {
+    document.documentElement.style.setProperty("--process-activation", `${activationY()}px`);
+  }
+
+  function syncSnapClass() {
+    const on =
+      desktopSnap() &&
+      !snapSuppressed &&
+      !atPin() &&
+      !storyEnded() &&
+      (settling || lockIndex !== null);
+    document.documentElement.classList.toggle("process-snap", on);
+    return on;
+  }
+
+  function suppressSnap(ms) {
+    snapSuppressed = true;
+    document.documentElement.classList.remove("process-snap");
+    window.clearTimeout(suppressTimer);
+    suppressTimer = window.setTimeout(() => {
+      snapSuppressed = false;
+      syncSnapClass();
+    }, ms);
   }
 
   function syncTailSpace() {
@@ -97,20 +150,19 @@
     }
   }
 
+  function atPin() {
+    return window.scrollY <= pinY() + 24;
+  }
+
   function indexFromScroll() {
     if (!steps.length) {
       return 0;
     }
-    const pin = pinY();
-    if (window.scrollY <= pin + 24) {
+    if (atPin() && !ignoreStartLock) {
       return 0;
     }
-    if (stickyLayout() && sticky && story) {
-      const storyBottom = story.getBoundingClientRect().bottom;
-      const stickyBottom = sticky.getBoundingClientRect().bottom;
-      if (storyBottom <= stickyBottom + 1) {
-        return steps.length - 1;
-      }
+    if (storyEnded()) {
+      return steps.length - 1;
     }
     const mark = activationY();
     let index = 0;
@@ -120,6 +172,14 @@
       }
     });
     return index;
+  }
+
+  function snapTop(index) {
+    const step = steps[index];
+    if (!step) {
+      return window.scrollY;
+    }
+    return Math.max(0, window.scrollY + step.getBoundingClientRect().top - activationY());
   }
 
   function fromScroll() {
@@ -132,11 +192,13 @@
 
   function clearLock() {
     lockIndex = null;
+    settling = false;
     window.clearTimeout(lockTimer);
     if (unlockOnEnd) {
       window.removeEventListener("scrollend", unlockOnEnd);
       unlockOnEnd = null;
     }
+    syncSnapClass();
   }
 
   function releaseLock() {
@@ -162,15 +224,13 @@
       return;
     }
     clearLock();
+    settling = false;
+    ignoreStartLock = index > 0;
     lockIndex = index;
     setActive(index);
+    syncSnapClass();
     const behavior = reduceMotion || instant ? "auto" : "smooth";
-    const pin = pinY();
-    const mark = activationY();
-    const y = index === 0
-      ? pin
-      : Math.max(pin, window.scrollY + step.getBoundingClientRect().top - mark + 12);
-    window.scrollTo({ top: Math.max(0, y), behavior });
+    window.scrollTo({ top: Math.max(pinY(), snapTop(index)), behavior });
     history.pushState(null, "", `#process-step-${index + 1}`);
     if (behavior === "smooth") {
       unlockOnEnd = () => {
@@ -185,6 +245,84 @@
     }
   }
 
+  function settleToNearest() {
+    if (settling || lockIndex !== null || !canAssist()) {
+      return;
+    }
+    const index = indexFromScroll();
+    const step = steps[index];
+    if (!step) {
+      return;
+    }
+    const delta = step.getBoundingClientRect().top - activationY();
+    const dir = scrollDir;
+    if (Math.abs(delta) < 8) {
+      setActive(index);
+      return;
+    }
+    if (dir > 4 && delta < -8) {
+      setActive(index);
+      return;
+    }
+    if (dir < -4 && delta > 8) {
+      setActive(index);
+      return;
+    }
+    if (Math.abs(delta) > 96) {
+      setActive(index);
+      return;
+    }
+    const y = Math.max(pinY() + 26, snapTop(index));
+    if (Math.abs(y - window.scrollY) < 8) {
+      setActive(index);
+      return;
+    }
+    settling = true;
+    lockIndex = index;
+    setActive(index);
+    syncSnapClass();
+    const behavior = reduceMotion ? "auto" : "smooth";
+    window.scrollTo({ top: y, behavior });
+    const finish = () => {
+      settling = false;
+      releaseLock();
+    };
+    if (behavior === "smooth") {
+      unlockOnEnd = () => {
+        window.removeEventListener("scrollend", unlockOnEnd);
+        unlockOnEnd = null;
+        settling = false;
+        unlockSoon(40);
+      };
+      window.addEventListener("scrollend", unlockOnEnd, { once: true });
+      unlockSoon(800);
+    } else {
+      window.setTimeout(finish, 40);
+    }
+  }
+
+  function scheduleSettle() {
+    if (lockIndex !== null || settling || !canAssist()) {
+      return;
+    }
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(settleToNearest, 120);
+  }
+
+  function targetFromLink(link) {
+    const section = link.getAttribute("data-nav-section") || "";
+    if (section) {
+      return section;
+    }
+    const href = link.getAttribute("href") || "";
+    const hash = href.includes("#") ? decodeURIComponent(href.slice(href.indexOf("#") + 1)) : "";
+    return hash;
+  }
+
+  function shouldKeepSnap(target) {
+    return target === "process" || target.startsWith("process-step-");
+  }
+
   dots.forEach((dot, i) => {
     dot.addEventListener("click", (event) => {
       event.preventDefault();
@@ -192,9 +330,56 @@
     });
   });
 
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link || link.hasAttribute("data-progress-dot")) {
+        return;
+      }
+      const target = targetFromLink(link);
+      if (target && !shouldKeepSnap(target)) {
+        suppressSnap(1000);
+      }
+    },
+    true,
+  );
+
+  syncActivationVar();
   syncTailSpace();
+  syncSnapClass();
   fromScroll();
-  window.addEventListener("scroll", fromScroll, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!atPin()) {
+        wasPastPin = true;
+        ignoreStartLock = true;
+      } else if (wasPastPin) {
+        ignoreStartLock = false;
+        wasPastPin = false;
+      }
+      if (!settling) {
+        const y = window.scrollY;
+        if (Math.abs(y - lastScrollY) > 2) {
+          scrollDir = y - lastScrollY;
+        }
+        lastScrollY = y;
+      }
+      fromScroll();
+      syncSnapClass();
+      scheduleSettle();
+    },
+    { passive: true },
+  );
+  window.addEventListener(
+    "scrollend",
+    () => {
+      window.clearTimeout(settleTimer);
+      settleToNearest();
+    },
+    { passive: true },
+  );
   window.addEventListener("wheel", onUserScrollIntent, { passive: true });
   window.addEventListener("touchstart", onUserScrollIntent, { passive: true });
   window.addEventListener("keydown", (event) => {
@@ -215,7 +400,9 @@
     }
   });
   window.addEventListener("resize", () => {
+    syncActivationVar();
     syncTailSpace();
+    syncSnapClass();
     fromScroll();
   });
 
@@ -226,6 +413,7 @@
     if (index >= 0 && index < steps.length) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
+          syncActivationVar();
           syncTailSpace();
           scrollToStep(index, true);
         });

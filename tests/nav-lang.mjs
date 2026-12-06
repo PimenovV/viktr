@@ -1451,6 +1451,34 @@ async function processActiveState(page) {
   });
 }
 
+async function waitForProcessSettle(page) {
+  await waitForScrollSettle(page);
+  await page.waitForTimeout(180);
+  await waitForScrollSettle(page);
+}
+
+async function processStepGeom(page, index) {
+  return page.evaluate((i) => {
+    const steps = [...document.querySelectorAll("[data-story-step]")];
+    const step = steps[i];
+    const r = step ? step.getBoundingClientRect() : { top: 0, bottom: 0 };
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-offset")) || 72;
+    const current = steps.findIndex((el) => el.classList.contains("is-current"));
+    const button = document.querySelector("[data-progress-dot][aria-current='step']");
+    const art = document.querySelector("[data-art-stage].is-active");
+    return {
+      top: r.top,
+      bottom: r.bottom,
+      header,
+      viewH: window.innerHeight,
+      mark: header + 0.3 * (window.innerHeight - header),
+      current,
+      button: button ? Number(button.getAttribute("data-progress-dot")) : -1,
+      art: art ? Number(art.getAttribute("data-art-stage")) : -1,
+    };
+  }, index);
+}
+
 async function testProcessWheelScroll(browser) {
   const viewports = [
     { name: "1920x1080", width: 1920, height: 1080 },
@@ -1465,7 +1493,7 @@ async function testProcessWheelScroll(browser) {
     await page.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
     await openNavIfNeeded(page);
     await page.locator('.site-nav a[data-nav-section="process"]').click();
-    await waitForScrollSettle(page);
+    await waitForProcessSettle(page);
 
     const start = await processActiveState(page);
     assert(start.card === 0 && start.button === 0 && start.art === 0, `${vp.name} wheel start is step 1`);
@@ -1473,28 +1501,74 @@ async function testProcessWheelScroll(browser) {
 
     const seen = [0];
     let last = 0;
-    for (let n = 0; n < 160 && last < 7; n += 1) {
-      await page.mouse.move(Math.round(vp.width * 0.72), Math.round(vp.height * 0.55));
-      await page.mouse.wheel(0, 90);
-      await page.waitForTimeout(24);
-      const state = await processActiveState(page);
-      assert(
-        state.card === state.button && state.card === state.art,
-        `${vp.name} wheel keeps card, button and art in sync (card ${state.card + 1}, button ${state.button + 1}, art ${state.art + 1})`,
-      );
-      if (state.card !== last) {
-        assert(state.card > last, `${vp.name} wheel must not go backwards (${last + 1} → ${state.card + 1})`);
-        last = state.card;
+    for (let target = 0; target < 8; target += 1) {
+      for (let n = 0; n < 120 && last < target; n += 1) {
+        await page.mouse.move(Math.round(vp.width * 0.72), Math.round(vp.height * 0.55));
+        await page.mouse.wheel(0, 40);
+        await page.waitForTimeout(20);
+        const state = await processActiveState(page);
+        assert(
+          state.card === state.button && state.card === state.art,
+          `${vp.name} wheel keeps card, button and art in sync (card ${state.card + 1}, button ${state.button + 1}, art ${state.art + 1})`,
+        );
+        if (state.card !== last) {
+          assert(state.card > last, `${vp.name} wheel must not go backwards (${last + 1} → ${state.card + 1})`);
+          last = state.card;
+          seen.push(last);
+        }
+      }
+      await waitForProcessSettle(page);
+      const landed = await processStepGeom(page, target);
+      last = landed.current;
+      if (!seen.includes(last) && last >= 0) {
         seen.push(last);
       }
+      assert(
+        landed.current === target && landed.button === target && landed.art === target,
+        `${vp.name} wheel lands on step ${target + 1} (card ${landed.current + 1}, button ${landed.button + 1}, art ${landed.art + 1})`,
+      );
+      assert(
+        landed.top >= landed.header - 2,
+        `${vp.name} step ${target + 1} is fully below the header (top ${landed.top.toFixed(1)} vs header ${landed.header.toFixed(1)})`,
+      );
+      assert(
+        landed.bottom <= landed.viewH + 8,
+        `${vp.name} step ${target + 1} is fully in view (bottom ${landed.bottom.toFixed(1)} vs ${landed.viewH})`,
+      );
+      if (target > 0) {
+        const minTop = landed.header + 0.15 * (landed.viewH - landed.header);
+        assert(
+          landed.top >= minTop - 2,
+          `${vp.name} step ${target + 1} activates at the upper third, not under the header (top ${landed.top.toFixed(1)}, min ${minTop.toFixed(1)})`,
+        );
+      }
     }
-    const seenLabel = seen.map((index) => index + 1).join(",");
-    assert(last === 7, `${vp.name} wheel reaches step 8 (got ${last + 1}; seen ${seenLabel})`);
+    const seenLabel = [...new Set(seen)].map((index) => index + 1).join(",");
     for (let index = 0; index < 8; index += 1) {
       assert(seen.includes(index), `${vp.name} wheel visited step ${index + 1} in order (seen ${seenLabel})`);
     }
     const end = await processActiveState(page);
     assert(end.meta === "Step 8 of 8", `${vp.name} wheel end counter is Step 8 of 8 (got ${end.meta})`);
+
+    await openNavIfNeeded(page);
+    await page.locator('.site-nav a[data-nav-section="work"]').click();
+    await waitForProcessSettle(page);
+    const left = await page.evaluate(() => {
+      const work = document.getElementById("work");
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-offset")) || 72;
+      return {
+        hash: location.hash,
+        workTop: work ? work.getBoundingClientRect().top : 9999,
+        header,
+        snap: document.documentElement.classList.contains("process-snap"),
+      };
+    });
+    assert(left.hash === "#work", `${vp.name} Work nav is not trapped by process snap (hash ${left.hash})`);
+    assert(
+      Math.abs(left.workTop - left.header) <= 24,
+      `${vp.name} Work heading lands under the header, not on a process step (top ${left.workTop.toFixed(1)})`,
+    );
+    assert(!left.snap, `${vp.name} process snap is off after leaving the section`);
     await context.close();
   }
 }
@@ -1595,12 +1669,26 @@ async function testProcessScrollStory(browser) {
       assert(state.meta === `Step ${n} of 8`, `${vp.name} status is Step ${n} of 8 (got ${state.meta})`);
       assert(state.title === titles[index], `${vp.name} status title is ${titles[index]} (got ${state.title})`);
       assert(state.currentIndex === String(index), `${vp.name} step ${n} button has aria-current`);
+      const geom = await processStepGeom(page, index);
+      assert(
+        geom.top >= geom.header - 2,
+        `${vp.name} click ${n} lands fully below the header (top ${geom.top.toFixed(1)})`,
+      );
+      assert(
+        geom.bottom <= geom.viewH + 8,
+        `${vp.name} click ${n} step is fully in view (bottom ${geom.bottom.toFixed(1)} vs ${geom.viewH})`,
+      );
+      assert(
+        geom.top <= geom.mark + 28,
+        `${vp.name} click ${n} is at or past the activation line (top ${geom.top.toFixed(1)}, mark ${geom.mark.toFixed(1)})`,
+      );
     }
 
     await page.evaluate(() => {
       const last = document.querySelectorAll("[data-story-step]")[7];
       const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-offset")) || 72;
-      window.scrollTo(0, window.scrollY + last.getBoundingClientRect().top - header - 16);
+      const mark = header + 0.3 * (window.innerHeight - header);
+      window.scrollTo(0, window.scrollY + last.getBoundingClientRect().top - mark);
     });
     await waitForScrollSettle(page);
     const lastState = await page.evaluate(() => {
