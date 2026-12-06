@@ -265,6 +265,23 @@ async function testSpecLinks(browser) {
   await context.close();
 }
 
+async function testFooterContact(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+  const siteLink = page.locator('.footer-links a[href$="/"]').first();
+  const mailLink = page.locator('.footer-links a[href^="mailto:pimenov@protonmail.com"]');
+  const linkedin = page.locator('.footer-links a[href="https://www.linkedin.com/in/viktrpi/"]');
+  assert((await siteLink.textContent() || "").includes("pimenovv.github.io/viktr"), "footer shows site host from site.url");
+  assert((await mailLink.count()) === 1, "footer has mailto email");
+  assert((await linkedin.getAttribute("target")) === "_blank", "footer LinkedIn opens in a new tab");
+  assert((await linkedin.getAttribute("rel")) === "noopener", "footer LinkedIn has rel=noopener");
+  assert((await page.locator('#contact-form a[href="mailto:pimenov@protonmail.com"]').count()) === 1, "form keeps a plain email link");
+  assert((await page.locator("#contact-form").getAttribute("data-provider")) === "mailto", "form stays mailto until a key is set");
+  assert((await page.locator('#contact-form input[name="botcheck"]').count()) === 1, "form includes a honeypot field");
+  await context.close();
+}
+
 async function testRootRedirect(browser) {
   const cases = [
     { languages: ["cs-CZ", "cs"], expect: "/cs/" },
@@ -328,6 +345,7 @@ try {
   await testProcessSteps(browser);
   await testWorkTabs(browser);
   await testSpecLinks(browser);
+  await testFooterContact(browser);
   await testRootRedirect(browser);
 } finally {
   await browser.close();

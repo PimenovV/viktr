@@ -1,9 +1,34 @@
+{% from "icons.njk" import svg %}
 <footer class="site-footer">
-  <p>
-    <strong>{{ site.name }}</strong>
-    <span>{{ t.footer.blurb }}</span>
-  </p>
-  <a class="button button-ghost" href="#top">{{ t.footer.top }}</a>
+  <div class="footer-main">
+    <p class="footer-brand">
+      <strong>{{ site.name }}</strong>
+      <span>{{ t.footer.blurb }}</span>
+    </p>
+    <ul class="footer-links">
+      <li>
+        <a href="{{ site.url }}/">
+          {{ svg("globe", "icon-line") }}
+          <span>{{ site.displayHost }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:{{ site.email }}">
+          {{ svg("mail", "icon-line") }}
+          <span>{{ site.email }}</span>
+        </a>
+      </li>
+      {% if site.linkedin %}
+      <li>
+        <a href="{{ site.linkedin }}" target="_blank" rel="noopener">
+          {{ svg("linkedin", "icon-line") }}
+          <span>{{ t.contact.linkedin_label }}</span>
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+  <a class="button button-ghost footer-top" href="#top">{{ t.footer.top }}</a>
 </footer>
 <script src="{{ '/assets/js/main.js' | url }}" defer></script>
 <script src="{{ '/assets/js/process.js' | url }}" defer></script>

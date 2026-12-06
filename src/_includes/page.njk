@@ -208,16 +208,25 @@
           <form
             class="contact-form card"
             id="contact-form"
+            action="mailto:{{ site.email }}"
+            method="post"
+            enctype="text/plain"
+            data-provider="{{ site.formProvider }}"
             data-email="{{ site.email }}"
             data-subject="{{ t.contact.form.subject }}"
             data-label-name="{{ t.contact.form.name }}"
             data-label-email="{{ t.contact.form.email }}"
             data-label-pair="{{ t.contact.form.pair }}"
-            {% if site.formspree %}
-              action="{{ site.formspree }}"
-              method="post"
-            {% endif %}
+            data-key="{{ site.form.key if site.formProvider == 'web3forms' else '' }}"
+            data-endpoint="{% if site.formProvider == 'web3forms' %}https://api.web3forms.com/submit{% elif site.formProvider == 'formspree' %}{{ site.form.endpoint }}{% endif %}"
+            data-success="{{ t.contact.form.success }}"
+            data-error="{{ t.contact.form.error }}"
+            data-sending="{{ t.contact.form.sending }}"
           >
+            <label class="form-honeypot" aria-hidden="true">
+              <span>botcheck</span>
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+            </label>
             <label>
               <span>{{ t.contact.form.name }}</span>
               <input type="text" name="name" autocomplete="name" required>
@@ -234,13 +243,24 @@
               <span>{{ t.contact.form.message }}</span>
               <textarea name="message" rows="6" required></textarea>
             </label>
-            <button class="button button-primary" type="submit">{{ t.contact.form.submit }}</button>
-            <p class="hint">
-              {% if site.formspree %}
-                {{ t.contact.form.formspree_note }}
+            <button class="button button-primary" type="submit" data-form-submit>
+              {% if site.formProvider == "mailto" %}
+                {{ t.contact.form.submit }}
               {% else %}
-                {{ t.contact.form.note }}
+                {{ t.contact.form.submit_send }}
               {% endif %}
+            </button>
+            <p class="form-status" data-form-status hidden></p>
+            <p class="hint">
+              {% if site.formProvider == "mailto" %}
+                {{ t.contact.form.note }}
+              {% else %}
+                {{ t.contact.form.send_note }}
+              {% endif %}
+            </p>
+            <p class="form-alt">
+              {{ t.contact.form.or_write }}
+              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
             </p>
           </form>
         </div>

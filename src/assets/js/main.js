@@ -459,13 +459,32 @@
     return;
   }
 
-  form.addEventListener("submit", (event) => {
-    if (form.getAttribute("action")) {
+  const statusEl = form.querySelector("[data-form-status]");
+  const submitBtn = form.querySelector("[data-form-submit]");
+  const defaultSubmitLabel = submitBtn ? submitBtn.textContent : "";
+
+  function setFormStatus(kind, text) {
+    if (!statusEl) {
       return;
     }
+    statusEl.hidden = !text;
+    statusEl.textContent = text || "";
+    statusEl.classList.toggle("is-success", kind === "success");
+    statusEl.classList.toggle("is-error", kind === "error");
+  }
 
-    event.preventDefault();
+  function setSending(on) {
+    if (!submitBtn) {
+      return;
+    }
+    submitBtn.disabled = on;
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    submitBtn.textContent = on
+      ? form.getAttribute("data-sending") || defaultSubmitLabel
+      : defaultSubmitLabel;
+  }
 
+  function openMailto() {
     const email = form.getAttribute("data-email") || "";
     const subject = form.getAttribute("data-subject") || "";
     const labelName = form.getAttribute("data-label-name") || "Name";
@@ -481,5 +500,78 @@
     ];
     const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     window.location.href = mailto;
+  }
+
+  async function submitRemote(provider) {
+    const data = new FormData(form);
+    const subject = form.getAttribute("data-subject") || "";
+    const pairLabel = form.getAttribute("data-label-pair") || "Language pair";
+    const payload = new FormData();
+    let url = form.getAttribute("data-endpoint") || "";
+
+    switch (provider) {
+      case "web3forms":
+        payload.append("access_key", form.getAttribute("data-key") || "");
+        payload.append("subject", subject);
+        payload.append("name", data.get("name") || "");
+        payload.append("email", data.get("email") || "");
+        payload.append("message", data.get("message") || "");
+        payload.append(pairLabel, data.get("pair") || "");
+        payload.append("botcheck", data.get("botcheck") ? "true" : "");
+        url = url || "https://api.web3forms.com/submit";
+        break;
+      case "formspree":
+        payload.append("name", data.get("name") || "");
+        payload.append("email", data.get("email") || "");
+        payload.append("message", data.get("message") || "");
+        payload.append(pairLabel, data.get("pair") || "");
+        payload.append("_subject", subject);
+        break;
+      default: {
+        const _never = provider;
+        void _never;
+        openMailto();
+        return;
+      }
+    }
+
+    setSending(true);
+    setFormStatus("", "");
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: payload,
+      });
+      const json = await response.json().catch(() => ({}));
+      if (!response.ok || json.success === false) {
+        throw new Error("send failed");
+      }
+      form.reset();
+      setFormStatus("success", form.getAttribute("data-success") || "");
+    } catch {
+      setFormStatus("error", form.getAttribute("data-error") || "");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const provider = form.getAttribute("data-provider") || "mailto";
+    switch (provider) {
+      case "web3forms":
+      case "formspree":
+        submitRemote(provider);
+        break;
+      case "mailto":
+        openMailto();
+        break;
+      default: {
+        const _never = provider;
+        void _never;
+        openMailto();
+      }
+    }
   });
 })();

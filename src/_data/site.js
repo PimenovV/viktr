@@ -43,6 +43,34 @@ const cvHref = Object.fromEntries(
 const THEMES = ["indigo", "dark", "editorial", "blueprint", "gradient"];
 const requestedTheme = (process.env.THEME || "indigo").trim();
 const theme = THEMES.includes(requestedTheme) ? requestedTheme : "indigo";
+const liveUrl = (process.env.SITE_URL || DEFAULT_URL).replace(/\/+$/, "");
+
+/**
+ * Contact form backend. Direct send (no mail app) runs only when
+ * web3forms has `key` or formspree has `endpoint`. Otherwise mailto.
+ * Do not commit a live access key unless it is meant to be public.
+ */
+const form = {
+  provider: "mailto",
+  key: "",
+  endpoint: "",
+};
+
+function resolvedFormProvider() {
+  switch (form.provider) {
+    case "web3forms":
+      return form.key ? "web3forms" : "mailto";
+    case "formspree":
+      return form.endpoint ? "formspree" : "mailto";
+    case "mailto":
+      return "mailto";
+    default: {
+      const _never = form.provider;
+      void _never;
+      return "mailto";
+    }
+  }
+}
 
 export default {
   name: "Viktor Pimenov",
@@ -58,7 +86,8 @@ export default {
    * Default matches the project Pages site. Override with SITE_URL if needed
    * (custom domain, or GitHub Actions `configure-pages` output).
    */
-  url: (process.env.SITE_URL || DEFAULT_URL).replace(/\/+$/, ""),
+  url: liveUrl,
+  displayHost: liveUrl.replace(/^https?:\/\//, ""),
   email: "pimenov@protonmail.com",
   linkedin: "https://www.linkedin.com/in/viktrpi/",
   /**
@@ -86,10 +115,11 @@ export default {
     ru: "/assets/img/og-image-ru.jpg",
   },
   /**
-   * TODO: Optional Formspree endpoint, e.g. "https://formspree.io/f/xxxxxxxx".
-   * When empty, the contact form opens a mailto: draft instead.
+   * Contact form. `form.provider` is mailto | web3forms | formspree.
+   * Stays mailto until web3forms `key` or formspree `endpoint` is set.
    */
-  formspree: "",
+  form,
+  formProvider: resolvedFormProvider(),
   /**
    * Rates block in the Tools section. Leave empty to hide it.
    * Set a non-empty string to show that note in every language, or `true`
