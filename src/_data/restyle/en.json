@@ -26,42 +26,55 @@
         "label": "Freelance technical translator"
       },
       {
-        "value": "5",
-        "label": "Language pairs",
-        "detail": "EN, CS, RU, UK"
+        "value": "3M+",
+        "kicker": "Words",
+        "label": "Translated and edited"
       },
       {
-        "value": "2014",
-        "kicker": "Engineer",
-        "label": "Mechanical engineering degree"
+        "value": "Ing.",
+        "kicker": "2014",
+        "label": "Master’s in mechanical engineering, recognised in the Czech Republic",
+        "wide": true
       },
       {
         "value": "Trados Studio",
-        "label": "Also Phrase and memoQ",
+        "label": "memoQ, Phrase",
         "wide": true
       }
     ]
   },
   "services": {
     "title": "Services",
-    "intro": "Technical documentation, and a scored quality assessment of existing translations when you need one.",
-    "translation": {
-      "title": "Translation",
-      "body": "Translation of technical documentation with consistent terminology throughout a project. I work in Trados Studio by default, and in Phrase or memoQ when a project requires it."
-    },
-    "lqa": {
-      "title": "Linguistic quality assessment (LQA)",
-      "body": "A structured review of an existing translation, scored with the DQF-MQM error typology. Choose this when you need a scored quality report rather than a new translation."
-    },
-    "pairs_title": "Language pairs",
-    "pairs_both": "both directions"
+    "intro": "Translation, editing, machine-translation post-editing, and scored linguistic quality assessment.",
+    "items": [
+      {
+        "title": "Translation",
+        "body": "Technical documentation with consistent terminology. I build or use a glossary and termbase for the job. Trados Studio by default; Phrase or memoQ when the project requires it."
+      },
+      {
+        "title": "Editing / revision",
+        "body": "A bilingual edit of an existing translation against the source."
+      },
+      {
+        "title": "Machine translation post-editing (MTPE)",
+        "body": "Post-editing of machine-translated technical text in a CAT tool, to the quality the job requires."
+      },
+      {
+        "title": "Linguistic quality assessment (LQA)",
+        "body": "A structured review of an existing translation, scored with the DQF-MQM error typology."
+      }
+    ],
+    "pairs_title": "Language pairs by volume",
+    "pairs_also": "Also: RU→CS, EN↔CS on request",
+    "pairs_footnote": "Documented volumes since 2013, rounded; actual totals are higher."
   },
   "process": {
     "title": "How a job runs",
     "intro": "Eight steps. Step 5 only on request.",
     "deliverable": "Deliverable:",
     "formats_label": "Typical file formats",
-    "formats_note": "These and other formats that open in a computer-assisted translation (CAT) tool.",
+    "formats_note": "Word, Excel, PowerPoint, PDF, IDML and others that open in a computer-assisted translation (CAT) tool. IDML is handled as text only.",
+    "tm_rate": "Repetitions and full matches from your translation memory are charged at a reduced rate.",
     "on_request": "On request",
     "optional": "Optional",
     "step_leads": {
@@ -70,49 +83,54 @@
   },
   "specializations": {
     "title": "Fields I work in",
-    "intro": "Engineering subjects I know from practice, with the document types that usually come with them.",
+    "intro": "Fields with documented jobs, and the document types that usually come with them.",
     "typical_docs": "Typical documents:",
     "see_example": "See example →",
     "examples_label": "See example →",
     "examples_fallback": "Work examples",
     "fields": {
-      "mechanical": "Manuals, drawings and parts lists — I was trained to read them as an engineer.",
-      "power": "Operating manuals, datasheets and reports for industrial and power-plant equipment.",
-      "chemical": "Process-safety steps have to stay unambiguous; I treat SOP and safety wording as safety-critical.",
-      "automation": "Control-system and interface text has to match how the machine works.",
-      "automotive": "Plant procedures and shop-floor instructions, not only tyre production."
+      "automotive": "Work instructions, quality and safety documents for plant lines.",
+      "agri": "Operator and service manuals for John Deere, Caterpillar, Terex and SANY.",
+      "machine-tools": "Machine-tool and industrial-equipment documentation, including Makino and Dürr.",
+      "it-software": "UI and documentation for Dell, Cisco and Apple.",
+      "safety-chemical": "HSE, process-safety and plant-training documents, including chemical-plant instructions.",
+      "power": "Power-plant and energy documentation, including a nuclear-industry report.",
+      "aerospace": "User and maintenance manuals for air-traffic surveillance electronics."
     }
   },
   "portfolio": {
     "title": "Work examples",
-    "intro": "Typical jobs. Files stay confidential; no client is named here.",
+    "intro": "Jobs from the record. Agency names are omitted; end-client brands are named only where that is allowed.",
     "open": "Details",
+    "year_label": "Year",
     "field_label": "Field",
     "pair_label": "Pair",
     "service_label": "Service",
     "docs_label": "Document",
+    "volume_label": "Volume",
     "description_label": "Description",
     "hard_label": "What was hard",
-    "facts": {
-      "tyre-sops": "SOPs and safety instructions for a car-tyre plant, Czech → Ukrainian. The job was to keep hazard names and personal protective equipment (PPE) terms consistent with the plant’s existing Ukrainian documents, and to keep imperative shop-floor wording unambiguous.",
-      "mech-power-docs": "Operating, maintenance and equipment documents in mechanical and power engineering, English/Czech → Russian/Ukrainian. Terminology had to stay consistent across the file set in a CAT tool, with operating and maintenance instructions kept clearly apart.",
-      "lqa-en-uk": "Review of English-to-Ukrainian translations with DQF-MQM scoring — a structured quality report, not a new translation. The same error categories and severity had to be applied throughout the file."
-    }
+    "client_label": "Client",
+    "client_nda": "Client under NDA"
   },
   "about": {
     "title": "About",
     "approved_title": "Mechanical engineer and linguist based in the Czech Republic",
     "paragraphs": [
-      "I have been a <strong>freelance technical translator since 2012</strong>, based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
-      "I graduated from Kharkiv Polytechnic Institute in <strong>2014 with a master’s degree in mechanical engineering</strong>. Mechanical and power engineering are also the fields I translate.",
-      "That combination is what I offer: translations by someone who reads drawings, operating instructions and safety rules as an engineer, not only as a linguist."
+      "I have been a freelance technical translator since 2012, based in Pardubice. I hold a master’s in mechanical engineering from Kharkiv Polytechnic Institute (NTU KhPI, 2014); the degree is recognised in the Czech Republic (title Ing.). I know plant documentation from the inside: I have worked at Synthesia a.s. in Pardubice since 2016."
+    ],
+    "timeline": [
+      { "when": "2014–2015", "what": "Design engineer, Poltava Turbomechanical Plant" },
+      { "when": "2016", "what": "Chemist, Synthesia a.s., Pardubice" },
+      { "when": "2019", "what": "Technician, Synthesia a.s." },
+      { "when": "2023–", "what": "Power plant engineer, Synthesia a.s." }
     ],
     "tools_title": "Tools",
-    "tools_intro": "I work in CAT tools: Trados Studio by default, and Phrase or memoQ when the client already uses them.",
+    "tools_intro": "Trados Studio, memoQ, Phrase.",
     "languages_label": "Working languages",
     "languages": "English, Czech, Russian, Ukrainian",
     "education_label": "Education",
-    "education": "Master’s in mechanical engineering, Kharkiv Polytechnic Institute (2014)"
+    "education": "Master’s in mechanical engineering, Kharkiv Polytechnic Institute (NTU KhPI, 2014); recognised in the Czech Republic (Ing.)"
   },
   "contact": {
     "title": "Contact",

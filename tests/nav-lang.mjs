@@ -467,10 +467,10 @@ async function testWorkTabs(browser) {
   await page.waitForSelector("[data-work-root] [data-work-tab]");
 
   const tabs = page.locator("[data-work-tab]");
-  assert((await tabs.count()) === 3, `work has 3 tabs (got ${await tabs.count()})`);
+  assert((await tabs.count()) === 4, `work has 4 tabs (got ${await tabs.count()})`);
   assert((await page.locator('[data-work-id="patents"]').count()) === 0, "patents example is removed");
   assert((await tabs.nth(0).getAttribute("aria-selected")) === "true", "first work tab selected by default");
-  assert(await page.locator("#work-tyre-sops").isVisible(), "first work panel visible by default");
+  assert(await page.locator("#work-air-traffic-manual").isVisible(), "first work panel visible by default");
   assert((await page.locator("#work-title").innerText()) === "Work examples", "EN work heading is Work examples");
   assert((await page.locator('.site-nav a[data-nav-section="work"]').innerText()) === "Work examples", "EN nav label is Work examples");
   assert((await page.locator("#spec-automotive .spec-examples .spec-label").textContent()).trim() === "Work examples", "spec card uses Work examples label");
@@ -482,36 +482,36 @@ async function testWorkTabs(browser) {
   });
   assert(banned.length === 0, `work does not show placeholder pairs (${banned.join(", ")})`);
 
-  await page.goto(`${BASE}/en/#work-lqa-en-uk`, { waitUntil: "networkidle" });
-  await page.waitForSelector("#work-lqa-en-uk");
+  await page.goto(`${BASE}/en/#work-air-traffic-manual`, { waitUntil: "networkidle" });
+  await page.waitForSelector("#work-air-traffic-manual");
   await waitForScrollSettle(page);
-  const deep = await measure(page, "work-lqa-en-uk");
-  assert(deep.hash === "#work-lqa-en-uk", `deep link keeps #work-lqa-en-uk (got ${deep.hash})`);
-  assert(await page.locator("#work-lqa-en-uk").isVisible(), "deep link shows LQA panel");
-  assert((await page.locator('[data-work-id="lqa-en-uk"][data-work-tab]').getAttribute("aria-selected")) === "true", "deep link selects LQA tab");
+  const deep = await measure(page, "work-air-traffic-manual");
+  assert(deep.hash === "#work-air-traffic-manual", `deep link keeps #work-air-traffic-manual (got ${deep.hash})`);
+  assert(await page.locator("#work-air-traffic-manual").isVisible(), "deep link shows first work panel");
+  assert((await page.locator('[data-work-id="air-traffic-manual"][data-work-tab]').getAttribute("aria-selected")) === "true", "deep link selects first work tab");
   assert(deep.headingTop >= deep.headerBottom - 3, `work panel not under header (offset ${deep.offset.toFixed(1)}px)`);
 
   await tabs.nth(1).click();
   await waitForScrollSettle(page);
-  const second = await measure(page, "work-mech-power-docs");
-  assert(second.hash === "#work-mech-power-docs", `second tab sets hash (got ${second.hash})`);
-  assert(await page.locator("#work-mech-power-docs").isVisible(), "second work panel visible");
-  assert(await page.locator("#work-mech-power-docs .work-panel-meta .pill").count() === 3, "detail meta is a row of three chips");
-  assert(await page.locator("#work-mech-power-docs .work-panel-docs .pill").count() >= 1, "document types are a separate tag row");
-  assert(await page.locator("#work-mech-power-docs .work-panel-specs a.pill").count() >= 1, "specialisation is a link chip");
-  assert((await page.locator("#work-mech-power-docs .work-panel-meta a").count()) === 0, "meta row has no mixed-in links");
-  assert((await page.locator("#work-mech-power-docs .work-client .work-panel-label").textContent()).trim() === "Client", "client footer has a Client label");
+  const second = await measure(page, "work-plant-instructions");
+  assert(second.hash === "#work-plant-instructions", `second tab sets hash (got ${second.hash})`);
+  assert(await page.locator("#work-plant-instructions").isVisible(), "second work panel visible");
+  assert(await page.locator("#work-plant-instructions .work-panel-meta .pill").count() === 3, "detail meta is a row of three chips");
+  assert(await page.locator("#work-plant-instructions .work-panel-docs .pill").count() >= 1, "document types are a separate tag row");
+  assert(await page.locator("#work-plant-instructions .work-panel-specs a.pill").count() >= 1, "specialisation is a link chip");
+  assert((await page.locator("#work-plant-instructions .work-panel-meta a").count()) === 0, "meta row has no mixed-in links");
+  assert((await page.locator("#work-plant-instructions .work-client .work-panel-label").textContent()).trim() === "Client", "client footer has a Client label");
 
-  await page.locator('[data-work-id="tyre-sops"][data-work-tab]').focus();
+  await page.locator('[data-work-id="air-traffic-manual"][data-work-tab]').focus();
   await page.keyboard.press("ArrowDown");
-  assert((await page.locator('[data-work-id="mech-power-docs"][data-work-tab]').getAttribute("aria-selected")) === "true", "ArrowDown selects the next work tab");
+  assert((await page.locator('[data-work-id="plant-instructions"][data-work-tab]').getAttribute("aria-selected")) === "true", "ArrowDown selects the next work tab");
 
   await page.locator('.lang-switch a[data-lang="cs"]').click();
   await page.waitForURL(/\/cs\//);
   await waitForScrollSettle(page);
   const cs = new URL(page.url());
-  assert(cs.hash === "#work-mech-power-docs", `lang switch keeps work hash (got ${cs.hash})`);
-  assert(await page.locator("#work-mech-power-docs").isVisible(), "CS shows the same work item");
+  assert(cs.hash === "#work-plant-instructions", `lang switch keeps work hash (got ${cs.hash})`);
+  assert(await page.locator("#work-plant-instructions").isVisible(), "CS shows the same work item");
   assert((await page.locator("#work-title").innerText()) === "Ukázky práce", "CS work heading is Ukázky práce");
   await desktop.close();
 
@@ -524,9 +524,9 @@ async function testWorkTabs(browser) {
   assert(selected === "true", `mobile first work tab is selected (got ${selected})`);
   await mPage.locator("[data-work-tab]").nth(2).click();
   await waitForScrollSettle(mPage);
-  assert(await mPage.locator("#work-lqa-en-uk").isVisible(), "mobile chip list shows LQA panel below");
+  assert(await mPage.locator("#work-forestry-revision").isVisible(), "mobile chip list shows third work panel below");
   const afterClick = await mPage.locator("[data-work-tab]").nth(2).getAttribute("aria-selected");
-  assert(afterClick === "true", "mobile LQA tab selected");
+  assert(afterClick === "true", "mobile third work tab selected");
   await mobile.close();
 }
 
@@ -604,7 +604,7 @@ async function testWorkLayout(browser) {
       assert(layout.title === layout.expectedTitle, `${lang} ${vp.name} heading is ${layout.expectedTitle} (got ${layout.title})`);
       assert(layout.introBelow, `${lang} ${vp.name} work intro sits under the heading`);
       assert(layout.introAlign <= 8, `${lang} ${vp.name} work intro is left-aligned (dx ${layout.introAlign.toFixed(1)})`);
-      assert(layout.tabCount === 3, `${lang} ${vp.name} has 3 work tabs`);
+      assert(layout.tabCount === 4, `${lang} ${vp.name} has 4 work tabs`);
       assert(!layout.hasPatents, `${lang} ${vp.name} patents example is gone`);
       assert(layout.banned.length === 0, `${lang} ${vp.name} has no placeholder pairs`);
       assert(layout.threeLine, `${lang} ${vp.name} tabs are industry/pair/service`);
@@ -645,19 +645,19 @@ async function testSpecLinks(browser) {
   const spec = await measure(page, "spec-automotive");
   assert(spec.hash === "#spec-automotive", `deep link keeps #spec-automotive (got ${spec.hash})`);
   assert(spec.headingTop >= spec.headerBottom - 3, `spec card not under header (offset ${spec.offset.toFixed(1)}px)`);
-  assert((await page.locator(".spec-card").count()) === 5, "five specialisation cards");
-  assert((await page.locator("#spec-chemical .spec-examples a").count()) >= 1, "chemical spec links to a work example");
-  assert((await page.locator("#spec-automation .spec-examples a").count()) >= 1, "automation spec has a work-examples link");
+  assert((await page.locator(".spec-card").count()) === 7, "seven specialisation cards");
+  assert((await page.locator("#spec-safety-chemical .spec-examples a").count()) >= 1, "safety-chemical spec links to a work example");
+  assert((await page.locator("#spec-it-software .spec-examples a").count()) >= 1, "IT spec has a work-examples link");
   assert((await page.locator("#spec-automotive .spec-examples a").count()) >= 1, "automotive spec lists matching work");
 
-  await page.locator('#spec-automotive .spec-examples a[href="#work-tyre-sops"]').click();
+  await page.locator('#spec-automotive .spec-examples a[href="#work-plant-instructions"]').click();
   await waitForScrollSettle(page);
-  const work = await measure(page, "work-tyre-sops");
-  assert(work.hash === "#work-tyre-sops", `spec example opens #work-tyre-sops (got ${work.hash})`);
-  assert(await page.locator("#work-tyre-sops").isVisible(), "work item selected from spec link");
-  assert(await page.locator('#work-tyre-sops a[href="#spec-automotive"]').isVisible(), "work panel links back to the spec");
+  const work = await measure(page, "work-plant-instructions");
+  assert(work.hash === "#work-plant-instructions", `spec example opens #work-plant-instructions (got ${work.hash})`);
+  assert(await page.locator("#work-plant-instructions").isVisible(), "work item selected from spec link");
+  assert(await page.locator('#work-plant-instructions a[href="#spec-automotive"]').isVisible(), "work panel links back to the spec");
 
-  await page.locator('#work-tyre-sops a[href="#spec-automotive"]').click();
+  await page.locator('#work-plant-instructions a[href="#spec-automotive"]').click();
   await waitForScrollSettle(page);
   const back = await measure(page, "spec-automotive");
   assert(back.hash === "#spec-automotive", `work spec tag returns to #spec-automotive (got ${back.hash})`);
@@ -1266,7 +1266,7 @@ async function testTermPopovers(browser) {
       assert(popoverInViewport(box), `${label} Quote chip popover in viewport`);
       assert(box && box.gap <= 16, `${label} Quote chip popover is within 16px of the chip`);
       if (box && lang === "en") {
-        assert(box.text.toLowerCase().includes("fixed price"), `${label} Quote chip explains the deliverable`);
+        assert(box.text.toLowerCase().includes("price and a delivery date"), `${label} Quote chip explains the deliverable`);
         assert(box.text.startsWith("Quote:"), `${label} Quote chip names the deliverable (got ${box.text})`);
       }
       if (box) {

@@ -9,9 +9,9 @@ const terms = {
       ru: ["Расчёт", "расчёт"],
     },
     definition: {
-      en: "A fixed price and delivery date for your files, confirmed before work starts.",
-      cs: "Pevná cena a\u00a0termín dodání vašich souborů, potvrzené ještě před začátkem práce.",
-      ru: "Фиксированная цена и\u00a0срок сдачи ваших файлов, подтверждённые до начала работы.",
+      en: "A price and a delivery date for your files, confirmed before work starts.",
+      cs: "Cena a\u00a0termín dodání vašich souborů, potvrzené ještě před začátkem práce.",
+      ru: "Цена и\u00a0срок сдачи ваших файлов, подтверждённые до начала работы.",
     },
   },
   tm: {
@@ -22,9 +22,9 @@ const terms = {
       ru: ["памяти переводов", "память переводов", "TM"],
     },
     definition: {
-      en: "Translation memory: a database of your previously translated sentences, so repeated text is translated the same way and costs less.",
-      cs: "Překladová paměť: databáze vašich dříve přeložených vět, takže opakovaný text se překládá stejně a\u00a0vyjde levněji.",
-      ru: "Память переводов: база ранее переведённых фраз, поэтому повторяющийся текст переводится одинаково и\u00a0обходится дешевле.",
+      en: "Translation memory: a database of your previously translated sentences, so repeated text is translated the same way. Repetitions and full matches from your translation memory are charged at a reduced rate.",
+      cs: "Překladová paměť: databáze vašich dříve přeložených vět, takže opakovaný text se překládá stejně. Opakování a\u00a0plné shody z\u00a0překladové paměti účtuji sníženou sazbou.",
+      ru: "Память переводов: база ранее переведённых фраз, поэтому повторяющийся текст переводится одинаково. Повторы и\u00a0полные совпадения из памяти переводов тарифицируются по сниженной ставке.",
     },
   },
   tb: {
@@ -292,9 +292,9 @@ const terms = {
     title: { en: "Formatted final files", cs: "Hotové formátované soubory", ru: "Готовые свёрстанные файлы" },
     aliases: { en: [], cs: [], ru: [] },
     definition: {
-      en: "The translation in the original format (Word, Excel, InDesign, PDF…), laid out and ready to use.",
-      cs: "Překlad v\u00a0původním formátu (Word, Excel, InDesign, PDF…), vysázený a\u00a0připravený k\u00a0použití.",
-      ru: "Перевод в\u00a0исходном формате (Word, Excel, InDesign, PDF…), свёрстанный и\u00a0готовый к\u00a0использованию.",
+      en: "The translation in the original format (Word, Excel, PowerPoint, PDF, IDML and others). IDML is handled as text only.",
+      cs: "Překlad v\u00a0původním formátu (Word, Excel, PowerPoint, PDF, IDML a\u00a0další). IDML zpracovávám jen jako text.",
+      ru: "Перевод в\u00a0исходном формате (Word, Excel, PowerPoint, PDF, IDML и\u00a0др.). IDML обрабатываю только как текст.",
     },
   },
   "files-tm": {

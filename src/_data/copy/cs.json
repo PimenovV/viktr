@@ -46,7 +46,7 @@
   "specializations": {
     "kicker": "Obory",
     "title": "Překládám texty z oborů, které znám jako inženýr.",
-    "intro": "Pět oborů, které překládám, a typy dokumentů, které k nim obvykle patří.",
+    "intro": "Obory, které překládám, a typy dokumentů, které k nim obvykle patří.",
     "why_label": "Proč pomáhá inženýrské zázemí",
     "examples_label": "Ukázky práce",
     "examples_fallback": "Ukázky práce"
@@ -56,13 +56,13 @@
     "title": "Strojní inženýr a lingvista působící v České republice.",
     "paragraphs": [
       "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Původem jsem z Ukrajiny.",
-      "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil magisterské studium strojního inženýrství. Strojírenství a energetika jsou také obory, které překládám.",
-      "V tom spočívá smysl mé práce: překlady od člověka, který výkresy, provozní předpisy i bezpečnostní pravidla čte jako inženýr, nejen jako překladatel."
+      "Magisterské studium strojního inženýrství jsem dokončil v roce 2014 na Charkovském polytechnickém institutu (NTU KhPI). Titul je v České republice uznaný (Ing.). V letech 2014–2015 jsem pracoval jako konstruktér.",
+      "Od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích: chemik, poté technik, od roku 2023 energetik, takže provozní dokumentaci znám zevnitř."
     ],
     "languages_label": "Pracovní jazyky",
     "languages": "angličtina, čeština, ruština, ukrajinština",
     "education_label": "Vzdělání",
-    "education": "Magisterské studium strojního inženýrství, Charkovský polytechnický institut (2014)",
+    "education": "Magisterské studium strojního inženýrství, Charkovský polytechnický institut (NTU KhPI, 2014); v České republice uznáno (Ing.)",
     "photo_todo": "TODO: doplňte portrét – nahraďte assets/img/portrait-placeholder.svg, nebo nastavte site.portrait v src/_data/site.js",
     "photo_alt": "Viktor Pimenov, technický překladatel",
     "cv": "Stáhnout životopis"
