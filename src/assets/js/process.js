@@ -22,8 +22,8 @@
     (metaEl && metaEl.getAttribute("data-progress-template")) || "Step %current% of %total%";
 
   let lockIndex = null;
-  let lockY = 0;
   let lockTimer = 0;
+  let unlockOnEnd = null;
 
   function headerOffset() {
     const raw = getComputedStyle(document.documentElement).getPropertyValue("--header-offset");
@@ -40,17 +40,8 @@
   }
 
   function pinY() {
-    const heading = root.querySelector("#process") || story;
-    if (!heading) {
-      return 0;
-    }
-    return window.scrollY + heading.getBoundingClientRect().top - headerOffset();
-  }
-
-  function stepFullyVisible(step) {
-    const r = step.getBoundingClientRect();
-    const header = headerOffset();
-    return r.height > 1 && r.top >= header - 8 && r.bottom <= window.innerHeight + 8;
+    const el = story || root;
+    return Math.max(0, window.scrollY + el.getBoundingClientRect().top - headerOffset());
   }
 
   function syncTailSpace() {
@@ -121,9 +112,10 @@
         return steps.length - 1;
       }
     }
+    const mark = activationY();
     let index = 0;
     steps.forEach((step, i) => {
-      if (stepFullyVisible(step)) {
+      if (step.getBoundingClientRect().top <= mark + 8) {
         index = i;
       }
     });
@@ -131,20 +123,37 @@
   }
 
   function fromScroll() {
-    if (lockIndex !== null && Math.abs(window.scrollY - lockY) < 48) {
+    if (lockIndex !== null) {
       setActive(lockIndex);
       return;
     }
-    lockIndex = null;
     setActive(indexFromScroll());
+  }
+
+  function clearLock() {
+    lockIndex = null;
+    window.clearTimeout(lockTimer);
+    if (unlockOnEnd) {
+      window.removeEventListener("scrollend", unlockOnEnd);
+      unlockOnEnd = null;
+    }
+  }
+
+  function releaseLock() {
+    if (lockIndex === null) {
+      return;
+    }
+    clearLock();
+    fromScroll();
   }
 
   function unlockSoon(delay) {
     window.clearTimeout(lockTimer);
-    lockTimer = window.setTimeout(() => {
-      lockY = window.scrollY;
-      fromScroll();
-    }, delay);
+    lockTimer = window.setTimeout(releaseLock, delay);
+  }
+
+  function onUserScrollIntent() {
+    releaseLock();
   }
 
   function scrollToStep(index, instant) {
@@ -152,28 +161,24 @@
     if (!step) {
       return;
     }
+    clearLock();
     lockIndex = index;
     setActive(index);
     const behavior = reduceMotion || instant ? "auto" : "smooth";
     const pin = pinY();
-    const header = headerOffset();
-    let y;
-    if (index === 0) {
-      y = pin;
-    } else if (index === steps.length - 1) {
-      y = Math.max(pin, window.scrollY + step.getBoundingClientRect().top - header - 16);
-    } else {
-      y = Math.max(pin, window.scrollY + step.getBoundingClientRect().bottom - window.innerHeight + 12);
-    }
-    lockY = Math.max(0, y);
-    window.scrollTo({ top: lockY, behavior });
+    const mark = activationY();
+    const y = index === 0
+      ? pin
+      : Math.max(pin, window.scrollY + step.getBoundingClientRect().top - mark + 12);
+    window.scrollTo({ top: Math.max(0, y), behavior });
     history.pushState(null, "", `#process-step-${index + 1}`);
     if (behavior === "smooth") {
-      const onEnd = () => {
-        window.removeEventListener("scrollend", onEnd);
+      unlockOnEnd = () => {
+        window.removeEventListener("scrollend", unlockOnEnd);
+        unlockOnEnd = null;
         unlockSoon(40);
       };
-      window.addEventListener("scrollend", onEnd, { once: true });
+      window.addEventListener("scrollend", unlockOnEnd, { once: true });
       unlockSoon(800);
     } else {
       unlockSoon(50);
@@ -190,6 +195,25 @@
   syncTailSpace();
   fromScroll();
   window.addEventListener("scroll", fromScroll, { passive: true });
+  window.addEventListener("wheel", onUserScrollIntent, { passive: true });
+  window.addEventListener("touchstart", onUserScrollIntent, { passive: true });
+  window.addEventListener("keydown", (event) => {
+    const key = event.key;
+    if (
+      key === "ArrowDown" ||
+      key === "ArrowUp" ||
+      key === "ArrowLeft" ||
+      key === "ArrowRight" ||
+      key === "PageDown" ||
+      key === "PageUp" ||
+      key === "Home" ||
+      key === "End" ||
+      key === " " ||
+      key === "Spacebar"
+    ) {
+      onUserScrollIntent();
+    }
+  });
   window.addEventListener("resize", () => {
     syncTailSpace();
     fromScroll();

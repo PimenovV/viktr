@@ -1435,6 +1435,70 @@ async function testFormatPicker(browser) {
   }
 }
 
+async function processActiveState(page) {
+  return page.evaluate(() => {
+    const steps = [...document.querySelectorAll("[data-story-step]")];
+    const card = steps.findIndex((step) => step.classList.contains("is-current"));
+    const button = document.querySelector("[data-progress-dot][aria-current='step']");
+    const art = document.querySelector("[data-art-stage].is-active");
+    const meta = (document.querySelector("[data-progress-meta]")?.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      card,
+      button: button ? Number(button.getAttribute("data-progress-dot")) : -1,
+      art: art ? Number(art.getAttribute("data-art-stage")) : -1,
+      meta,
+    };
+  });
+}
+
+async function testProcessWheelScroll(browser) {
+  const viewports = [
+    { name: "1920x1080", width: 1920, height: 1080 },
+    { name: "1366x768", width: 1366, height: 768 },
+    { name: "1024x768", width: 1024, height: 768 },
+  ];
+
+  for (const vp of viewports) {
+    const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    const page = await context.newPage();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+    await openNavIfNeeded(page);
+    await page.locator('.site-nav a[data-nav-section="process"]').click();
+    await waitForScrollSettle(page);
+
+    const start = await processActiveState(page);
+    assert(start.card === 0 && start.button === 0 && start.art === 0, `${vp.name} wheel start is step 1`);
+    assert(start.meta === "Step 1 of 8", `${vp.name} wheel start counter is Step 1 of 8 (got ${start.meta})`);
+
+    const seen = [0];
+    let last = 0;
+    for (let n = 0; n < 160 && last < 7; n += 1) {
+      await page.mouse.move(Math.round(vp.width * 0.72), Math.round(vp.height * 0.55));
+      await page.mouse.wheel(0, 90);
+      await page.waitForTimeout(24);
+      const state = await processActiveState(page);
+      assert(
+        state.card === state.button && state.card === state.art,
+        `${vp.name} wheel keeps card, button and art in sync (card ${state.card + 1}, button ${state.button + 1}, art ${state.art + 1})`,
+      );
+      if (state.card !== last) {
+        assert(state.card > last, `${vp.name} wheel must not go backwards (${last + 1} → ${state.card + 1})`);
+        last = state.card;
+        seen.push(last);
+      }
+    }
+    const seenLabel = seen.map((index) => index + 1).join(",");
+    assert(last === 7, `${vp.name} wheel reaches step 8 (got ${last + 1}; seen ${seenLabel})`);
+    for (let index = 0; index < 8; index += 1) {
+      assert(seen.includes(index), `${vp.name} wheel visited step ${index + 1} in order (seen ${seenLabel})`);
+    }
+    const end = await processActiveState(page);
+    assert(end.meta === "Step 8 of 8", `${vp.name} wheel end counter is Step 8 of 8 (got ${end.meta})`);
+    await context.close();
+  }
+}
+
 async function testProcessScrollStory(browser) {
   const viewports = [
     { name: "1920x1080", width: 1920, height: 1080 },
@@ -1631,8 +1695,14 @@ async function testTermPopoversTouch(browser) {
   await context.close();
 }
 
+const ONLY = process.env.TEST_ONLY || "";
 const browser = await launch();
 try {
+  if (ONLY === "process-wheel") {
+    await testProcessWheelScroll(browser);
+  } else if (ONLY === "process-story") {
+    await testProcessScrollStory(browser);
+  } else {
   await testNavOffsets(browser);
   await testLangSwitch(browser);
   await testLangSwitchFromEverySection(browser);
@@ -1640,6 +1710,7 @@ try {
   await testProcessStickyFit(browser);
   await testProcessCopy(browser);
   await testProcessScrollStory(browser);
+  await testProcessWheelScroll(browser);
   await testHeroCtas(browser);
   await testFormatPicker(browser);
   await testTermPopovers(browser);
@@ -1652,6 +1723,7 @@ try {
   await testToolsChips(browser);
   await testFooterContact(browser);
   await testRootRedirect(browser);
+  }
 } finally {
   await browser.close();
 }
