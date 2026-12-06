@@ -10,17 +10,57 @@ eleventyExcludeFromCollections: true
     {% include "theme-boot.njk" %}
     <title>{{ copy.en.meta.title }}</title>
     <meta name="description" content="{{ copy.en.meta.description }}">
-    <link rel="canonical" href="{{ ('/' + site.defaultLang + '/') | canonicalUrl(site.url) }}">
+    <link rel="canonical" href="{{ '/' | canonicalUrl(site.url) }}">
     {% for language in site.languages %}
     <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | canonicalUrl(site.url) }}">
     {% endfor %}
-    <link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | canonicalUrl(site.url) }}">
-    <meta http-equiv="refresh" content="0; url={{ ('/' + site.defaultLang + '/') | url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ '/' | canonicalUrl(site.url) }}">
+    <noscript>
+      <meta http-equiv="refresh" content="0; url={{ '/en/' | url }}">
+    </noscript>
     <link rel="icon" href="{{ '/assets/img/favicon.svg' | url }}" type="image/svg+xml">
     <script>
       (function () {
-        var target = {{ ('/' + site.defaultLang + '/') | url | dump | safe }};
-        location.replace(target + location.search + location.hash);
+        var base = {{ '/' | url | dump | safe }};
+        if (base.charAt(base.length - 1) !== "/") {
+          base += "/";
+        }
+        var supported = { en: true, cs: true, ru: true };
+        var aliases = {
+          cs: "cs",
+          sk: "cs",
+          ru: "ru",
+          uk: "ru",
+          be: "ru",
+          kk: "ru"
+        };
+        function isCrawler() {
+          return /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandex(bot|images)|facebookexternalhit|linkedinbot|twitterbot|applebot|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider/i.test(navigator.userAgent || "");
+        }
+        function pick() {
+          try {
+            var saved = localStorage.getItem("viktr:lang");
+            if (saved && supported[saved]) {
+              return saved;
+            }
+          } catch (e) {}
+          var list = (navigator.languages && navigator.languages.length)
+            ? navigator.languages
+            : [navigator.language || "en"];
+          for (var i = 0; i < list.length; i++) {
+            var code = String(list[i] || "").toLowerCase().split("-")[0];
+            if (aliases[code]) {
+              return aliases[code];
+            }
+          }
+          return "en";
+        }
+        if (isCrawler()) {
+          return;
+        }
+        var lang = pick();
+        var target = base + lang + "/" + location.search + location.hash;
+        location.replace(target);
       })();
     </script>
     <style>
@@ -38,5 +78,8 @@ eleventyExcludeFromCollections: true
       <a href="{{ '/cs/' | url }}" lang="cs">Čeština</a> ·
       <a href="{{ '/ru/' | url }}" lang="ru">Русский</a>
     </p>
+    <noscript>
+      <p><a href="{{ '/en/' | url }}">Continue in English</a></p>
+    </noscript>
   </body>
 </html>

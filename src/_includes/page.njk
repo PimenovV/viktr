@@ -8,7 +8,7 @@
     {% include "header.njk" %}
 
     <main id="content">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">{{ t.hero.eyebrow }}</p>
           <h1 id="hero-title">{{ t.hero.title }}</h1>
@@ -44,8 +44,8 @@
         </figure>
       </section>
 
-      <section class="section" id="services" aria-labelledby="services-title">
-        <div class="section-heading">
+      <section class="section" aria-labelledby="services-title">
+        <div class="section-heading" id="services">
           <p class="kicker">{{ t.services.kicker }}</p>
           <h2 id="services-title">{{ t.services.title }}</h2>
           <p>{{ t.services.intro }}</p>
@@ -79,8 +79,8 @@
         </div>
       </section>
 
-      <section class="section" id="process" aria-labelledby="process-title">
-        <div class="section-heading">
+      <section class="section" aria-labelledby="process-title">
+        <div class="section-heading" id="process">
           <p class="kicker">{{ t.process.kicker }}</p>
           <h2 id="process-title">{{ t.process.title }}</h2>
           <p>{{ t.process.intro }}</p>
@@ -110,8 +110,8 @@
         </div>
       </section>
 
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
+      <section class="section" aria-labelledby="work-title">
+        <div class="section-heading" id="work">
           <p class="kicker">{{ t.portfolio.kicker }}</p>
           <h2 id="work-title">{{ t.portfolio.title }}</h2>
           <p>{{ t.portfolio.intro }}</p>
@@ -146,8 +146,8 @@
         </ul>
       </section>
 
-      <section class="section" id="specializations" aria-labelledby="spec-title">
-        <div class="section-heading">
+      <section class="section" aria-labelledby="spec-title">
+        <div class="section-heading" id="specializations">
           <p class="kicker">{{ t.specializations.kicker }}</p>
           <h2 id="spec-title">{{ t.specializations.title }}</h2>
           <p>{{ t.specializations.intro }}</p>
@@ -164,8 +164,8 @@
         </ul>
       </section>
 
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="section-heading">
+      <section class="section about" aria-labelledby="about-title">
+        <div class="section-heading" id="about">
           <p class="kicker">{{ t.about.kicker }}</p>
           <h2 id="about-title">{{ t.about.title }}</h2>
         </div>
@@ -193,8 +193,8 @@
         </div>
       </section>
 
-      <section class="section" id="tools" aria-labelledby="tools-title">
-        <div class="section-heading">
+      <section class="section" aria-labelledby="tools-title">
+        <div class="section-heading" id="tools">
           <p class="kicker">{{ t.tools.kicker }}</p>
           <h2 id="tools-title">{{ t.tools.title }}</h2>
           <p>{{ t.tools.intro }}</p>
@@ -219,8 +219,8 @@
         {% endif %}
       </section>
 
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <div class="section-heading">
+      <section class="section contact" aria-labelledby="contact-title">
+        <div class="section-heading" id="contact">
           <p class="kicker">{{ t.contact.kicker }}</p>
           <h2 id="contact-title">{{ t.contact.title }}</h2>
           <p>{{ t.contact.intro }}</p>

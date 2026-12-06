@@ -24,24 +24,27 @@
     <div class="header-tools" id="site-nav" data-nav-panel>
       <nav class="site-nav" aria-label="{{ t.nav.primary }}">
         <ul>
-          <li><a href="{% if isHome %}#services{% else %}{{ homeUrl }}#services{% endif %}">{{ t.nav.services }}</a></li>
-          <li><a href="{% if isHome %}#process{% else %}{{ homeUrl }}#process{% endif %}">{{ t.nav.process }}</a></li>
-          <li><a href="{% if isHome %}#work{% else %}{{ homeUrl }}#work{% endif %}">{{ t.nav.portfolio }}</a></li>
-          <li><a href="{% if isHome %}#specializations{% else %}{{ homeUrl }}#specializations{% endif %}">{{ t.nav.specializations }}</a></li>
-          <li><a href="{% if isHome %}#about{% else %}{{ homeUrl }}#about{% endif %}">{{ t.nav.about }}</a></li>
-          <li><a href="{% if isHome %}#tools{% else %}{{ homeUrl }}#tools{% endif %}">{{ t.nav.tools }}</a></li>
-          <li><a href="{{ blogUrl }}" {% if isBlog %}aria-current="page"{% endif %}>{{ t.nav.blog }}</a></li>
-          <li><a href="{% if isHome %}#contact{% else %}{{ homeUrl }}#contact{% endif %}">{{ t.nav.contact }}</a></li>
+          <li><a href="{% if isHome %}#services{% else %}{{ homeUrl }}#services{% endif %}" data-nav-section="services">{{ t.nav.services }}</a></li>
+          <li><a href="{% if isHome %}#process{% else %}{{ homeUrl }}#process{% endif %}" data-nav-section="process">{{ t.nav.process }}</a></li>
+          <li><a href="{% if isHome %}#work{% else %}{{ homeUrl }}#work{% endif %}" data-nav-section="work">{{ t.nav.portfolio }}</a></li>
+          <li><a href="{% if isHome %}#specializations{% else %}{{ homeUrl }}#specializations{% endif %}" data-nav-section="specializations">{{ t.nav.specializations }}</a></li>
+          <li><a href="{% if isHome %}#about{% else %}{{ homeUrl }}#about{% endif %}" data-nav-section="about">{{ t.nav.about }}</a></li>
+          <li><a href="{% if isHome %}#tools{% else %}{{ homeUrl }}#tools{% endif %}" data-nav-section="tools">{{ t.nav.tools }}</a></li>
+          <li><a href="{{ blogUrl }}" data-nav-section="blog"{% if isBlog %} aria-current="page"{% endif %}>{{ t.nav.blog }}</a></li>
+          <li><a href="{% if isHome %}#contact{% else %}{{ homeUrl }}#contact{% endif %}" data-nav-section="contact">{{ t.nav.contact }}</a></li>
         </ul>
       </nav>
 
       <nav class="lang-switch" aria-label="{{ t.nav.language }}">
         {% for language in site.languages %}
+          {% set langHref = (langSwitch[language.id] if langSwitch else ('/' + language.id + '/')) | url %}
           <a
-            href="{{ (langSwitch[language.id] if langSwitch else ('/' + language.id + '/')) | url }}"
+            href="{{ langHref }}"
             lang="{{ language.locale }}"
             hreflang="{{ language.locale }}"
             data-lang-switch
+            data-lang="{{ language.id }}"
+            data-lang-href="{{ langHref }}"
             {% if language.id == lang %}aria-current="page"{% endif %}
           >{{ language.label }}</a>
         {% endfor %}

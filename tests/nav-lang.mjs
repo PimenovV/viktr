@@ -1,0 +1,223 @@
+import { chromium } from "playwright-core";
+
+const BASE = (process.env.BASE_URL || "http://127.0.0.1:43123/viktr").replace(/\/+$/, "");
+const CHROME = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
+const SECTIONS = ["services", "process", "work", "specializations", "about", "tools", "contact"];
+const VIEWPORTS = [
+  { name: "1920x1080", width: 1920, height: 1080 },
+  { name: "1536x864", width: 1536, height: 864 },
+  { name: "390x844", width: 390, height: 844 },
+];
+
+let failed = 0;
+
+function assert(cond, message) {
+  if (!cond) {
+    failed += 1;
+    console.error(`FAIL  ${message}`);
+  } else {
+    console.log(`ok    ${message}`);
+  }
+}
+
+async function launch() {
+  return chromium.launch({
+    executablePath: CHROME,
+    args: ["--no-sandbox", "--disable-gpu"],
+  });
+}
+
+async function waitForScrollSettle(page) {
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        let timer;
+        function finish() {
+          window.removeEventListener("scroll", onScroll);
+          resolve();
+        }
+        function onScroll() {
+          clearTimeout(timer);
+          timer = setTimeout(finish, 140);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        timer = setTimeout(finish, 400);
+      }),
+  );
+}
+
+async function openNavIfNeeded(page) {
+  const toggle = page.locator("[data-nav-toggle]");
+  if (await toggle.isVisible()) {
+    const expanded = await toggle.getAttribute("aria-expanded");
+    if (expanded !== "true") {
+      await toggle.click();
+      await page.waitForSelector("[data-nav-panel].is-open");
+    }
+  }
+}
+
+async function measure(page, id) {
+  return page.evaluate((sectionId) => {
+    const header = document.querySelector(".header-inner") || document.querySelector(".site-header");
+    const target = document.getElementById(sectionId);
+    if (!header || !target) {
+      return { missing: true, sectionId };
+    }
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const headingTop = target.getBoundingClientRect().top;
+    const canScrollMore =
+      window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 6;
+    const active = document.querySelector(`.site-nav a[data-nav-section="${sectionId}"]`);
+    return {
+      missing: false,
+      headerBottom,
+      headingTop,
+      offset: headingTop - headerBottom,
+      canScrollMore,
+      hash: window.location.hash,
+      active: active ? active.getAttribute("aria-current") : null,
+    };
+  }, id);
+}
+
+async function testNavOffsets(browser) {
+  for (const vp of VIEWPORTS) {
+    const context = await browser.newContext({
+      viewport: { width: vp.width, height: vp.height },
+      colorScheme: "light",
+    });
+    const page = await context.newPage();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+    await page.waitForSelector(".hero-portrait img");
+    await page.waitForFunction(() => document.documentElement.style.getPropertyValue("--header-offset"));
+
+    for (const id of SECTIONS) {
+      await openNavIfNeeded(page);
+      await page.locator(`.site-nav a[data-nav-section="${id}"]`).click();
+      await waitForScrollSettle(page);
+      const m = await measure(page, id);
+      if (m.missing) {
+        assert(false, `${vp.name} #${id} target missing`);
+        continue;
+      }
+      assert(m.hash === `#${id}`, `${vp.name} hash is #${id} (got ${m.hash})`);
+      assert(m.headingTop >= m.headerBottom - 3, `${vp.name} #${id} heading not under header (offset ${m.offset.toFixed(1)}px)`);
+      if (m.canScrollMore) {
+        assert(m.offset <= 28, `${vp.name} #${id} heading just below header (offset ${m.offset.toFixed(1)}px)`);
+      }
+      assert(m.active === "true", `${vp.name} #${id} nav aria-current=true (got ${m.active})`);
+    }
+
+    await openNavIfNeeded(page);
+    await page.locator('.site-nav a[data-nav-section="blog"]').click();
+    await page.waitForURL(/\/en\/blog\//);
+    assert(page.url().includes("/en/blog/"), `${vp.name} Blog nav goes to /en/blog/`);
+
+    await context.close();
+  }
+}
+
+async function testLangSwitch(browser) {
+  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+  const page = await context.newPage();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${BASE}/en/?utm=nav`, { waitUntil: "networkidle" });
+  await page.waitForSelector("#process");
+  await page.locator('.site-nav a[data-nav-section="process"]').click();
+  await waitForScrollSettle(page);
+  const before = await measure(page, "process");
+
+  await page.locator('.lang-switch a[data-lang="cs"]').click();
+  await page.waitForURL(/\/cs\//);
+  await page.waitForSelector("#process");
+  await waitForScrollSettle(page);
+  const after = await measure(page, "process");
+  const url = new URL(page.url());
+  assert(url.pathname.endsWith("/cs/") || url.pathname.endsWith("/cs"), `lang switch path is /cs/ (got ${url.pathname})`);
+  assert(url.hash === "#process", `lang switch keeps #process (got ${url.hash})`);
+  assert(url.search === "?utm=nav", `lang switch keeps query (got ${url.search})`);
+  assert(after.headingTop >= after.headerBottom - 3, `CS #process heading not under header (offset ${after.offset.toFixed(1)}px)`);
+  if (before.canScrollMore && after.canScrollMore) {
+    assert(Math.abs(after.offset - before.offset) <= 16, `lang switch preserves offset (en ${before.offset.toFixed(1)} vs cs ${after.offset.toFixed(1)})`);
+  }
+
+  await page.locator('.lang-switch a[data-lang="ru"]').click();
+  await page.waitForURL(/\/ru\//);
+  const ru = new URL(page.url());
+  assert(ru.hash === "#process" && ru.search === "?utm=nav", `RU keeps hash+query (${ru.search}${ru.hash})`);
+
+  await context.close();
+}
+
+async function testRootRedirect(browser) {
+  const cases = [
+    { languages: ["cs-CZ", "cs"], expect: "/cs/" },
+    { languages: ["sk-SK", "sk"], expect: "/cs/" },
+    { languages: ["ru-RU", "ru"], expect: "/ru/" },
+    { languages: ["uk-UA", "uk"], expect: "/ru/" },
+    { languages: ["be-BY"], expect: "/ru/" },
+    { languages: ["kk-KZ"], expect: "/ru/" },
+    { languages: ["de-DE", "en-GB"], expect: "/en/" },
+  ];
+
+  for (const test of cases) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await context.addInitScript((langs) => {
+      Object.defineProperty(navigator, "languages", { get: () => langs });
+      Object.defineProperty(navigator, "language", { get: () => langs[0] });
+    }, test.languages);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await page.waitForURL(new RegExp(`${test.expect.replace("/", "\\/")}`));
+    assert(page.url().includes(test.expect), `root ${test.languages[0]} → ${test.expect} (got ${page.url()})`);
+    await context.close();
+  }
+
+  const saved = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await saved.addInitScript(() => {
+    localStorage.setItem("viktr:lang", "ru");
+    Object.defineProperty(navigator, "languages", { get: () => ["cs-CZ", "cs"] });
+  });
+  const savedPage = await saved.newPage();
+  await savedPage.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await savedPage.waitForURL(/\/ru\//);
+  assert(savedPage.url().includes("/ru/"), `root prefers saved lang ru over cs browser (got ${savedPage.url()})`);
+  await saved.close();
+
+  const direct = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await direct.addInitScript(() => {
+    Object.defineProperty(navigator, "languages", { get: () => ["cs-CZ", "cs"] });
+  });
+  const directPage = await direct.newPage();
+  await directPage.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
+  assert(new URL(directPage.url()).pathname.includes("/en/"), `direct /en/ is not redirected (got ${directPage.url()})`);
+  await direct.close();
+
+  const bot = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  });
+  const botPage = await bot.newPage();
+  await botPage.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await botPage.waitForTimeout(400);
+  const botPath = new URL(botPage.url()).pathname;
+  assert(/\/viktr\/?$/.test(botPath), `Googlebot stays on root (got ${botPage.url()})`);
+  await bot.close();
+}
+
+const browser = await launch();
+try {
+  await testNavOffsets(browser);
+  await testLangSwitch(browser);
+  await testRootRedirect(browser);
+} finally {
+  await browser.close();
+}
+
+if (failed) {
+  console.error(`\n${failed} check(s) failed`);
+  process.exit(1);
+}
+console.log("\nAll nav/lang checks passed");

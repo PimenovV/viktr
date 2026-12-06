@@ -7,7 +7,8 @@
   "scripts": {
     "start": "eleventy --serve --port=43123",
     "dev": "eleventy --serve --port=43123",
-    "build": "eleventy"
+    "build": "eleventy",
+    "test:nav": "node tests/nav-lang.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -16,6 +17,7 @@
     "@11ty/eleventy": "^3.1.2",
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "markdown-it": "^14.1.0",
-    "markdown-it-multimd-table": "^4.2.3"
+    "markdown-it-multimd-table": "^4.2.3",
+    "playwright-core": "^1.65.2"
   }
 }

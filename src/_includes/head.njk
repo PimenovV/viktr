@@ -14,13 +14,13 @@
       {% endif %}
     {% endfor %}
     {% if altMap[site.defaultLang] %}
-  <link rel="alternate" hreflang="x-default" href="{{ altMap[site.defaultLang] | canonicalUrl(site.url) }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | canonicalUrl(site.url) }}">
     {% endif %}
   {% else %}
     {% for language in site.languages %}
   <link rel="alternate" hreflang="{{ language.locale }}" href="{{ ('/' + language.id + '/') | canonicalUrl(site.url) }}">
     {% endfor %}
-  <link rel="alternate" hreflang="x-default" href="{{ ('/' + site.defaultLang + '/') | canonicalUrl(site.url) }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | canonicalUrl(site.url) }}">
   {% endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ t.blog.feed_title }}" href="{{ ('/' + lang + '/blog/feed.xml') | url }}">
   <meta property="og:type" content="{{ ogType or 'website' }}">
