@@ -14,9 +14,33 @@
   "hero": {
     "title": "Technický překlad od strojního inženýra",
     "lead": "Překládám strojírenské a energetické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou.",
-    "pairs": "EN–RU, EN–UK, CS–UK, CS–RU, EN–CS (oběma směry).",
     "cta_contact": "Napište mi",
     "cta_email": "E-mail"
+  },
+  "facts": {
+    "aria": "Základní údaje",
+    "items": [
+      {
+        "value": "2012",
+        "kicker": "Od roku",
+        "label": "Technický překladatel na volné noze"
+      },
+      {
+        "value": "5",
+        "label": "Jazykové kombinace",
+        "detail": "EN, CS, RU, UK"
+      },
+      {
+        "value": "2014",
+        "kicker": "Inženýr",
+        "label": "Magisterské studium strojního inženýrství"
+      },
+      {
+        "value": "Trados Studio",
+        "label": "Také Phrase a memoQ",
+        "wide": true
+      }
+    ]
   },
   "services": {
     "title": "Služby",
@@ -29,7 +53,8 @@
       "title": "Hodnocení kvality překladu (LQA)",
       "body": "Strukturovaná revize hotového překladu se skórováním podle typologie chyb DQF-MQM. Hodí se, když potřebujete bodovanou zprávu o kvalitě, nikoli nový překlad."
     },
-    "pairs_title": "Jazykové kombinace"
+    "pairs_title": "Jazykové kombinace",
+    "pairs_both": "oběma směry"
   },
   "process": {
     "title": "Jak zakázka probíhá",
@@ -38,6 +63,7 @@
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Tyto a další formáty, které jdou otevřít v nástroji CAT (computer-assisted translation).",
     "on_request": "Na vyžádání",
+    "optional": "Volitelně",
     "step_leads": {
       "1": "Shromáždím vaše glosáře, překladovou paměť (TM), terminologickou databázi (TB), stylové příručky a referenční materiály, nebo sám vytvořím glosář a připravím potřebné podklady."
     }
@@ -45,7 +71,9 @@
   "specializations": {
     "title": "Obory, ve kterých pracuji",
     "intro": "Obory, které znám jako inženýr, a typy dokumentů, které k nim obvykle patří.",
-    "examples_label": "Související ukázka",
+    "typical_docs": "Typické dokumenty:",
+    "see_example": "Ukázka →",
+    "examples_label": "Ukázka →",
     "examples_fallback": "Ukázky práce",
     "fields": {
       "mechanical": "Manuály, výkresy a kusovníky – čtu je jako inženýr, ne odhadem.",
@@ -62,7 +90,8 @@
     "field_label": "Obor",
     "pair_label": "Kombinace",
     "service_label": "Služba",
-    "docs_label": "Typ dokumentu",
+    "docs_label": "Dokument",
+    "description_label": "Popis",
     "hard_label": "Co bylo obtížné",
     "facts": {
       "tyre-sops": "SOP a bezpečnostní pokyny pro automobilovou pneumatikárnu, čeština → ukrajinština. Úkolem bylo držet názvy rizik a OOPP v souladu s existující ukrajinskou dokumentací závodu a nechat rozkazovací dílenský jazyk jednoznačný.",
@@ -74,8 +103,8 @@
     "title": "O mně",
     "approved_title": "Strojní inženýr a lingvista působící v České republice",
     "paragraphs": [
-      "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Původem jsem z Ukrajiny.",
-      "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil magisterské studium strojního inženýrství. Strojírenství a energetika jsou také obory, které překládám.",
+      "Jsem <strong>technický překladatel na volné noze od roku 2012</strong>, žiji v Pardubicích. Původem jsem z Ukrajiny.",
+      "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil <strong>magisterské studium strojního inženýrství</strong>. Strojírenství a energetika jsou také obory, které překládám.",
       "V tom spočívá smysl mé práce: překlady od člověka, který výkresy, provozní předpisy i bezpečnostní pravidla čte jako inženýr, nejen jako překladatel."
     ],
     "tools_title": "Nástroje",

@@ -40,7 +40,7 @@
     <a class="skip-link" href="#content">{{ t.skip }}</a>
     {% set homeUrl = ('/' + lang + '/') | url %}
     <header class="site-header">
-      <div class="header-inner">
+      <div class="header-inner wrap">
         <a class="wordmark" href="{{ homeUrl }}">{{ site.name }}</a>
         <button
           class="nav-toggle"
@@ -82,299 +82,353 @@
     </header>
 
     <main id="content">
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title">{{ t.hero.title }}</h1>
-          <p class="lead">{{ t.hero.lead }}</p>
-          <p class="hero-pairs">{{ t.hero.pairs }}</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact">{{ t.hero.cta_contact }}</a>
-            <a class="button-text" href="mailto:{{ site.email }}">{{ t.hero.cta_email }}</a>
-            {% if site.cvFiles[lang] %}
-            <a class="button-text" href="{{ ('/' + site.cvHref[lang]) | url }}" download>{{ t.about.cv }}</a>
-            {% endif %}
-          </div>
-        </div>
-        <figure class="hero-portrait">
-          {% if site.portrait %}
-            <picture>
-              <source
-                type="image/webp"
-                srcset="{{ ('/' + site.portrait.webp400) | url }} 400w, {{ ('/' + site.portrait.webp) | url }} 800w"
-                sizes="(max-width: 720px) min(100vw - 2rem, 22rem), min(34vw, 22rem)"
-              >
-              <img
-                src="{{ ('/' + site.portrait.jpg) | url }}"
-                srcset="{{ ('/' + site.portrait.jpg400) | url }} 400w, {{ ('/' + site.portrait.jpg) | url }} 800w"
-                sizes="(max-width: 720px) min(100vw - 2rem, 22rem), min(34vw, 22rem)"
-                width="{{ site.portrait.width }}"
-                height="{{ site.portrait.height }}"
-                alt="{{ t.about.photo_alt }}"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-              >
-            </picture>
-          {% endif %}
-        </figure>
-      </section>
-
-      <section class="section" aria-labelledby="services-title">
-        <h2 class="section-heading" id="services">{{ t.services.title }}</h2>
-        <p class="section-lead">{{ t.services.intro }}</p>
-        <div class="prose-split">
-          <div>
-            <h3>{{ t.services.translation.title }}</h3>
-            <p>{{ t.services.translation.body }}</p>
-          </div>
-          <div>
-            <h3>{{ t.services.lqa.title }}</h3>
-            <p>{{ t.services.lqa.body }}</p>
-          </div>
-        </div>
-        <p class="pairs-line"><span class="quiet">{{ t.services.pairs_title }}.</span> {{ t.hero.pairs }}</p>
-      </section>
-
-      <section class="section" aria-labelledby="process-title">
-        <h2 class="section-heading" id="process">{{ t.process.title }}</h2>
-        <p class="section-lead">{{ t.process.intro }}</p>
-        <ol class="job-steps">
-          {% for step in process.steps %}
-            {% set stepKey = loop.index0 | string %}
-            {% set lead = t.process.step_leads[stepKey] if t.process.step_leads and t.process.step_leads[stepKey] else step.lead[lang] %}
-            <li>
-              <h3>{{ step.title[lang] }}{% if step.optional %} <span class="quiet">({{ t.process.on_request }})</span>{% endif %}</h3>
-              <p>{{ lead }}</p>
-              <p class="deliverable"><span class="quiet">{{ t.process.deliverable }}</span> {{ step.deliverable[lang] }}</p>
-            </li>
-          {% endfor %}
-        </ol>
-        <p class="formats-line"><span class="quiet">{{ t.process.formats_label }}.</span> {{ process.formats | join(", ") }}. {{ t.process.formats_note }}</p>
-        <p class="nda-line">{{ t.process.nda_body }}</p>
-      </section>
-
-      <section class="section" aria-labelledby="spec-title">
-        <h2 class="section-heading" id="specializations">{{ t.specializations.title }}</h2>
-        <p class="section-lead">{{ t.specializations.intro }}</p>
-        <dl class="field-list">
-          {% for item in specializations.items %}
-            {% set related = portfolio.cases | workExamplesFor(item.id) %}
-            <div class="field-item" id="spec-{{ item.id }}">
-              <dt>{{ item.title[lang] }}</dt>
-              <dd>
-                <p>{{ t.specializations.fields[item.id] }}</p>
-                <p class="doc-types">{% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
-                {% if related.length %}
-                  <p class="field-link"><a href="#work-{{ related[0].id }}">{{ t.specializations.examples_label }}</a></p>
-                {% else %}
-                  <p class="field-link"><a href="#work">{{ t.specializations.examples_fallback }}</a></p>
-                {% endif %}
-              </dd>
+      <div class="band">
+        <section class="wrap hero" id="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title">{{ t.hero.title }}</h1>
+            <p class="lead">{{ t.hero.lead }}</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">{{ t.hero.cta_contact }}</a>
+              <a class="button-text" href="mailto:{{ site.email }}">{{ t.hero.cta_email }}</a>
+              {% if site.cvFiles[lang] %}
+              <a class="button-text" href="{{ ('/' + site.cvHref[lang]) | url }}" download>{{ t.about.cv }}</a>
+              {% endif %}
             </div>
-          {% endfor %}
-        </dl>
-      </section>
-
-      <section class="section" aria-labelledby="work-title">
-        <h2 class="section-heading" id="work">{{ t.portfolio.title }}</h2>
-        <p class="section-lead">{{ t.portfolio.intro }}</p>
-        <ul class="work-list">
-          {% for item in portfolio.cases %}
-            <li id="work-{{ item.id }}">
-              <!-- TODO(Viktor): {{ item.id }} — add year and approximate source-word count if you can. Do not invent. -->
-              <details>
-                <summary>
-                  <span class="work-title">{{ item.title[lang] }}</span>
-                  <span class="work-meta">{{ item.pair[lang] }} · {{ item.service[lang] }}</span>
-                </summary>
-                <dl class="work-facts">
-                  <div>
-                    <dt>{{ t.portfolio.field_label }}</dt>
-                    <dd>{{ item.industry[lang] }}</dd>
-                  </div>
-                  <div>
-                    <dt>{{ t.portfolio.pair_label }}</dt>
-                    <dd>{{ item.pair[lang] }}</dd>
-                  </div>
-                  <div>
-                    <dt>{{ t.portfolio.service_label }}</dt>
-                    <dd>{{ item.service[lang] }}</dd>
-                  </div>
-                  {% if item.docTypes and item.docTypes.length %}
-                  <div>
-                    <dt>{{ t.portfolio.docs_label }}</dt>
-                    <dd>{% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</dd>
-                  </div>
-                  {% endif %}
-                </dl>
-                <p><span class="quiet">{{ t.portfolio.hard_label }}.</span> {{ t.portfolio.facts[item.id] }}</p>
-              </details>
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
-
-      <section class="section" aria-labelledby="about-title">
-        <h2 class="section-heading" id="about">{{ t.about.title }}</h2>
-        <p class="about-kicker">{{ t.about.approved_title }}</p>
-        {% for paragraph in t.about.paragraphs %}
-          <p>{{ paragraph }}</p>
-        {% endfor %}
-        <h3>{{ t.about.tools_title }}</h3>
-        <p>{{ t.about.tools_intro }}</p>
-        <ul class="tool-lines">
-          {% for tool in t.tools.tools %}
-            <li><strong>{{ tool.name }}.</strong> {{ tool.body }}</li>
-          {% endfor %}
-        </ul>
-        <dl class="facts-plain">
-          <div>
-            <dt>{{ t.about.languages_label }}</dt>
-            <dd>{{ t.about.languages }}</dd>
           </div>
-          <div>
-            <dt>{{ t.about.education_label }}</dt>
-            <dd>{{ t.about.education }}</dd>
-          </div>
-        </dl>
-        {% if site.cvFiles[lang] %}
-          <p><a href="{{ ('/' + site.cvHref[lang]) | url }}" download>{{ t.about.cv }}</a></p>
-        {% endif %}
-      </section>
-
-      <section class="section contact" aria-labelledby="contact-title">
-        <h2 class="section-heading" id="contact">{{ t.contact.title }}</h2>
-        <p class="section-lead">{{ t.contact.intro }}</p>
-        <div class="contact-grid">
-          <ul class="contact-details">
-            <li>
-              <span class="detail-label">{{ t.contact.email_label }}</span>
-              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-            </li>
-            {% if site.linkedin %}
-            <li>
-              <span class="detail-label">{{ t.contact.linkedin_label }}</span>
-              <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedinDisplay or site.linkedin }}</a>
-            </li>
+          <figure class="hero-portrait">
+            {% if site.portrait %}
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="{{ ('/' + site.portrait.webp400) | url }} 400w, {{ ('/' + site.portrait.webp) | url }} 800w"
+                  sizes="(max-width: 720px) min(100vw - 3rem, 22rem), min(38vw, 28rem)"
+                >
+                <img
+                  src="{{ ('/' + site.portrait.jpg) | url }}"
+                  srcset="{{ ('/' + site.portrait.jpg400) | url }} 400w, {{ ('/' + site.portrait.jpg) | url }} 800w"
+                  sizes="(max-width: 720px) min(100vw - 3rem, 22rem), min(38vw, 28rem)"
+                  width="{{ site.portrait.width }}"
+                  height="{{ site.portrait.height }}"
+                  alt="{{ t.about.photo_alt }}"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+              </picture>
             {% endif %}
-            {% if t.contact.include_items %}
-            <li class="contact-include">
-              <span class="detail-label">{{ t.contact.include_title }}</span>
-              <ul class="contact-include-list">
-                {% for item in t.contact.include_items %}
-                  <li>{{ item }}</li>
+          </figure>
+        </section>
+
+        {% if t.facts and t.facts.items %}
+        <div class="wrap">
+          <ul class="facts" aria-label="{{ t.facts.aria }}">
+            {% for fact in t.facts.items %}
+              <li{% if fact.wide %} class="is-wide"{% endif %}>
+                <span class="fact-kicker">{% if fact.kicker %}{{ fact.kicker }}{% else %}&nbsp;{% endif %}</span>
+                <span class="fact-value">{{ fact.value }}</span>
+                <span class="fact-label">{{ fact.label }}</span>
+                {% if fact.detail %}<span class="fact-detail">{{ fact.detail }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+
+      <section class="band band-alt" aria-labelledby="services-title">
+        <div class="wrap split">
+          <header class="split-head">
+            <h2 class="section-heading" id="services">{{ t.services.title }}</h2>
+            <p class="section-lead">{{ t.services.intro }}</p>
+          </header>
+          <div class="split-body">
+            <div class="service-blocks">
+              <div>
+                <h3>{{ t.services.translation.title }}</h3>
+                <p>{{ t.services.translation.body }}</p>
+              </div>
+              <div>
+                <h3>{{ t.services.lqa.title }}</h3>
+                <p>{{ t.services.lqa.body }}</p>
+              </div>
+            </div>
+            <p class="pairs-line">
+              <span class="quiet">{{ t.services.pairs_title }}</span>
+              <span class="pair-codes">
+                {% for pair in pairs %}
+                  <strong>{{ pair.code | replace("↔", "–") }}</strong>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}
+                {% endfor %}
+              </span>
+              <span class="quiet">({{ t.services.pairs_both }})</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="process-title">
+        <div class="wrap split">
+          <header class="split-head">
+            <h2 class="section-heading" id="process">{{ t.process.title }}</h2>
+            <p class="section-lead">{{ t.process.intro }}</p>
+          </header>
+          <div class="split-body">
+            <ol class="job-steps">
+              {% for step in process.steps %}
+                {% set stepKey = loop.index0 | string %}
+                {% set lead = t.process.step_leads[stepKey] if t.process.step_leads and t.process.step_leads[stepKey] else step.lead[lang] %}
+                <li>
+                  <span class="step-num" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+                  <h3>
+                    {{ step.title[lang] }}
+                    {% if step.optional %}
+                      <span class="tag">{{ t.process.optional }}</span>
+                    {% endif %}
+                  </h3>
+                  <p>{{ lead }}</p>
+                  <p class="deliverable"><span class="quiet">{{ t.process.deliverable }}</span> {{ step.deliverable[lang] }}</p>
+                </li>
+              {% endfor %}
+            </ol>
+            <p class="formats-line"><span class="quiet">{{ t.process.formats_label }}.</span> {{ process.formats | join(", ") }}. {{ t.process.formats_note }}</p>
+            <p class="nda-line">{{ t.process.nda_body }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-alt" aria-labelledby="spec-title">
+        <div class="wrap split">
+          <header class="split-head">
+            <h2 class="section-heading" id="specializations">{{ t.specializations.title }}</h2>
+            <p class="section-lead">{{ t.specializations.intro }}</p>
+          </header>
+          <div class="split-body">
+            <ul class="field-grid">
+              {% for item in specializations.items %}
+                {% set related = portfolio.cases | workExamplesFor(item.id) %}
+                <li class="field-item" id="spec-{{ item.id }}">
+                  <h3>{{ item.title[lang] }}</h3>
+                  <p>{{ t.specializations.fields[item.id] }}</p>
+                  <p class="typical-label">{{ t.specializations.typical_docs }}</p>
+                  <p class="doc-types">{% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
+                  {% if related.length %}
+                    <p class="field-link"><a href="#work-{{ related[0].id }}">{{ t.specializations.see_example }}</a></p>
+                  {% else %}
+                    <p class="field-link"><a href="#work">{{ t.specializations.examples_fallback }}</a></p>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="work-title">
+        <div class="wrap split">
+          <header class="split-head">
+            <h2 class="section-heading" id="work">{{ t.portfolio.title }}</h2>
+            <p class="section-lead">{{ t.portfolio.intro }}</p>
+          </header>
+          <div class="split-body">
+            <div class="work-table">
+              <div class="work-head" aria-hidden="true">
+                <span>{{ t.portfolio.field_label }}</span>
+                <span>{{ t.portfolio.pair_label }}</span>
+                <span>{{ t.portfolio.service_label }}</span>
+                <span>{{ t.portfolio.docs_label }}</span>
+              </div>
+              {% for item in portfolio.cases %}
+                <!-- TODO(Viktor): {{ item.id }} — add year and approximate source-word count if you can. Do not invent. -->
+                <details class="work-row" id="work-{{ item.id }}">
+                  <summary>
+                    <span data-label="{{ t.portfolio.field_label }}">{{ item.industry[lang] }}</span>
+                    <span data-label="{{ t.portfolio.pair_label }}">{{ item.pair[lang] }}</span>
+                    <span data-label="{{ t.portfolio.service_label }}">{{ item.service[lang] }}</span>
+                    <span data-label="{{ t.portfolio.docs_label }}">{% if item.docTypes and item.docTypes.length %}{% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}{% else %}{{ item.title[lang] }}{% endif %}</span>
+                  </summary>
+                  <div class="work-expand">
+                    <p>{{ item.description[lang] }}</p>
+                    {% if item.challenges and item.challenges.length %}
+                      <p class="quiet">{{ t.portfolio.hard_label }}</p>
+                      <ul>
+                        {% for challenge in item.challenges %}
+                          <li>{{ challenge[lang] }}</li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </div>
+                </details>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-alt" aria-labelledby="about-title">
+        <div class="wrap split">
+          <header class="split-head">
+            <h2 class="section-heading" id="about">{{ t.about.title }}</h2>
+            <p class="about-kicker">{{ t.about.approved_title }}</p>
+          </header>
+          <div class="split-body about-body">
+            {% for paragraph in t.about.paragraphs %}
+              <p>{{ paragraph | safe }}</p>
+            {% endfor %}
+            <div class="tools-block">
+              <h3>{{ t.about.tools_title }}</h3>
+              <p>{{ t.about.tools_intro }}</p>
+              <ul class="tool-lines">
+                {% for tool in t.tools.tools %}
+                  <li><strong>{{ tool.name }}.</strong> {{ tool.body }}</li>
                 {% endfor %}
               </ul>
-            </li>
+            </div>
+            {% if site.cvFiles[lang] %}
+              <p><a href="{{ ('/' + site.cvHref[lang]) | url }}" download>{{ t.about.cv }}</a></p>
             {% endif %}
-          </ul>
+          </div>
+        </div>
+      </section>
 
-          <form
-            class="contact-form"
-            id="contact-form"
-            method="post"
-            data-state="idle"
-            data-provider="{{ site.formProvider }}"
-            data-key="{{ site.form.key if site.formProvider == 'web3forms' else '' }}"
-            data-endpoint="{% if site.formProvider == 'web3forms' %}https://api.web3forms.com/submit{% elif site.formProvider == 'formspree' %}{{ site.form.endpoint }}{% endif %}"
-            data-from-name="pimenov website"
-            data-subject-template="{{ t.contact.form.subject_template }}"
-            data-label-pair="{{ t.contact.form.pair }}"
-            data-sent-reply="{{ t.contact.form.sent_reply }}"
-            data-required="{{ t.contact.form.required }}"
-            data-invalid-email="{{ t.contact.form.invalid_email }}"
-          >
-            <div class="form-fields" data-form-fields>
-              <label class="form-honeypot" aria-hidden="true">
-                <span>botcheck</span>
-                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
-              </label>
-              <label>
-                <span>{{ t.contact.form.name }}</span>
-                <input type="text" name="name" autocomplete="name" required>
-              </label>
-              <label>
-                <span>{{ t.contact.form.email }}</span>
-                <input type="email" name="email" autocomplete="email" required>
-              </label>
-              <label>
-                <span>{{ t.contact.form.pair }}</span>
-                <input type="text" name="pair" placeholder="{{ t.contact.form.pair_placeholder }}" autocomplete="off">
-              </label>
-              <label>
-                <span>{{ t.contact.form.message }}</span>
-                <textarea name="message" rows="6" required></textarea>
-              </label>
-              <button class="button button-primary" type="submit" data-form-submit>
-                <span data-submit-idle>{{ t.contact.form.submit }}</span>
-                <span class="form-submit-busy" data-submit-busy hidden>
-                  <span class="form-spinner" aria-hidden="true"></span>
-                  {{ t.contact.form.sending }}
-                </span>
-              </button>
-              <p class="form-alt">
-                {{ t.contact.form.or_write }}
+      <section class="band contact" aria-labelledby="contact-title">
+        <div class="wrap split">
+          <header class="split-head">
+            <h2 class="section-heading" id="contact">{{ t.contact.title }}</h2>
+            <p class="section-lead">{{ t.contact.intro }}</p>
+          </header>
+          <div class="split-body contact-grid">
+            <form
+              class="contact-form"
+              id="contact-form"
+              method="post"
+              data-state="idle"
+              data-provider="{{ site.formProvider }}"
+              data-key="{{ site.form.key if site.formProvider == 'web3forms' else '' }}"
+              data-endpoint="{% if site.formProvider == 'web3forms' %}https://api.web3forms.com/submit{% elif site.formProvider == 'formspree' %}{{ site.form.endpoint }}{% endif %}"
+              data-from-name="pimenov website"
+              data-subject-template="{{ t.contact.form.subject_template }}"
+              data-label-pair="{{ t.contact.form.pair }}"
+              data-sent-reply="{{ t.contact.form.sent_reply }}"
+              data-required="{{ t.contact.form.required }}"
+              data-invalid-email="{{ t.contact.form.invalid_email }}"
+            >
+              <div class="form-fields" data-form-fields>
+                <label class="form-honeypot" aria-hidden="true">
+                  <span>botcheck</span>
+                  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+                </label>
+                <label>
+                  <span>{{ t.contact.form.name }}</span>
+                  <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>
+                  <span>{{ t.contact.form.email }}</span>
+                  <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label>
+                  <span>{{ t.contact.form.pair }}</span>
+                  <input type="text" name="pair" placeholder="{{ t.contact.form.pair_placeholder }}" autocomplete="off">
+                </label>
+                <label>
+                  <span>{{ t.contact.form.message }}</span>
+                  <textarea name="message" rows="6" required></textarea>
+                </label>
+                <button class="button button-primary" type="submit" data-form-submit>
+                  <span data-submit-idle>{{ t.contact.form.submit }}</span>
+                  <span class="form-submit-busy" data-submit-busy hidden>
+                    <span class="form-spinner" aria-hidden="true"></span>
+                    {{ t.contact.form.sending }}
+                  </span>
+                </button>
+                <p class="form-alt">
+                  {{ t.contact.form.or_write }}
+                  <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                </p>
+              </div>
+              <div class="form-overlay" data-form-overlay hidden aria-hidden="true">
+                <div class="form-overlay-success" data-overlay-success>
+                  <h3 class="form-overlay-title" id="form-overlay-title" tabindex="-1" data-overlay-success-title>{{ t.contact.form.sent_title }}</h3>
+                  <p class="form-overlay-lead" data-overlay-reply></p>
+                  <dl class="form-overlay-summary">
+                    <div>
+                      <dt>{{ t.contact.form.name }}</dt>
+                      <dd data-summary-name></dd>
+                    </div>
+                    <div>
+                      <dt>{{ t.contact.form.email }}</dt>
+                      <dd data-summary-email></dd>
+                    </div>
+                    <div data-summary-pair-row hidden>
+                      <dt>{{ t.contact.form.pair }}</dt>
+                      <dd data-summary-pair></dd>
+                    </div>
+                    <div class="form-overlay-message">
+                      <dt>{{ t.contact.form.message }}</dt>
+                      <dd data-summary-message></dd>
+                    </div>
+                  </dl>
+                  <button class="button button-primary" type="button" data-form-again>
+                    {{ t.contact.form.again }}
+                  </button>
+                  <p class="form-alt">
+                    {{ t.contact.form.or_write }}
+                    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                  </p>
+                </div>
+                <div class="form-overlay-error" data-overlay-error hidden>
+                  <h3 class="form-overlay-title" id="form-overlay-error-title" tabindex="-1" data-overlay-error-title>{{ t.contact.form.error_title }}</h3>
+                  <p class="form-overlay-lead">{{ t.contact.form.error }}</p>
+                  <button class="button button-primary" type="button" data-form-retry>
+                    {{ t.contact.form.retry }}
+                  </button>
+                  <p class="form-alt">
+                    {{ t.contact.form.or_write }}
+                    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                  </p>
+                </div>
+              </div>
+            </form>
+
+            <ul class="contact-details">
+              <li>
+                <span class="detail-label">{{ t.contact.email_label }}</span>
                 <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-              </p>
-            </div>
-            <div class="form-overlay" data-form-overlay hidden aria-hidden="true">
-              <div class="form-overlay-success" data-overlay-success>
-                <h3 class="form-overlay-title" id="form-overlay-title" tabindex="-1" data-overlay-success-title>{{ t.contact.form.sent_title }}</h3>
-                <p class="form-overlay-lead" data-overlay-reply></p>
-                <dl class="form-overlay-summary">
-                  <div>
-                    <dt>{{ t.contact.form.name }}</dt>
-                    <dd data-summary-name></dd>
-                  </div>
-                  <div>
-                    <dt>{{ t.contact.form.email }}</dt>
-                    <dd data-summary-email></dd>
-                  </div>
-                  <div data-summary-pair-row hidden>
-                    <dt>{{ t.contact.form.pair }}</dt>
-                    <dd data-summary-pair></dd>
-                  </div>
-                  <div class="form-overlay-message">
-                    <dt>{{ t.contact.form.message }}</dt>
-                    <dd data-summary-message></dd>
-                  </div>
-                </dl>
-                <button class="button button-primary" type="button" data-form-again>
-                  {{ t.contact.form.again }}
-                </button>
-                <p class="form-alt">
-                  {{ t.contact.form.or_write }}
-                  <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-                </p>
-              </div>
-              <div class="form-overlay-error" data-overlay-error hidden>
-                <h3 class="form-overlay-title" id="form-overlay-error-title" tabindex="-1" data-overlay-error-title>{{ t.contact.form.error_title }}</h3>
-                <p class="form-overlay-lead">{{ t.contact.form.error }}</p>
-                <button class="button button-primary" type="button" data-form-retry>
-                  {{ t.contact.form.retry }}
-                </button>
-                <p class="form-alt">
-                  {{ t.contact.form.or_write }}
-                  <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-                </p>
-              </div>
-            </div>
-          </form>
+              </li>
+              {% if site.linkedin %}
+              <li>
+                <span class="detail-label">{{ t.contact.linkedin_label }}</span>
+                <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedinDisplay or site.linkedin }}</a>
+              </li>
+              {% endif %}
+              {% if t.contact.include_items %}
+              <li class="contact-include">
+                <span class="detail-label">{{ t.contact.include_title }}</span>
+                <ul class="contact-include-list">
+                  {% for item in t.contact.include_items %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p><strong>{{ site.name }}</strong></p>
-      <p>{{ t.footer.blurb }}</p>
-      <p>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-        {% if site.linkedin %}
-        · <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ t.contact.linkedin_label }}</a>
-        {% endif %}
-      </p>
-      <p class="copyright">© {{ site.year }} {{ site.name }}</p>
+      <div class="wrap">
+        <p><strong>{{ site.name }}</strong></p>
+        <p>{{ t.footer.blurb }}</p>
+        <p>
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          {% if site.linkedin %}
+          · <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ t.contact.linkedin_label }}</a>
+          {% endif %}
+        </p>
+        <p class="copyright">© {{ site.year }} {{ site.name }}</p>
+      </div>
     </footer>
     <script src="{{ '/assets/js/main.js' | url }}" defer></script>
+    <script src="{{ '/assets/js/preview.js' | url }}" defer></script>
   </body>
 </html>

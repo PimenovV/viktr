@@ -14,9 +14,33 @@
   "hero": {
     "title": "Technical translation by a mechanical engineer",
     "lead": "I translate mechanical and power-engineering documents between English, Czech, Russian and Ukrainian.",
-    "pairs": "EN–RU, EN–UK, CS–UK, CS–RU, EN–CS (both directions).",
     "cta_contact": "Get in touch",
     "cta_email": "Email"
+  },
+  "facts": {
+    "aria": "Key facts",
+    "items": [
+      {
+        "value": "2012",
+        "kicker": "Since",
+        "label": "Freelance technical translator"
+      },
+      {
+        "value": "5",
+        "label": "Language pairs",
+        "detail": "EN, CS, RU, UK"
+      },
+      {
+        "value": "2014",
+        "kicker": "Engineer",
+        "label": "Mechanical engineering degree"
+      },
+      {
+        "value": "Trados Studio",
+        "label": "Also Phrase and memoQ",
+        "wide": true
+      }
+    ]
   },
   "services": {
     "title": "Services",
@@ -29,7 +53,8 @@
       "title": "Linguistic quality assessment (LQA)",
       "body": "A structured review of an existing translation, scored with the DQF-MQM error typology. Choose this when you need a scored quality report rather than a new translation."
     },
-    "pairs_title": "Language pairs"
+    "pairs_title": "Language pairs",
+    "pairs_both": "both directions"
   },
   "process": {
     "title": "How a job runs",
@@ -38,6 +63,7 @@
     "formats_label": "Typical file formats",
     "formats_note": "These and other formats that open in a computer-assisted translation (CAT) tool.",
     "on_request": "On request",
+    "optional": "Optional",
     "step_leads": {
       "1": "I collect your glossaries, translation memory (TM), termbase (TB), style guides and references, or build a glossary myself and prepare relevant references."
     }
@@ -45,7 +71,9 @@
   "specializations": {
     "title": "Fields I work in",
     "intro": "The fields I know as an engineer, with the document types that usually come with them.",
-    "examples_label": "Related work example",
+    "typical_docs": "Typical documents:",
+    "see_example": "See example →",
+    "examples_label": "See example →",
     "examples_fallback": "Work examples",
     "fields": {
       "mechanical": "Manuals, drawings and parts lists — I was trained to read them as an engineer.",
@@ -62,7 +90,8 @@
     "field_label": "Field",
     "pair_label": "Pair",
     "service_label": "Service",
-    "docs_label": "Document type",
+    "docs_label": "Document",
+    "description_label": "Description",
     "hard_label": "What was hard",
     "facts": {
       "tyre-sops": "SOPs and safety instructions for a car-tyre plant, Czech → Ukrainian. The job was to keep hazard names and personal protective equipment (PPE) terms consistent with the plant’s existing Ukrainian documents, and to keep imperative shop-floor wording unambiguous.",
@@ -74,8 +103,8 @@
     "title": "About",
     "approved_title": "Mechanical engineer and linguist based in the Czech Republic",
     "paragraphs": [
-      "I have been a freelance technical translator since 2012, based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
-      "I graduated from Kharkiv Polytechnic Institute in 2014 with a master’s degree in mechanical engineering. Mechanical and power engineering are also the fields I translate.",
+      "I have been a <strong>freelance technical translator since 2012</strong>, based in Pardubice, in the Czech Republic. I am originally from Ukraine.",
+      "I graduated from Kharkiv Polytechnic Institute in <strong>2014 with a master’s degree in mechanical engineering</strong>. Mechanical and power engineering are also the fields I translate.",
       "That combination is what I offer: translations by someone who reads drawings, operating instructions and safety rules as an engineer, not only as a linguist."
     ],
     "tools_title": "Tools",
