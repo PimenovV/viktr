@@ -65,6 +65,29 @@ const bars = [
       ru: "~50 тыс. слов",
     },
   },
+  {
+    code: "RU→CS",
+    words: 50000,
+    left: { en: "Russian", cs: "ruština", ru: "русский" },
+    right: { en: "Czech", cs: "čeština", ru: "чешский" },
+    label: {
+      en: "up to ~50k words",
+      cs: "až ~50 tis. slov",
+      ru: "до ~50 тыс. слов",
+    },
+  },
+  {
+    code: "EN↔CS",
+    words: 50000,
+    arrow: "↔",
+    left: { en: "English", cs: "angličtina", ru: "английский" },
+    right: { en: "Czech", cs: "čeština", ru: "чешский" },
+    label: {
+      en: "up to ~50k words",
+      cs: "až ~50 tis. slov",
+      ru: "до ~50 тыс. слов",
+    },
+  },
 ];
 
 const maxWords = Math.max(...bars.map((row) => row.words));
@@ -74,5 +97,4 @@ export default {
     ...row,
     width: Math.max(MIN_BAR_PCT, Math.round((row.words / maxWords) * 1000) / 10),
   })),
-  also: ["RU→CS", "EN↔CS"],
 };

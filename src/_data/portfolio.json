@@ -1,56 +1,6 @@
 {
   "cases": [
     {
-      "id": "air-traffic-manual",
-      "year": "2026",
-      "industry": {
-        "en": "Aerospace and air-traffic electronics",
-        "cs": "Letectví a elektronika řízení letového provozu",
-        "ru": "Авиация и электроника наблюдения за воздушным движением"
-      },
-      "pair": {
-        "en": "EN → RU",
-        "cs": "EN → RU",
-        "ru": "EN → RU"
-      },
-      "service": {
-        "en": "Translation",
-        "cs": "Překlad",
-        "ru": "Перевод"
-      },
-      "title": {
-        "en": "Air-traffic surveillance system manual",
-        "cs": "Manuál systému sledování letového provozu",
-        "ru": "Руководство системы наблюдения за воздушным движением"
-      },
-      "description": {
-        "en": "User and maintenance manual for an air-traffic surveillance system.",
-        "cs": "Uživatelský a servisní manuál systému sledování letového provozu.",
-        "ru": "Руководство пользователя и обслуживания системы наблюдения за воздушным движением."
-      },
-      "volume": {
-        "en": "28.6k words",
-        "cs": "28,6 tis. slov",
-        "ru": "28,6 тыс. слов"
-      },
-      "challenges": [
-        {
-          "en": "Heavy tag load and strict terminology",
-          "cs": "Vysoká zátěž tagů a přísná terminologie",
-          "ru": "Большая нагрузка тегами и строгая терминология"
-        }
-      ],
-      "client": {
-        "en": "",
-        "cs": "",
-        "ru": ""
-      },
-      "clientAllowed": false,
-      "sample": "",
-      "specializations": ["aerospace"],
-      "docTypes": ["manuals", "maintenance"]
-    },
-    {
       "id": "plant-instructions",
       "year": "2022–2026",
       "industry": {
@@ -91,8 +41,15 @@
       },
       "clientAllowed": false,
       "sample": "",
-      "specializations": ["automotive", "safety-chemical"],
-      "docTypes": ["work-instructions", "safety", "training"]
+      "specializations": [
+        "automotive",
+        "safety-chemical"
+      ],
+      "docTypes": [
+        "work-instructions",
+        "safety",
+        "training"
+      ]
     },
     {
       "id": "forestry-revision",
@@ -135,8 +92,13 @@
       },
       "clientAllowed": false,
       "sample": "",
-      "specializations": ["agri"],
-      "docTypes": ["operator-manuals", "manuals"]
+      "specializations": [
+        "agri"
+      ],
+      "docTypes": [
+        "operator-manuals",
+        "manuals"
+      ]
     },
     {
       "id": "machine-agri-docs",
@@ -179,8 +141,14 @@
       },
       "clientAllowed": true,
       "sample": "",
-      "specializations": ["machine-tools", "agri"],
-      "docTypes": ["manuals", "maintenance"]
+      "specializations": [
+        "machine-tools",
+        "agri"
+      ],
+      "docTypes": [
+        "manuals",
+        "maintenance"
+      ]
     }
   ]
 }

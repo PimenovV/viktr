@@ -169,8 +169,6 @@
                   </li>
                 {% endfor %}
               </ul>
-              <p class="pair-vol-also">{{ t.services.pairs_also }}</p>
-              <p class="pair-vol-foot">{{ t.services.pairs_footnote }}</p>
             </div>
           </div>
         </div>
@@ -199,11 +197,13 @@
               </li>
             {% endfor %}
           </ol>
-          <p class="formats-line"><span class="quiet">{{ t.process.formats_label }}.</span> {{ t.process.formats_note }}</p>
-          {% if t.process.tm_rate %}
-          <p class="nda-line">{{ t.process.tm_rate }}</p>
-          {% endif %}
-          <p class="nda-line">{{ t.process.nda_body }}</p>
+          <ul class="process-notes">
+            <li><span class="quiet">{{ t.process.formats_label }}.</span> {{ t.process.formats_note }}</li>
+            {% if t.process.tm_rate %}
+            <li>{{ t.process.tm_rate }}</li>
+            {% endif %}
+            <li>{{ t.process.nda_body }}</li>
+          </ul>
         </div>
       </section>
 
@@ -224,7 +224,7 @@
                   {% if related.length %}
                     <p class="field-link"><a href="#work-{{ related[0].id }}">{{ t.specializations.see_example }}</a></p>
                   {% else %}
-                    <p class="field-link"><a href="#work">{{ t.specializations.examples_fallback }}</a></p>
+                    <p class="field-link"><a href="#work">{{ t.specializations.see_example }}</a></p>
                   {% endif %}
                 </li>
               {% endfor %}
@@ -236,7 +236,9 @@
         <div class="wrap split">
           <header class="split-head">
             <h2 class="section-heading" id="work-heading">{{ t.portfolio.title }}</h2>
+            {% if t.portfolio.intro %}
             <p class="section-lead">{{ t.portfolio.intro }}</p>
+            {% endif %}
           </header>
           <div class="split-body">
             <div class="work-table">
@@ -276,6 +278,14 @@
                 </details>
               {% endfor %}
             </div>
+            {% if t.portfolio.end_clients and t.portfolio.end_clients.length %}
+              <h3 class="end-clients-title">{{ t.portfolio.end_clients_title }}</h3>
+              <ul class="end-clients">
+                {% for name in t.portfolio.end_clients %}
+                  <li>{{ name }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
           </div>
         </div>
       </section>
@@ -369,7 +379,12 @@
                 </label>
                 <label>
                   <span>{{ t.contact.form.message }}</span>
-                  <textarea name="message" rows="6" required></textarea>
+                  <textarea
+                    name="message"
+                    rows="6"
+                    required
+                    placeholder="{{ t.contact.form.message_placeholder }}"
+                  ></textarea>
                 </label>
                 <button class="button button-primary" type="submit" data-form-submit>
                   <span data-submit-idle>{{ t.contact.form.submit }}</span>
@@ -378,10 +393,6 @@
                     {{ t.contact.form.sending }}
                   </span>
                 </button>
-                <p class="form-alt">
-                  {{ t.contact.form.or_write }}
-                  <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-                </p>
               </div>
               <div class="form-overlay" data-form-overlay hidden aria-hidden="true">
                 <div class="form-overlay-success" data-overlay-success>

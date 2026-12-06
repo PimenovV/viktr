@@ -84,7 +84,12 @@
         "cs": "Automobilový průmysl a výroba",
         "ru": "Автомобильная промышленность и производство"
       },
-      "docTypes": ["work-instructions", "quality", "safety", "sops"],
+      "docTypes": [
+        "work-instructions",
+        "quality",
+        "safety",
+        "sops"
+      ],
       "why": {
         "en": "Work instructions, quality and safety documents for plant lines.",
         "cs": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky.",
@@ -98,7 +103,11 @@
         "cs": "Zemědělská a stavební technika",
         "ru": "Сельскохозяйственная и строительная техника"
       },
-      "docTypes": ["operator-manuals", "service-manuals", "maintenance"],
+      "docTypes": [
+        "operator-manuals",
+        "service-manuals",
+        "maintenance"
+      ],
       "why": {
         "en": "Operator and service manuals for John Deere, Caterpillar, Terex and SANY.",
         "cs": "Návody k obsluze a servisní manuály pro John Deere, Caterpillar, Terex a SANY.",
@@ -112,7 +121,11 @@
         "cs": "Obráběcí stroje a průmyslová zařízení",
         "ru": "Станки и промышленное оборудование"
       },
-      "docTypes": ["manuals", "maintenance", "specifications"],
+      "docTypes": [
+        "manuals",
+        "maintenance",
+        "specifications"
+      ],
       "why": {
         "en": "Machine-tool and industrial-equipment documentation, including Makino and Dürr.",
         "cs": "Dokumentace k obráběcím strojům a průmyslovým zařízením, včetně Makino a Dürr.",
@@ -126,7 +139,10 @@
         "cs": "IT a lokalizace softwaru",
         "ru": "IT и локализация ПО"
       },
-      "docTypes": ["software-ui", "software-docs"],
+      "docTypes": [
+        "software-ui",
+        "software-docs"
+      ],
       "why": {
         "en": "UI and documentation for Dell, Cisco and Apple.",
         "cs": "Uživatelské rozhraní a dokumentace pro Dell, Cisco a Apple.",
@@ -140,7 +156,12 @@
         "cs": "BOZP a chemický průmysl",
         "ru": "Охрана труда и химическая промышленность"
       },
-      "docTypes": ["safety", "sops", "training", "regulatory"],
+      "docTypes": [
+        "safety",
+        "sops",
+        "training",
+        "regulatory"
+      ],
       "why": {
         "en": "HSE, process-safety and plant-training documents, including chemical-plant instructions.",
         "cs": "Dokumenty BOZP, procesní bezpečnosti a školení, včetně provozních předpisů chemického závodu.",
@@ -154,25 +175,15 @@
         "cs": "Energetika",
         "ru": "Энергетика"
       },
-      "docTypes": ["manuals", "reports", "datasheets"],
+      "docTypes": [
+        "manuals",
+        "reports",
+        "datasheets"
+      ],
       "why": {
         "en": "Power-plant and energy documentation, including a nuclear-industry report.",
         "cs": "Dokumentace k energetickým zařízením, včetně zprávy z jaderného průmyslu.",
         "ru": "Документация по энергетике, включая отчёт из ядерной отрасли."
-      }
-    },
-    {
-      "id": "aerospace",
-      "title": {
-        "en": "Aerospace and air-traffic electronics",
-        "cs": "Letectví a elektronika řízení letového provozu",
-        "ru": "Авиация и электроника наблюдения за воздушным движением"
-      },
-      "docTypes": ["manuals", "maintenance"],
-      "why": {
-        "en": "User and maintenance manuals for air-traffic surveillance electronics.",
-        "cs": "Uživatelské a servisní manuály k elektronice sledování letového provozu.",
-        "ru": "Руководства пользователя и обслуживания для электроники наблюдения за воздушным движением."
       }
     }
   ]

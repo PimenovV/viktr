@@ -42,7 +42,8 @@
       {
         "value": "Trados Studio",
         "label": "memoQ, Phrase",
-        "wide": true
+        "wide": true,
+        "kicker": "CAT nástroje"
       }
     ]
   },
@@ -67,13 +68,11 @@
         "body": "Strukturovaná revize hotového překladu se skórováním podle typologie chyb DQF-MQM."
       }
     ],
-    "pairs_title": "Jazykové kombinace podle objemu",
-    "pairs_also": "Také: RU→CS, EN↔CS na vyžádání",
-    "pairs_footnote": "Doložené objemy od roku 2013, zaokrouhleno; skutečné úhrny jsou vyšší."
+    "pairs_title": "Jazykové kombinace podle objemu"
   },
   "process": {
     "title": "Jak zakázka probíhá",
-    "intro": "Osm kroků. Krok 5 jen na vyžádání.",
+    "intro": "Takto vypadá celý průběh překladatelské zakázky od poptávky po předání.",
     "deliverable": "Výstup:",
     "formats_label": "Běžné formáty souborů",
     "formats_note": "Word, Excel, PowerPoint, PDF, IDML a další formáty, které jdou otevřít v nástroji CAT (computer-assisted translation). IDML zpracovávám jen jako text.",
@@ -90,20 +89,19 @@
     "typical_docs": "Typické dokumenty:",
     "see_example": "Ukázka →",
     "examples_label": "Ukázka →",
-    "examples_fallback": "Ukázky práce",
+    "examples_fallback": "Ukázka →",
     "fields": {
       "automotive": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky.",
       "agri": "Návody k obsluze a servisní manuály pro John Deere, Caterpillar, Terex a SANY.",
       "machine-tools": "Dokumentace k obráběcím strojům a průmyslovým zařízením, včetně Makino a Dürr.",
       "it-software": "Uživatelské rozhraní a dokumentace pro Dell, Cisco a Apple.",
       "safety-chemical": "Dokumenty BOZP, procesní bezpečnosti a školení, včetně provozních předpisů chemického závodu.",
-      "power": "Dokumentace k energetickým zařízením, včetně zprávy z jaderného průmyslu.",
-      "aerospace": "Uživatelské a servisní manuály k elektronice sledování letového provozu."
+      "power": "Dokumentace k energetickým zařízením, včetně zprávy z jaderného průmyslu."
     }
   },
   "portfolio": {
     "title": "Ukázky práce",
-    "intro": "Zakázky z evidence. Názvy agentur neuvádím; značky koncových klientů jen tam, kde to je možné.",
+    "intro": "",
     "open": "Podrobnosti",
     "year_label": "Rok",
     "field_label": "Obor",
@@ -114,7 +112,19 @@
     "description_label": "Popis",
     "hard_label": "Co bylo obtížné",
     "client_label": "Klient",
-    "client_nda": "Klient pod NDA"
+    "client_nda": "Klient pod NDA",
+    "end_clients_title": "Koncoví klienti, které lze uvést",
+    "end_clients": [
+      "John Deere",
+      "Caterpillar",
+      "Terex",
+      "SANY",
+      "Makino",
+      "Dürr",
+      "Dell",
+      "Cisco",
+      "Apple"
+    ]
   },
   "about": {
     "title": "O mně",
@@ -123,6 +133,10 @@
       "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Magisterské studium strojního inženýrství jsem dokončil v roce 2014 na Charkovském polytechnickém institutu (NTU KhPI); titul je v České republice uznaný (Ing.). Provozní dokumentaci znám zevnitř: od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích."
     ],
     "timeline": [
+      {
+        "when": "2012 dosud",
+        "what": "Technický překladatel na volné noze"
+      },
       {
         "when": "2014–2015",
         "what": "Konstruktér, Poltavský turbomechanický závod"
@@ -136,12 +150,12 @@
         "what": "Technik, Synthesia a.s."
       },
       {
-        "when": "2023–",
+        "when": "2023 dosud",
         "what": "Energetik, Synthesia a.s."
       }
     ],
     "tools_title": "Nástroje",
-    "tools_intro": "Trados Studio, memoQ, Phrase.",
+    "tools_intro": "Další nástroje na vyžádání.",
     "languages_label": "Pracovní jazyky",
     "languages": "angličtina, čeština, ruština, ukrajinština",
     "education_label": "Vzdělání",
@@ -149,7 +163,10 @@
   },
   "contact": {
     "title": "Kontakt",
-    "intro": "U nové zakázky uveďte jazykovou kombinaci, soubory a termín. Odpovím, kdy se zakázce mohu věnovat."
+    "intro": "U nové zakázky uveďte jazykovou kombinaci, soubory a termín. Odpovím, kdy se zakázce mohu věnovat.",
+    "form": {
+      "message_placeholder": "Příklad: EN→RU, provozní manuál (cca 12 tis. slov), Word + PDF, potřebuji do 20. dubna. Glosář v příloze."
+    }
   },
   "footer": {
     "blurb": "Technický překladatel na volné noze, Pardubice, Česko"

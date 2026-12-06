@@ -42,7 +42,8 @@
       {
         "value": "Trados Studio",
         "label": "memoQ, Phrase",
-        "wide": true
+        "wide": true,
+        "kicker": "CAT tools"
       }
     ]
   },
@@ -67,13 +68,11 @@
         "body": "A structured review of an existing translation, scored with the DQF-MQM error typology."
       }
     ],
-    "pairs_title": "Language pairs by volume",
-    "pairs_also": "Also: RU→CS, EN↔CS on request",
-    "pairs_footnote": "Documented volumes since 2013, rounded; actual totals are higher."
+    "pairs_title": "Language pairs by volume"
   },
   "process": {
     "title": "How a job runs",
-    "intro": "Eight steps. Step 5 only on request.",
+    "intro": "How a full translation job runs from request to delivery.",
     "deliverable": "Deliverable:",
     "formats_label": "Typical file formats",
     "formats_note": "Word, Excel, PowerPoint, PDF, IDML and others that open in a computer-assisted translation (CAT) tool. IDML is handled as text only.",
@@ -90,20 +89,19 @@
     "typical_docs": "Typical documents:",
     "see_example": "See example →",
     "examples_label": "See example →",
-    "examples_fallback": "Work examples",
+    "examples_fallback": "See example →",
     "fields": {
       "automotive": "Work instructions, quality and safety documents for plant lines.",
       "agri": "Operator and service manuals for John Deere, Caterpillar, Terex and SANY.",
       "machine-tools": "Machine-tool and industrial-equipment documentation, including Makino and Dürr.",
       "it-software": "UI and documentation for Dell, Cisco and Apple.",
       "safety-chemical": "HSE, process-safety and plant-training documents, including chemical-plant instructions.",
-      "power": "Power-plant and energy documentation, including a nuclear-industry report.",
-      "aerospace": "User and maintenance manuals for air-traffic surveillance electronics."
+      "power": "Power-plant and energy documentation, including a nuclear-industry report."
     }
   },
   "portfolio": {
     "title": "Work examples",
-    "intro": "Jobs from the record. Agency names are omitted; end-client brands are named only where that is allowed.",
+    "intro": "",
     "open": "Details",
     "year_label": "Year",
     "field_label": "Field",
@@ -114,7 +112,19 @@
     "description_label": "Description",
     "hard_label": "What was hard",
     "client_label": "Client",
-    "client_nda": "Client under NDA"
+    "client_nda": "Client under NDA",
+    "end_clients_title": "End clients named where allowed",
+    "end_clients": [
+      "John Deere",
+      "Caterpillar",
+      "Terex",
+      "SANY",
+      "Makino",
+      "Dürr",
+      "Dell",
+      "Cisco",
+      "Apple"
+    ]
   },
   "about": {
     "title": "About",
@@ -123,6 +133,10 @@
       "I have been a freelance technical translator since 2012, based in Pardubice. I hold a master’s in mechanical engineering from Kharkiv Polytechnic Institute (NTU KhPI, 2014); the degree is recognised in the Czech Republic (title Ing.). I know plant documentation from the inside: I have worked at Synthesia a.s. in Pardubice since 2016."
     ],
     "timeline": [
+      {
+        "when": "2012 to now",
+        "what": "Freelance technical translator"
+      },
       {
         "when": "2014–2015",
         "what": "Design engineer, Poltava Turbomechanical Plant"
@@ -136,12 +150,12 @@
         "what": "Technician, Synthesia a.s."
       },
       {
-        "when": "2023–",
+        "when": "2023 to now",
         "what": "Power plant engineer, Synthesia a.s."
       }
     ],
     "tools_title": "Tools",
-    "tools_intro": "Trados Studio, memoQ, Phrase.",
+    "tools_intro": "Other tools on request.",
     "languages_label": "Working languages",
     "languages": "English, Czech, Russian, Ukrainian",
     "education_label": "Education",
@@ -149,7 +163,10 @@
   },
   "contact": {
     "title": "Contact",
-    "intro": "For a new job, tell me the language pair, the files and when you need them. I will reply with my availability."
+    "intro": "For a new job, tell me the language pair, the files and when you need them. I will reply with my availability.",
+    "form": {
+      "message_placeholder": "Example: EN→RU, operator manual (~12k words), Word + PDF, needed by 20 April. Glossary attached."
+    }
   },
   "footer": {
     "blurb": "Freelance technical translator, Pardubice, Czech Republic"
