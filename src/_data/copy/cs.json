@@ -24,7 +24,7 @@
   "hero": {
     "eyebrow": "Pardubice, Česko",
     "title": "Technický překlad od inženýra, který oboru rozumí.",
-    "lead": "Překládám strojírenské a energetické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou. K textu přistupuji jako inženýr s magisterským titulem ve strojním inženýrství, takže terminologie v manuálech, SOP a bezpečnostních dokumentech nestojí na dohadech.",
+    "lead": "Překládám strojírenské a energetické texty mezi angličtinou, češtinou, ruštinou a ukrajinštinou. K textu přistupuji jako inženýr s magisterským titulem ve strojním inženýrství, takže terminologie v manuálech, standardních operačních postupech (SOP) a bezpečnostních dokumentech nevzniká odhadem.",
     "cta_contact": "Napište mi",
     "cta_services": "Přehled služeb"
   },
@@ -37,7 +37,7 @@
       "body": "Překlad technické dokumentace s jednotnou terminologií v celé zakázce. Standardně pracuji v nástroji Trados Studio, případně v Phrase nebo memoQ, pokud to projekt vyžaduje."
     },
     "lqa": {
-      "title": "Revize kvality (LQA)",
+      "title": "LQA (hodnocení kvality překladu)",
       "body": "Strukturované jazykové hodnocení kvality hotových překladů podle modelu DQF-MQM. Hodí se, když potřebujete bodované hodnocení, nikoli nový překlad."
     },
     "pairs_title": "Jazykové kombinace",
@@ -48,11 +48,12 @@
     "title": "Překládám texty z oborů, které znám jako inženýr.",
     "intro": "Pět oborů, které překládám, a typy dokumentů, které k nim obvykle patří.",
     "why_label": "Proč pomáhá inženýrské zázemí",
-    "examples_label": "Ukázky práce"
+    "examples_label": "Ukázky práce",
+    "examples_fallback": "Ukázky práce"
   },
   "about": {
     "kicker": "O mně",
-    "title": "Strojní inženýr a lingvista z České republiky.",
+    "title": "Strojní inženýr a lingvista působící v České republice.",
     "paragraphs": [
       "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Původem jsem z Ukrajiny.",
       "V roce 2014 jsem na Charkovském polytechnickém institutu dokončil magisterské studium strojního inženýrství. Strojírenství a energetika jsou také obory, které překládám.",
@@ -80,7 +81,7 @@
   "portfolio": {
     "kicker": "Ukázky práce",
     "title": "Ukázky práce",
-    "intro": "Typické zakázky, které beru. Soubory zůstávají důvěrné; klienta zde nejmenuji.",
+    "intro": "Typické zakázky, které přijímám. Soubory zůstávají důvěrné; klienta zde nejmenuji.",
     "list_label": "Ukázky práce",
     "description_label": "Popis dokumentu",
     "challenges_label": "Hlavní úskalí",
@@ -92,17 +93,23 @@
   },
   "tools": {
     "kicker": "Nástroje",
-    "title": "CAT nástroje drží terminologii jednotnou v celém projektu.",
+    "title": "CAT nástroj pomáhá udržet jednotnou terminologii v celém projektu.",
     "intro": "Překládám v CAT nástrojích (computer-assisted translation). Hlavním nástrojem je Trados Studio, dále Phrase a memoQ, pokud v nich už klient pracuje. Celý postup najdete v části Postup.",
     "tools": [
       {
-        "name": "Trados Studio"
+        "id": "trados",
+        "name": "Trados Studio",
+        "body": "Můj hlavní CAT nástroj. Pracuji s vašimi balíčky SDLPPX, překladovými pamětmi (SDLTM) a terminologickými databázemi (SDLTB) a vracím hotový zpětný balíček k importu, nebo bilingální soubory SDLXLIFF."
       },
       {
-        "name": "Phrase"
+        "id": "phrase",
+        "name": "Phrase",
+        "body": "Cloudový CAT nástroj. Pracuji přímo ve vašich projektech Phrase s vaší TM a terminologickou databází, takže průběh práce i výsledky QA vidíte v reálném čase."
       },
       {
-        "name": "memoQ"
+        "id": "memoq",
+        "name": "memoQ",
+        "body": "Pracuji s vašimi předávacími balíčky memoQ nebo soubory MQXLIFF a vracím je připravené k importu, s použitou TM a terminologickou databází."
       }
     ],
     "steps_title": "Typická zakázka",
@@ -133,7 +140,15 @@
   "contact": {
     "kicker": "Kontakt",
     "title": "Napište mi jazykovou kombinaci, soubory a termín.",
-    "intro": "U nové zakázky uveďte jazykovou kombinaci, typ souborů a kdy text potřebujete. Odpovím, kdy se zakázce můžu věnovat.",
+    "intro": "U nové zakázky uveďte jazykovou kombinaci, typ souborů a kdy text potřebujete. Odpovím, kdy se zakázce mohu věnovat.",
+    "include_title": "Co uvést v poptávce",
+    "include_items": [
+      "Soubory",
+      "Jazyková kombinace",
+      "Termín",
+      "Formát",
+      "Referenční materiály"
+    ],
     "email_label": "E-mail",
     "linkedin_label": "LinkedIn",
     "proz_label": "ProZ",
@@ -152,7 +167,7 @@
       "sent_reply": "Odpovím na %email%, jakmile to bude možné.",
       "again": "Poslat další zprávu",
       "error_title": "Zprávu se nepodařilo odeslat",
-      "error": "Zprávu se nepodařilo odeslat. Napište na adresu níže, nebo to zkuste znovu.",
+      "error": "Zpráva neodešla. Napište na adresu níže, nebo to zkuste znovu.",
       "retry": "Zkusit znovu",
       "required": "Vyplňte toto pole.",
       "invalid_email": "Zadejte platnou e-mailovou adresu.",

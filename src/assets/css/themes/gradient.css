@@ -15,8 +15,8 @@ html[data-theme="gradient"] {
   --radius: 1.6rem;
   --radius-sm: 999px;
   --radius-header: 999px;
-  --font: "Manrope", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
   --hero-wash:
     radial-gradient(42rem 22rem at 90% -10%, rgba(244, 63, 140, 0.22), transparent 60%),
     radial-gradient(36rem 20rem at 0% 0%, rgba(124, 58, 237, 0.2), transparent 55%),

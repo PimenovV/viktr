@@ -15,8 +15,8 @@ html[data-theme="editorial"] {
   --radius: 0.35rem;
   --radius-sm: 0.35rem;
   --radius-header: 0.35rem;
-  --font: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Source Serif 4", Georgia, serif;
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", Georgia, serif;
 }
 
 html[data-theme="editorial"] h1 {

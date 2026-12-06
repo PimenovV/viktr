@@ -2,6 +2,7 @@
   const MARGIN = 8;
   const OPEN_DELAY = 80;
   const CLOSE_DELAY = 160;
+  const CLICK_GRACE_MS = 400;
 
   const triggers = [...document.querySelectorAll("[data-term-trigger]")];
   if (!triggers.length) {
@@ -17,6 +18,12 @@
   let openTimer = 0;
   let closeTimer = 0;
   let active = null;
+  let openedAt = 0;
+  let openedBy = "";
+
+  function fineHover() {
+    return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }
 
   function popoverFor(trigger) {
     const id = trigger.getAttribute("aria-describedby");
@@ -114,6 +121,7 @@
     }
     if (active === current) {
       active = null;
+      openedBy = "";
     }
   }
 
@@ -123,7 +131,7 @@
     }
   }
 
-  function open(trigger) {
+  function open(trigger, reason) {
     window.clearTimeout(openTimer);
     window.clearTimeout(closeTimer);
     const popover = popoverFor(trigger);
@@ -142,15 +150,20 @@
       }
     });
     active = trigger;
+    openedAt = Date.now();
+    openedBy = reason;
   }
 
-  function scheduleOpen(trigger) {
+  function scheduleOpen(trigger, reason) {
     window.clearTimeout(closeTimer);
     window.clearTimeout(openTimer);
-    openTimer = window.setTimeout(() => open(trigger), OPEN_DELAY);
+    openTimer = window.setTimeout(() => open(trigger, reason), OPEN_DELAY);
   }
 
   function scheduleClose(trigger) {
+    if (openedBy === "click") {
+      return;
+    }
     window.clearTimeout(openTimer);
     window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(() => close(trigger), CLOSE_DELAY);
@@ -184,16 +197,32 @@
         popover.hidden = true;
       }
     }
-    trigger.addEventListener("mouseenter", () => scheduleOpen(trigger));
-    trigger.addEventListener("mouseleave", (event) => {
+    trigger.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch" || !fineHover()) {
+        return;
+      }
+      scheduleOpen(trigger, "hover");
+    });
+    trigger.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch" || openedBy === "click") {
+        return;
+      }
       if (relatedIsPopover(event, popover)) {
         window.clearTimeout(closeTimer);
         return;
       }
       scheduleClose(trigger);
     });
-    trigger.addEventListener("focus", () => open(trigger));
+    trigger.addEventListener("focus", () => {
+      if (!fineHover()) {
+        return;
+      }
+      open(trigger, "focus");
+    });
     trigger.addEventListener("blur", (event) => {
+      if (openedBy === "click") {
+        return;
+      }
       if (relatedIsPopover(event, popover)) {
         return;
       }
@@ -203,17 +232,23 @@
       event.preventDefault();
       event.stopPropagation();
       if (active === trigger) {
+        const justOpened = Date.now() - openedAt < CLICK_GRACE_MS;
+        if (openedBy === "hover" || openedBy === "focus" || (justOpened && openedBy !== "click")) {
+          openedBy = "click";
+          openedAt = Date.now();
+          return;
+        }
         close(trigger);
         return;
       }
-      open(trigger);
+      open(trigger, "click");
     });
     if (popover) {
-      popover.addEventListener("mouseenter", () => {
+      popover.addEventListener("pointerenter", () => {
         window.clearTimeout(closeTimer);
       });
-      popover.addEventListener("mouseleave", (event) => {
-        if (relatedIsTrigger(event, trigger)) {
+      popover.addEventListener("pointerleave", (event) => {
+        if (openedBy === "click" || relatedIsTrigger(event, trigger)) {
           return;
         }
         scheduleClose(trigger);

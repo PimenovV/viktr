@@ -12,18 +12,18 @@
     },
     "safety": {
       "en": "Safety instructions",
-      "cs": "Bezpečnostní předpisy",
+      "cs": "Bezpečnostní pokyny",
       "ru": "Инструкции по технике безопасности"
     },
     "specifications": {
       "en": "Specifications",
       "cs": "Specifikace",
-      "ru": "Спецификации"
+      "ru": "Технические условия"
     },
     "drawings-boms": {
-      "en": "Drawings & BOMs",
+      "en": "Drawings and parts lists (BOMs)",
       "cs": "Výkresy a kusovníky",
-      "ru": "Чертежи и спецификации материалов"
+      "ru": "Чертежи и ведомости материалов (BOM)"
     },
     "reports": {
       "en": "Technical reports",
@@ -33,7 +33,7 @@
     "datasheets": {
       "en": "Datasheets",
       "cs": "Datové listy",
-      "ru": "Паспорта и даташиты"
+      "ru": "Паспорта и технические описания"
     },
     "maintenance": {
       "en": "Maintenance documentation",
@@ -41,9 +41,9 @@
       "ru": "Документация по обслуживанию"
     },
     "software-ui": {
-      "en": "Software/UI strings",
-      "cs": "Texty softwaru a UI",
-      "ru": "Строки ПО и интерфейса"
+      "en": "Software and UI text",
+      "cs": "Texty softwaru a uživatelského rozhraní",
+      "ru": "Тексты ПО и интерфейса"
     },
     "training": {
       "en": "Training materials",
@@ -51,8 +51,8 @@
       "ru": "Учебные материалы"
     },
     "regulatory": {
-      "en": "Regulatory/compliance docs",
-      "cs": "Předpisy a compliance",
+      "en": "Regulatory documents",
+      "cs": "Předpisy a normy",
       "ru": "Нормативные документы"
     }
   },
@@ -67,7 +67,7 @@
       "docTypes": ["manuals", "specifications", "drawings-boms", "maintenance"],
       "why": {
         "en": "I have a master’s in mechanical engineering, so drawings and machine language are not guesswork. I have translated this material freelance since 2012.",
-        "cs": "Mám magisterský titul ve strojním inženýrství, takže výkresy a jazyk strojů nehádám. Tento typ textů překládám na volné noze od roku 2012.",
+        "cs": "Mám magisterský titul ve strojním inženýrství, takže u výkresů a strojírenského jazyka nemusím hádat. Tento typ textů překládám na volné noze od roku 2012.",
         "ru": "У меня магистратура по машиностроению, поэтому чертежи и язык машин — не догадки. Такие тексты перевожу как фрилансер с 2012 года."
       }
     },
@@ -118,7 +118,7 @@
       "title": {
         "en": "Automotive, mining and agricultural machinery",
         "cs": "Automobilový průmysl, těžba a zemědělská technika",
-        "ru": "Автомобильная техника, добыча и сельхозмашины"
+        "ru": "Автомобильная промышленность, горное дело и сельхозтехника"
       },
       "docTypes": ["sops", "safety", "manuals", "maintenance"],
       "why": {

@@ -24,7 +24,7 @@
   "hero": {
     "eyebrow": "Pardubice, Czech Republic",
     "title": "Technical translation by an engineer who knows the subject.",
-    "lead": "I translate mechanical and power-engineering documents between English, Czech, Russian and Ukrainian. I come to a text as an engineer, with a master’s degree in mechanical engineering, so the terminology in your manuals, SOPs and safety documents is not guesswork.",
+    "lead": "I translate mechanical and power-engineering documents between English, Czech, Russian and Ukrainian. I approach every text as an engineer, with a master’s degree in mechanical engineering, so the terminology in your manuals, standard operating procedures (SOPs) and safety documents is never guesswork.",
     "cta_contact": "Get in touch",
     "cta_services": "See services"
   },
@@ -37,7 +37,7 @@
       "body": "Translation of technical documentation with consistent terminology throughout a project. I work in Trados Studio by default, and in Phrase or memoQ when a project requires it."
     },
     "lqa": {
-      "title": "Quality review (LQA)",
+      "title": "LQA (linguistic quality assessment)",
       "body": "Structured assessment of existing translations, scored with the DQF-MQM model. Choose this when you need a scored quality report rather than a new translation."
     },
     "pairs_title": "Language pairs",
@@ -48,7 +48,8 @@
     "title": "I translate in the fields I know as an engineer.",
     "intro": "Five fields I translate, with the document types that usually come with them.",
     "why_label": "Why my engineering background helps",
-    "examples_label": "Work examples"
+    "examples_label": "Work examples",
+    "examples_fallback": "See work examples"
   },
   "about": {
     "kicker": "About",
@@ -92,17 +93,23 @@
   },
   "tools": {
     "kicker": "Tools",
-    "title": "CAT tools keep terminology consistent across a project.",
+    "title": "A CAT tool helps keep terminology consistent across a project.",
     "intro": "I translate in CAT (computer-assisted translation) tools: Trados Studio by default, and Phrase or memoQ when the client already works in them. The full workflow is described under Process.",
     "tools": [
       {
-        "name": "Trados Studio"
+        "id": "trados",
+        "name": "Trados Studio",
+        "body": "My main CAT tool. I work with your SDLPPX packages, translation memories (SDLTM) and termbases (SDLTB), and return a ready-to-import return package or bilingual SDLXLIFF files."
       },
       {
-        "name": "Phrase"
+        "id": "phrase",
+        "name": "Phrase",
+        "body": "Cloud-based CAT tool. I work directly in your Phrase projects with your TM and termbase, so progress and QA results are visible to you in real time."
       },
       {
-        "name": "memoQ"
+        "id": "memoq",
+        "name": "memoQ",
+        "body": "I work with your memoQ handoff packages or MQXLIFF files and return them ready to import, with your TM and termbase applied."
       }
     ],
     "steps_title": "A typical job",
@@ -134,6 +141,14 @@
     "kicker": "Contact",
     "title": "Tell me the language pair, the files and your deadline.",
     "intro": "For a new job, tell me the language pair, the file type and when you need it. I will reply with my availability.",
+    "include_title": "What to include in your request",
+    "include_items": [
+      "Files",
+      "Language pair",
+      "Deadline",
+      "Format",
+      "Reference material"
+    ],
     "email_label": "Email",
     "linkedin_label": "LinkedIn",
     "proz_label": "ProZ",
@@ -149,10 +164,10 @@
       "submit": "Send message",
       "sending": "Sending…",
       "sent_title": "Message sent",
-      "sent_reply": "I'll reply to %email% as soon as possible.",
+      "sent_reply": "I’ll reply to %email% as soon as possible.",
       "again": "Send another message",
       "error_title": "Message not sent",
-      "error": "The message could not be sent. Write to the address below instead, or try again.",
+      "error": "Your message did not go through. Write to the address below instead, or try again.",
       "retry": "Try again",
       "required": "Please fill in this field.",
       "invalid_email": "Please enter a valid email address.",

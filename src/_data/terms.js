@@ -32,12 +32,12 @@ const terms = {
     aliases: {
       en: ["termbase", "Termbase", "TB"],
       cs: ["terminologické databáze", "terminologickou databázi", "termbase", "TB"],
-      ru: ["терминологическую базу", "терминологической базы", "терминобаза", "TB"],
+      ru: ["терминологическую базу", "терминологической базы", "терминологическая база", "терминобаза", "TB"],
     },
     definition: {
       en: "Termbase: your approved terms in each language, so the same part or process always has the same name.",
       cs: "Terminologická databáze: schválené názvy v\u00a0každém jazyce, aby stejný díl nebo postup měl vždy stejné jméno.",
-      ru: "Терминобаза: утверждённые названия на каждом языке, чтобы одна и\u00a0та же деталь или процесс всегда назывались одинаково.",
+      ru: "Терминологическая база: утверждённые названия на каждом языке, чтобы одна и\u00a0та же деталь или процесс всегда назывались одинаково.",
     },
   },
   glossary: {
@@ -59,10 +59,11 @@ const terms = {
       en: ["CAT tools", "CAT tool", "Trados Studio", "Phrase", "memoQ", "CAT"],
       cs: ["CAT nástroji", "CAT nástroje", "CAT nástroj", "Trados Studio", "Phrase", "memoQ", "CAT"],
       ru: [
-        "CAT-инструменте",
         "CAT-системах",
         "CAT-системе",
+        "CAT-система",
         "CAT-систем",
+        "CAT-инструменте",
         "CAT-инструмент",
         "Trados Studio",
         "Phrase",
@@ -73,7 +74,7 @@ const terms = {
     definition: {
       en: "Computer-assisted translation software that keeps TM, termbase and file formatting in one place. Not machine translation.",
       cs: "Software pro počítačem podporovaný překlad, který drží TM, terminologickou databázi i\u00a0formátování souboru na jednom místě. Není to strojový překlad.",
-      ru: "Программа автоматизированного перевода, в\u00a0которой рядом хранятся TM, терминобаза и\u00a0форматирование файла. Это не машинный перевод.",
+      ru: "Программа автоматизированного перевода, в\u00a0которой рядом хранятся TM, терминологическая база и\u00a0форматирование файла. Это не машинный перевод.",
     },
     leads: {
       en: { "Trados Studio": "the CAT tool I use by default." },
@@ -94,12 +95,51 @@ const terms = {
       ru: "Список результатов автоматических проверок (термины, числа, теги, единообразие) и\u00a0как была снята каждая из них.",
     },
   },
+  sop: {
+    title: { en: "SOP", cs: "SOP", ru: "SOP" },
+    aliases: {
+      en: ["standard operating procedures", "standard operating procedure", "SOPs", "SOP"],
+      cs: ["standardních operačních postupech", "standardní operační postupy", "SOP"],
+      ru: ["стандартных операционных процедурах", "стандартные операционные процедуры", "SOP"],
+    },
+    definition: {
+      en: "Standard operating procedure: a step-by-step instruction for a repeated task on the shop floor or in a plant.",
+      cs: "Standardní operační postup: krok za krokem, jak opakovaně provést úkol ve výrobě nebo v\u00a0provozu.",
+      ru: "Стандартная операционная процедура: пошаговая инструкция для повторяющейся задачи в\u00a0цехе или на производстве.",
+    },
+  },
+  ppe: {
+    title: { en: "PPE", cs: "OOPP", ru: "СИЗ" },
+    aliases: {
+      en: ["personal protective equipment", "PPE"],
+      cs: ["osobní ochranné pracovní prostředky", "OOPP", "PPE"],
+      ru: ["средства индивидуальной защиты", "СИЗ"],
+    },
+    definition: {
+      en: "Personal protective equipment: helmets, gloves, goggles and other gear named in safety instructions.",
+      cs: "Osobní ochranné pracovní prostředky: přilby, rukavice, brýle a další výstroj uvedená v\u00a0bezpečnostních pokynech.",
+      ru: "Средства индивидуальной защиты: каски, перчатки, очки и другая экипировка из инструкций по технике безопасности.",
+    },
+  },
+  bom: {
+    title: { en: "BOM", cs: "Kusovník", ru: "BOM" },
+    aliases: {
+      en: ["parts lists (BOMs)", "bill of materials", "BOMs", "BOM"],
+      cs: ["kusovníky", "kusovník", "BOM"],
+      ru: ["ведомости материалов (BOM)", "ведомости материалов", "ведомость материалов", "BOM"],
+    },
+    definition: {
+      en: "Bill of materials: a parts list for an assembly, with names, numbers and quantities that must stay consistent.",
+      cs: "Kusovník: seznam dílů sestavy s názvy, čísly a množstvím, které musejí zůstat jednotné.",
+      ru: "Ведомость материалов (BOM): перечень деталей сборки с названиями, номерами и количеством, которые должны оставаться едиными.",
+    },
+  },
   lqa: {
     title: { en: "LQA", cs: "LQA", ru: "LQA" },
     aliases: {
-      en: ["Linguistic quality assessment", "linguistic quality assessment", "LQA"],
-      cs: ["jazykové hodnocení kvality", "Jazykové hodnocení kvality", "LQA"],
-      ru: ["Лингвистическая оценка качества", "лингвистическая оценка качества", "LQA"],
+      en: ["LQA (linguistic quality assessment)", "Linguistic quality assessment", "linguistic quality assessment", "LQA"],
+      cs: ["LQA (hodnocení kvality překladu)", "jazykové hodnocení kvality", "Jazykové hodnocení kvality", "LQA"],
+      ru: ["LQA (оценка качества перевода)", "Лингвистическая оценка качества", "лингвистическая оценка качества", "LQA"],
     },
     definition: {
       en: "Linguistic quality assessment: a second linguist reviews a sample and scores errors by type and severity.",
@@ -242,7 +282,7 @@ const terms = {
     title: { en: "Review notes or LQA score", cs: "Poznámky z\u00a0revize nebo skóre LQA", ru: "Замечания редактора или оценка LQA" },
     aliases: { en: [], cs: [], ru: [] },
     definition: {
-      en: "Reviewer's corrections and comments, or a scored LQA report with error categories (DQF-MQM).",
+      en: "Reviewer’s corrections and comments, or a scored LQA report with error categories (DQF-MQM).",
       cs: "Opravy a\u00a0komentáře recenzenta, nebo bodovaná zpráva LQA s\u00a0kategoriemi chyb (DQF-MQM).",
       ru: "Правки и\u00a0комментарии редактора или балльный отчёт LQA с\u00a0категориями ошибок (DQF-MQM).",
     },
@@ -274,7 +314,7 @@ const terms = {
     definition: {
       en: "After your feedback: updated bilingual file, final files, translation memory and termbase, all in sync.",
       cs: "Po vaší zpětné vazbě: aktualizovaný bilingální soubor, finální soubory, překladová paměť a\u00a0terminologická databáze, vše v\u00a0souladu.",
-      ru: "После вашей обратной связи: обновлённые двуязычный файл, итоговые файлы, память переводов и\u00a0терминобаза, всё согласовано.",
+      ru: "После вашей обратной связи: обновлённые двуязычный файл, итоговые файлы, память переводов и\u00a0терминологическая база, всё согласовано.",
     },
   },
   docx: {
@@ -292,7 +332,7 @@ const terms = {
     title: { en: "XLSX", cs: "XLSX", ru: "XLSX" },
     aliases: { en: ["XLSX"], cs: ["XLSX"], ru: ["XLSX"] },
     definition: {
-      en: "Microsoft Excel workbook: part lists, specifications, UI strings. Only the text cells are translated; formulas stay intact.",
+      en: "Microsoft Excel workbook: part lists, specifications, interface text. Only the text cells are translated; formulas stay intact.",
       cs: "Sešit Microsoft Excel: kusovníky, specifikace, texty rozhraní. Překládají se jen textové buňky; vzorce zůstanou.",
       ru: "Книга Microsoft Excel: спецификации, перечни деталей, строки интерфейса. Переводятся только текстовые ячейки; формулы не трогаются.",
     },
@@ -303,8 +343,8 @@ const terms = {
     aliases: { en: ["PPTX"], cs: ["PPTX"], ru: ["PPTX"] },
     definition: {
       en: "Microsoft PowerPoint presentation: training and sales slides, translated with layout and notes.",
-      cs: "Prezentace Microsoft PowerPoint: školení a obchodní slidy, s překladem rozvržení i poznámek.",
-      ru: "Презентация Microsoft PowerPoint: учебные и продажные слайды, с переводом вёрстки и заметок.",
+      cs: "Prezentace Microsoft PowerPoint: školení a prodejní prezentace; překládá se i rozvržení a poznámky.",
+      ru: "Презентация Microsoft PowerPoint: учебные и коммерческие презентации; переводятся и слайды, и заметки докладчика.",
     },
   },
   pdf: {
@@ -312,7 +352,7 @@ const terms = {
     title: { en: "PDF", cs: "PDF", ru: "PDF" },
     aliases: { en: ["PDF"], cs: ["PDF"], ru: ["PDF"] },
     definition: {
-      en: "Portable document. Editable PDFs are converted for the CAT tool; scanned PDFs need text recognition (OCR) first, ideally send the source file.",
+      en: "Portable document. Editable PDFs are converted for the CAT tool; scanned PDFs need text recognition (OCR) first. If you can, send the source file instead.",
       cs: "Přenosný dokument. Upravitelné PDF se pro CAT nástroj převedou; naskenované PDF nejdřív potřebují rozpoznání textu (OCR), ideálně pošlete zdrojový soubor.",
       ru: "Переносимый документ. Редактируемые PDF конвертируются для CAT-инструмента; сканы сначала нужно распознать (OCR), лучше прислать исходный файл.",
     },

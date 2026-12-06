@@ -1,5 +1,6 @@
 {% set homeUrl = ('/' + lang + '/') | url %}
 {% set blogUrl = ('/' + lang + '/blog/') | url %}
+{% set blogPosts = collections['blog_' + lang] | default([]) %}
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href="{{ homeUrl }}">
@@ -30,7 +31,9 @@
           <li><a href="{% if isHome %}#specializations{% else %}{{ homeUrl }}#specializations{% endif %}" data-nav-section="specializations">{{ t.nav.specializations }}</a></li>
           <li><a href="{% if isHome %}#about{% else %}{{ homeUrl }}#about{% endif %}" data-nav-section="about">{{ t.nav.about }}</a></li>
           <li><a href="{% if isHome %}#tools{% else %}{{ homeUrl }}#tools{% endif %}" data-nav-section="tools">{{ t.nav.tools }}</a></li>
+          {% if blogPosts.length %}
           <li><a href="{{ blogUrl }}" data-nav-section="blog"{% if isBlog %} aria-current="page"{% endif %}>{{ t.nav.blog }}</a></li>
+          {% endif %}
           <li><a href="{% if isHome %}#contact{% else %}{{ homeUrl }}#contact{% endif %}" data-nav-section="contact">{{ t.nav.contact }}</a></li>
         </ul>
       </nav>

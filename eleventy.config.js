@@ -232,6 +232,15 @@ export default function (eleventyConfig) {
     return collections[`blog_${lang}`] || [];
   });
 
+  eleventyConfig.addFilter("workExamplesFor", (cases, specId) => {
+    if (!Array.isArray(cases) || !specId) {
+      return [];
+    }
+    return cases.filter(
+      (item) => Array.isArray(item.specializations) && item.specializations.includes(specId),
+    );
+  });
+
   eleventyConfig.addFilter("topicTags", (tags) => {
     if (!tags) return [];
     const list = Array.isArray(tags) ? tags : [tags];
