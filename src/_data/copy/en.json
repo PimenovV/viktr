@@ -93,7 +93,7 @@
   },
   "tools": {
     "kicker": "Tools",
-    "title": "A CAT tool helps keep terminology consistent across a project.",
+    "title": "CAT tools keep terminology consistent across a project.",
     "intro": "I translate in CAT (computer-assisted translation) tools: Trados Studio by default, and Phrase or memoQ when the client already works in them. The full workflow is described under Process.",
     "tools": [
       {
