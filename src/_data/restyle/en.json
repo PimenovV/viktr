@@ -91,10 +91,10 @@
     "examples_label": "See example →",
     "examples_fallback": "See example →",
     "fields": {
-      "automotive": "Work instructions, quality and safety documents for plant lines.",
-      "agri": "Operator and service manuals for John Deere, Caterpillar, Terex and SANY.",
+      "automotive": "Work instructions, quality and safety documents for plant lines, including Ford, Volvo Trucks, Scania and Rolls-Royce.",
+      "agri": "Operator and service manuals for John Deere and Caterpillar.",
       "machine-tools": "Machine-tool and industrial-equipment documentation, including Makino and Dürr.",
-      "it-software": "UI and documentation for Dell, Cisco and Apple.",
+      "it-software": "UI and documentation for Dell, Cisco, Microsoft, Salesforce and Autodesk.",
       "safety-chemical": "HSE, process-safety and plant-training documents, including chemical-plant instructions.",
       "power": "Power-plant and energy documentation, including a nuclear-industry report."
     }
@@ -117,20 +117,24 @@
     "end_clients": [
       "John Deere",
       "Caterpillar",
-      "Terex",
-      "SANY",
       "Makino",
       "Dürr",
+      "Ford",
+      "Volvo Trucks",
+      "Scania",
+      "Rolls-Royce",
       "Dell",
       "Cisco",
-      "Apple"
+      "Microsoft",
+      "Salesforce",
+      "Autodesk"
     ]
   },
   "about": {
     "title": "About",
     "approved_title": "Mechanical engineer and linguist based in the Czech Republic",
     "paragraphs": [
-      "I have been a freelance technical translator since 2012, based in Pardubice. I hold a master’s in mechanical engineering from Kharkiv Polytechnic Institute (NTU KhPI, 2014); the degree is recognised in the Czech Republic (title Ing.). I know plant documentation from the inside: I have worked at Synthesia a.s. in Pardubice since 2016."
+      "I have been a freelance technical translator since 2012, based in Pardubice, and a registered sole trader in the Czech Republic. I hold a master’s in mechanical engineering from the National Technical University “Kharkiv Polytechnic Institute” (2014); the degree is recognised in the Czech Republic via CTU nostrification (title Ing.). I know plant documentation from the inside: I have worked at Synthesia a.s. in Pardubice since 2016."
     ],
     "timeline": [
       {
@@ -159,7 +163,7 @@
     "languages_label": "Working languages",
     "languages": "English, Czech, Russian, Ukrainian",
     "education_label": "Education",
-    "education": "Master’s in mechanical engineering, Kharkiv Polytechnic Institute (NTU KhPI, 2014); recognised in the Czech Republic (Ing.)"
+    "education": "Master’s in mechanical engineering, National Technical University “Kharkiv Polytechnic Institute” (2014); recognised in the Czech Republic via CTU nostrification (Ing.)"
   },
   "contact": {
     "title": "Contact",

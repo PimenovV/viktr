@@ -3,18 +3,18 @@ const MIN_BAR_PCT = 2;
 const bars = [
   {
     code: "EN→RU",
-    words: 2369400,
+    words: 3000000,
     left: { en: "English", cs: "angličtina", ru: "английский" },
     right: { en: "Russian", cs: "ruština", ru: "русский" },
     label: {
-      en: "~2.4M words",
-      cs: "cca 2,4 mil. slov",
-      ru: "~2,4 млн слов",
+      en: "~3M words",
+      cs: "cca 3 mil. slov",
+      ru: "~3 млн слов",
     },
   },
   {
     code: "CS→UK",
-    words: 364000,
+    words: 360000,
     left: { en: "Czech", cs: "čeština", ru: "чешский" },
     right: { en: "Ukrainian", cs: "ukrajinština", ru: "украинский" },
     label: {
@@ -25,13 +25,13 @@ const bars = [
   },
   {
     code: "EN→UK",
-    words: 321000,
+    words: 300000,
     left: { en: "English", cs: "angličtina", ru: "английский" },
     right: { en: "Ukrainian", cs: "ukrajinština", ru: "украинский" },
     label: {
-      en: "~320k words",
-      cs: "~320 tis. slov",
-      ru: "~320 тыс. слов",
+      en: "~300k words",
+      cs: "~300 tis. slov",
+      ru: "~300 тыс. слов",
     },
   },
   {
@@ -47,7 +47,7 @@ const bars = [
   },
   {
     code: "DE→RU/UK",
-    words: 53000,
+    words: 50000,
     note: {
       en: "(editing)",
       cs: "(redakce)",
@@ -67,25 +67,25 @@ const bars = [
   },
   {
     code: "RU→CS",
-    words: 50000,
+    words: 25000,
     left: { en: "Russian", cs: "ruština", ru: "русский" },
     right: { en: "Czech", cs: "čeština", ru: "чешский" },
     label: {
-      en: "up to ~50k words",
-      cs: "až ~50 tis. slov",
-      ru: "до ~50 тыс. слов",
+      en: "On request",
+      cs: "Na vyžádání",
+      ru: "По запросу",
     },
   },
   {
     code: "EN↔CS",
-    words: 50000,
+    words: 25000,
     arrow: "↔",
     left: { en: "English", cs: "angličtina", ru: "английский" },
     right: { en: "Czech", cs: "čeština", ru: "чешский" },
     label: {
-      en: "up to ~50k words",
-      cs: "až ~50 tis. slov",
-      ru: "до ~50 тыс. слов",
+      en: "On request",
+      cs: "Na vyžádání",
+      ru: "По запросу",
     },
   },
 ];

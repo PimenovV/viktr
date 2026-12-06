@@ -1,0 +1,165 @@
+{
+  "tags": {
+    "manuals": {
+      "en": "Manuals",
+      "cs": "Manuály",
+      "ru": "Руководства"
+    },
+    "sops": {
+      "en": "SOPs",
+      "cs": "SOP",
+      "ru": "SOP"
+    },
+    "safety": {
+      "en": "Safety instructions",
+      "cs": "Bezpečnostní pokyny",
+      "ru": "Инструкции по технике безопасности"
+    },
+    "work-instructions": {
+      "en": "Work instructions",
+      "cs": "Pracovní instrukce",
+      "ru": "Рабочие инструкции"
+    },
+    "quality": {
+      "en": "Quality documents",
+      "cs": "Dokumenty kvality",
+      "ru": "Документы по качеству"
+    },
+    "training": {
+      "en": "Training materials",
+      "cs": "Školicí materiály",
+      "ru": "Учебные материалы"
+    },
+    "operator-manuals": {
+      "en": "Operator manuals",
+      "cs": "Návody k obsluze",
+      "ru": "Руководства оператора"
+    },
+    "service-manuals": {
+      "en": "Service manuals",
+      "cs": "Servisní manuály",
+      "ru": "Сервисные руководства"
+    },
+    "maintenance": {
+      "en": "Maintenance documentation",
+      "cs": "Servisní dokumentace",
+      "ru": "Документация по обслуживанию"
+    },
+    "software-ui": {
+      "en": "UI text",
+      "cs": "Texty uživatelského rozhraní",
+      "ru": "Тексты интерфейса"
+    },
+    "software-docs": {
+      "en": "Software documentation",
+      "cs": "Dokumentace k softwaru",
+      "ru": "Документация к ПО"
+    },
+    "reports": {
+      "en": "Technical reports",
+      "cs": "Technické zprávy",
+      "ru": "Технические отчёты"
+    },
+    "datasheets": {
+      "en": "Datasheets",
+      "cs": "Datové listy",
+      "ru": "Паспорта и технические описания"
+    },
+    "specifications": {
+      "en": "Specifications",
+      "cs": "Specifikace",
+      "ru": "Технические условия"
+    },
+    "regulatory": {
+      "en": "Regulatory documents",
+      "cs": "Předpisy a normy",
+      "ru": "Нормативные документы"
+    }
+  },
+  "items": [
+    {
+      "id": "automotive",
+      "title": {
+        "en": "Automotive and manufacturing",
+        "cs": "Automobilový průmysl a výroba",
+        "ru": "Автомобильная промышленность и производство"
+      },
+      "docTypes": ["work-instructions", "quality", "safety", "sops"],
+      "why": {
+        "en": "Work instructions, quality and safety documents for plant lines, including Ford, Volvo Trucks, Scania and Rolls-Royce.",
+        "cs": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky, včetně Ford, Volvo Trucks, Scania a Rolls-Royce.",
+        "ru": "Рабочие инструкции, документы по качеству и технике безопасности для производственных линий, включая Ford, Volvo Trucks, Scania и Rolls-Royce."
+      }
+    },
+    {
+      "id": "agri",
+      "title": {
+        "en": "Agricultural and construction machinery",
+        "cs": "Zemědělská a stavební technika",
+        "ru": "Сельскохозяйственная и строительная техника"
+      },
+      "docTypes": ["operator-manuals", "service-manuals", "maintenance"],
+      "why": {
+        "en": "Operator and service manuals for John Deere and Caterpillar.",
+        "cs": "Návody k obsluze a servisní manuály pro John Deere a Caterpillar.",
+        "ru": "Руководства оператора и сервисные руководства для John Deere и Caterpillar."
+      }
+    },
+    {
+      "id": "machine-tools",
+      "title": {
+        "en": "Machine tools and industrial equipment",
+        "cs": "Obráběcí stroje a průmyslová zařízení",
+        "ru": "Станки и промышленное оборудование"
+      },
+      "docTypes": ["manuals", "maintenance", "specifications"],
+      "why": {
+        "en": "Machine-tool and industrial-equipment documentation, including Makino and Dürr.",
+        "cs": "Dokumentace k obráběcím strojům a průmyslovým zařízením, včetně Makino a Dürr.",
+        "ru": "Документация по станкам и промышленному оборудованию, в том числе Makino и Dürr."
+      }
+    },
+    {
+      "id": "it-software",
+      "title": {
+        "en": "IT and software localisation",
+        "cs": "IT a lokalizace softwaru",
+        "ru": "IT и локализация ПО"
+      },
+      "docTypes": ["software-ui", "software-docs"],
+      "why": {
+        "en": "UI and documentation for Dell, Cisco, Microsoft, Salesforce and Autodesk.",
+        "cs": "Uživatelské rozhraní a dokumentace pro Dell, Cisco, Microsoft, Salesforce a Autodesk.",
+        "ru": "Интерфейс и документация для Dell, Cisco, Microsoft, Salesforce и Autodesk."
+      }
+    },
+    {
+      "id": "safety-chemical",
+      "title": {
+        "en": "Occupational safety and chemical industry",
+        "cs": "BOZP a chemický průmysl",
+        "ru": "Охрана труда и химическая промышленность"
+      },
+      "docTypes": ["safety", "sops", "training", "regulatory"],
+      "why": {
+        "en": "HSE, process-safety and plant-training documents, including chemical-plant instructions.",
+        "cs": "Dokumenty BOZP, procesní bezpečnosti a školení, včetně provozních předpisů chemického závodu.",
+        "ru": "Документы по охране труда, безопасности процессов и обучению, включая инструкции химического производства."
+      }
+    },
+    {
+      "id": "power",
+      "title": {
+        "en": "Power engineering and energy",
+        "cs": "Energetika",
+        "ru": "Энергетика"
+      },
+      "docTypes": ["manuals", "reports", "datasheets"],
+      "why": {
+        "en": "Power-plant and energy documentation, including a nuclear-industry report.",
+        "cs": "Dokumentace k energetickým zařízením, včetně zprávy z jaderného průmyslu.",
+        "ru": "Документация по энергетике, включая отчёт из ядерной отрасли."
+      }
+    }
+  ]
+}

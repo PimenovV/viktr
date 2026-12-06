@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "id": "forestry-revision",
+      "year": "2026",
+      "industry": {
+        "en": "Agricultural and construction machinery",
+        "cs": "Zemědělská a stavební technika",
+        "ru": "Сельскохозяйственная и строительная техника"
+      },
+      "pair": {
+        "en": "EN → UK",
+        "cs": "EN → UK",
+        "ru": "EN → UK"
+      },
+      "service": {
+        "en": "Revision",
+        "cs": "Revize",
+        "ru": "Редактура"
+      },
+      "title": {
+        "en": "Forestry machine manuals",
+        "cs": "Manuály lesnických strojů",
+        "ru": "Руководства лесных машин"
+      },
+      "description": {
+        "en": "Revision of forestry and wood-processing machine user manuals (three orders).",
+        "cs": "Revize uživatelských manuálů lesnických a dřevozpracujících strojů (tři zakázky).",
+        "ru": "Редактура руководств пользователя лесных и деревообрабатывающих машин (три заказа)."
+      },
+      "volume": {
+        "en": "~22k words",
+        "cs": "~22 tis. slov",
+        "ru": "~22 тыс. слов"
+      },
+      "challenges": [],
+      "client": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "clientAllowed": false,
+      "sample": "",
+      "specializations": ["agri"],
+      "docTypes": ["operator-manuals", "manuals"]
+    },
+    {
+      "id": "plant-instructions",
+      "year": "2022–2026",
+      "industry": {
+        "en": "Automotive and manufacturing",
+        "cs": "Automobilový průmysl a výroba",
+        "ru": "Автомобильная промышленность и производство"
+      },
+      "pair": {
+        "en": "CS → UK",
+        "cs": "CS → UK",
+        "ru": "CS → UK"
+      },
+      "service": {
+        "en": "Translation and post-editing",
+        "cs": "Překlad a post-editing",
+        "ru": "Перевод и постредактирование"
+      },
+      "title": {
+        "en": "Plant work instructions and safety training",
+        "cs": "Pracovní instrukce a školení bezpečnosti ve výrobě",
+        "ru": "Рабочие инструкции и обучение по технике безопасности на производстве"
+      },
+      "description": {
+        "en": "Plant work instructions and safety training for automotive and tyre manufacturing. Translation memory and termbase built for the account.",
+        "cs": "Pracovní instrukce a školení bezpečnosti pro automobilovou a pneumatikářskou výrobu. Pro účet byla vytvořena překladová paměť a terminologická databáze.",
+        "ru": "Рабочие инструкции и обучение по технике безопасности для автомобильного и шинного производства. Для аккаунта собраны память переводов и терминологическая база."
+      },
+      "volume": {
+        "en": "~364k words",
+        "cs": "~364 tis. slov",
+        "ru": "~364 тыс. слов"
+      },
+      "challenges": [],
+      "client": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "clientAllowed": false,
+      "sample": "",
+      "specializations": ["automotive", "safety-chemical"],
+      "docTypes": ["work-instructions", "safety", "training"]
+    },
+    {
+      "id": "nuclear-waste-report",
+      "year": "2020",
+      "industry": {
+        "en": "Power engineering and energy",
+        "cs": "Energetika",
+        "ru": "Энергетика"
+      },
+      "pair": {
+        "en": "RU → CS",
+        "cs": "RU → CS",
+        "ru": "RU → CS"
+      },
+      "service": {
+        "en": "Translation",
+        "cs": "Překlad",
+        "ru": "Перевод"
+      },
+      "title": {
+        "en": "Liquid radioactive waste research stage report",
+        "cs": "Etapová zpráva výzkumu kapalného radioaktivního odpadu",
+        "ru": "Этапный отчёт исследования жидких радиоактивных отходов"
+      },
+      "description": {
+        "en": "Stage report of a research study on liquid radioactive waste from nuclear plants.",
+        "cs": "Etapová zpráva výzkumné studie o kapalném radioaktivním odpadu z jaderných elektráren.",
+        "ru": "Этапный отчёт исследовательской работы по жидким радиоактивным отходам атомных станций."
+      },
+      "volume": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "challenges": [],
+      "client": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "clientAllowed": false,
+      "sample": "",
+      "specializations": ["power"],
+      "docTypes": ["reports"]
+    },
+    {
+      "id": "chemical-plant-hse",
+      "year": "2018–2019",
+      "industry": {
+        "en": "Occupational safety and chemical industry",
+        "cs": "BOZP a chemický průmysl",
+        "ru": "Охрана труда и химическая промышленность"
+      },
+      "pair": {
+        "en": "CS → UK",
+        "cs": "CS → UK",
+        "ru": "CS → UK"
+      },
+      "service": {
+        "en": "Translation",
+        "cs": "Překlad",
+        "ru": "Перевод"
+      },
+      "title": {
+        "en": "Chemical plant HSE and compliance documentation",
+        "cs": "Dokumentace BOZP a compliance chemického závodu",
+        "ru": "Документация по охране труда и соответствию химического завода"
+      },
+      "description": {
+        "en": "HSE and compliance documentation for a chemical plant.",
+        "cs": "Dokumentace BOZP a compliance chemického závodu.",
+        "ru": "Документация по охране труда и соответствию требований для химического завода."
+      },
+      "volume": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "challenges": [],
+      "client": {
+        "en": "End client: Synthesia a.s.",
+        "cs": "Koncový klient: Synthesia a.s.",
+        "ru": "Конечный заказчик: Synthesia a.s."
+      },
+      "clientAllowed": true,
+      "sample": "",
+      "specializations": ["safety-chemical"],
+      "docTypes": ["safety", "regulatory", "training"]
+    },
+    {
+      "id": "machine-agri-docs",
+      "year": "2018–2021",
+      "industry": {
+        "en": "Machine tools and agricultural machinery",
+        "cs": "Obráběcí stroje a zemědělská technika",
+        "ru": "Станки и сельхозтехника"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "service": {
+        "en": "Editing",
+        "cs": "Redakce",
+        "ru": "Редактирование"
+      },
+      "title": {
+        "en": "Machine-tool and agricultural machinery documentation",
+        "cs": "Dokumentace obráběcích strojů a zemědělské techniky",
+        "ru": "Документация станков и сельхозтехники"
+      },
+      "description": {
+        "en": "Machine-tool and agricultural machinery documentation in memoQ and Trados, including Makino, Dürr and John Deere.",
+        "cs": "Dokumentace obráběcích strojů a zemědělské techniky v memoQ a Trados, včetně Makino, Dürr a John Deere.",
+        "ru": "Документация станков и сельхозтехники в memoQ и Trados, в том числе Makino, Dürr и John Deere."
+      },
+      "volume": {
+        "en": "~470k words edited (John Deere)",
+        "cs": "~470 tis. slov redakce (John Deere)",
+        "ru": "~470 тыс. слов правки (John Deere)"
+      },
+      "challenges": [],
+      "client": {
+        "en": "End clients: Makino, Dürr, John Deere",
+        "cs": "Koncoví klienti: Makino, Dürr, John Deere",
+        "ru": "Конечные заказчики: Makino, Dürr, John Deere"
+      },
+      "clientAllowed": true,
+      "sample": "",
+      "specializations": ["machine-tools", "agri"],
+      "docTypes": ["manuals", "maintenance"]
+    }
+  ]
+}

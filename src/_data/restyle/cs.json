@@ -91,10 +91,10 @@
     "examples_label": "Ukázka →",
     "examples_fallback": "Ukázka →",
     "fields": {
-      "automotive": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky.",
-      "agri": "Návody k obsluze a servisní manuály pro John Deere, Caterpillar, Terex a SANY.",
+      "automotive": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky, včetně Ford, Volvo Trucks, Scania a Rolls-Royce.",
+      "agri": "Návody k obsluze a servisní manuály pro John Deere a Caterpillar.",
       "machine-tools": "Dokumentace k obráběcím strojům a průmyslovým zařízením, včetně Makino a Dürr.",
-      "it-software": "Uživatelské rozhraní a dokumentace pro Dell, Cisco a Apple.",
+      "it-software": "Uživatelské rozhraní a dokumentace pro Dell, Cisco, Microsoft, Salesforce a Autodesk.",
       "safety-chemical": "Dokumenty BOZP, procesní bezpečnosti a školení, včetně provozních předpisů chemického závodu.",
       "power": "Dokumentace k energetickým zařízením, včetně zprávy z jaderného průmyslu."
     }
@@ -117,20 +117,24 @@
     "end_clients": [
       "John Deere",
       "Caterpillar",
-      "Terex",
-      "SANY",
       "Makino",
       "Dürr",
+      "Ford",
+      "Volvo Trucks",
+      "Scania",
+      "Rolls-Royce",
       "Dell",
       "Cisco",
-      "Apple"
+      "Microsoft",
+      "Salesforce",
+      "Autodesk"
     ]
   },
   "about": {
     "title": "O mně",
     "approved_title": "Strojní inženýr a lingvista působící v České republice",
     "paragraphs": [
-      "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Magisterské studium strojního inženýrství jsem dokončil v roce 2014 na Charkovském polytechnickém institutu (NTU KhPI); titul je v České republice uznaný (Ing.). Provozní dokumentaci znám zevnitř: od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích."
+      "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích a jsem živnostník registrovaný v České republice. Magisterské studium strojního inženýrství jsem dokončil v roce 2014 na Národní technické univerzitě „Charkovský polytechnický institut“; titul je v České republice uznaný nostrifikací na ČVUT (Ing.). Provozní dokumentaci znám zevnitř: od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích."
     ],
     "timeline": [
       {
@@ -159,7 +163,7 @@
     "languages_label": "Pracovní jazyky",
     "languages": "angličtina, čeština, ruština, ukrajinština",
     "education_label": "Vzdělání",
-    "education": "Magisterské studium strojního inženýrství, Charkovský polytechnický institut (NTU KhPI, 2014); v České republice uznáno (Ing.)"
+    "education": "Magisterské studium strojního inženýrství, Národní technická univerzita „Charkovský polytechnický institut“ (2014); v České republice uznáno nostrifikací na ČVUT (Ing.)"
   },
   "contact": {
     "title": "Kontakt",
