@@ -875,7 +875,15 @@ async function testToolsChips(browser) {
     await page.goto(`${BASE}/${lang}/`, { waitUntil: "networkidle" });
     const picker = page.locator("[data-tool-picker]");
     await picker.scrollIntoViewIfNeeded();
+    const heading = ((await page.locator("#tools-title").textContent()) || "").replace(/\s+/g, " ").trim();
     assert((await page.locator("#tools-title [data-term-trigger]").count()) === 0, `${lang} Tools heading has no CAT popover`);
+    if (lang === "en") {
+      assert(heading.startsWith("CAT tools"), `${lang} Tools heading keeps CAT tools as plain text (got ${heading})`);
+    } else if (lang === "cs") {
+      assert(heading.startsWith("CAT nástroje"), `${lang} Tools heading keeps CAT nástroje as plain text (got ${heading})`);
+    } else {
+      assert(heading.startsWith("CAT-системы"), `${lang} Tools heading keeps CAT-системы as plain text (got ${heading})`);
+    }
     assert((await page.locator("[data-tool-badge]").count()) === 3, `${lang} has three tool badges`);
     assert((await page.locator(".tool-list .badge").count()) === 0, `${lang} tools have no preferred badge`);
     assert((await picker.textContent()).includes("Trados Studio"), `${lang} keeps Trados Studio`);
@@ -945,11 +953,23 @@ async function testToolsChips(browser) {
     await page.keyboard.press("Enter");
     const enter = await page.evaluate(() => document.querySelector('[data-tool-item="phrase"]')?.classList.contains("is-on"));
     assert(enter, `${lang} Enter selects Phrase`);
+    await page.keyboard.press(" ");
+    const space = await page.evaluate(() => {
+      const def = document.querySelector("[data-tool-default]");
+      return {
+        defaultOn: def ? def.classList.contains("is-on") : false,
+        pressed: document.querySelector('[data-tool-badge="phrase"]')?.getAttribute("aria-pressed"),
+      };
+    });
+    assert(space.defaultOn && space.pressed === "false", `${lang} Space on the active badge restores the default paragraph`);
     await page.keyboard.press("ArrowRight");
-    const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-tool-badge"));
-    assert(focused === "memoq", `${lang} arrow keys move between tool badges (got ${focused})`);
-    const stillPhrase = await page.evaluate(() => document.querySelector('[data-tool-item="phrase"]')?.classList.contains("is-on"));
-    assert(stillPhrase, `${lang} arrow keys do not switch details without Enter`);
+    const afterArrow = await page.evaluate(() => ({
+      focused: document.activeElement?.getAttribute("data-tool-badge"),
+      memoqOn: document.querySelector('[data-tool-item="memoq"]')?.classList.contains("is-on"),
+      pressed: document.querySelector('[data-tool-badge="memoq"]')?.getAttribute("aria-pressed"),
+    }));
+    assert(afterArrow.focused === "memoq", `${lang} arrow keys move between tool badges (got ${afterArrow.focused})`);
+    assert(afterArrow.memoqOn && afterArrow.pressed === "true", `${lang} arrow keys select the focused tool badge`);
     await context.close();
   }
 

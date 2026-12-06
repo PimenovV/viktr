@@ -93,13 +93,13 @@
   },
   "tools": {
     "kicker": "Nástroje",
-    "title": "CAT nástroj pomáhá udržet jednotnou terminologii v celém projektu.",
+    "title": "CAT nástroje drží terminologii jednotnou v celém projektu.",
     "intro": "Překládám v CAT nástrojích (computer-assisted translation). Hlavním nástrojem je Trados Studio, dále Phrase a memoQ, pokud v nich už klient pracuje. Celý postup najdete v části Postup.",
     "tools": [
       {
         "id": "trados",
         "name": "Trados Studio",
-        "body": "Můj hlavní CAT nástroj. Pracuji s vašimi balíčky SDLPPX, překladovými pamětmi (SDLTM) a terminologickými databázemi (SDLTB) a vracím hotový zpětný balíček k importu, nebo bilingální soubory SDLXLIFF."
+        "body": "Můj hlavní CAT nástroj. Pracuji s vašimi balíčky SDLPPX, překladovými pamětmi (SDLTM) a terminologickými databázemi (SDLTB) a vracím hotový zpětný balíček k importu nebo bilingvní soubory SDLXLIFF."
       },
       {
         "id": "phrase",

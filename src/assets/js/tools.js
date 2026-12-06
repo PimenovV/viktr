@@ -51,6 +51,8 @@
     }
     event.preventDefault();
     badges[next].focus();
+    pinned = badges[next].getAttribute("data-tool-badge") || "";
+    show(pinned);
   });
 
   show("");
