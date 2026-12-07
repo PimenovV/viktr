@@ -251,15 +251,13 @@
                   <p>{{ t.specializations.fields[item.id] }}</p>
                   <p class="typical-label">{{ t.specializations.typical_docs }}</p>
                   <p class="doc-types">{% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
-                  {% if t.sample and t.sample.field == item.id and t.sample.example_work %}
-                    <p class="field-link"><a href="#work-{{ t.sample.example_work }}">{{ t.specializations.see_example }}</a></p>
-                  {% elif related.length %}
+                  {% if related.length %}
                     <p class="field-link"><a href="#work-{{ related[0].id }}">{{ t.specializations.see_example }}</a></p>
                   {% else %}
                     <p class="field-link"><a href="#work">{{ t.specializations.see_example }}</a></p>
                   {% endif %}
-                  {% if t.sample and t.sample.field == item.id %}
-                    <p class="field-link"><a href="#{{ t.sample.id or 'sample-oscat' }}">{{ t.sample.see_sample }}</a></p>
+                  {% if t.sample and t.sample.field == item.id and t.sample.id and t.sample.see_sample and t.sample.title and t.sample.en and t.sample.ru %}
+                    <p class="field-link"><a href="#{{ t.sample.id }}">{{ t.sample.see_sample }}</a></p>
                   {% endif %}
                 </li>
               {% endfor %}
