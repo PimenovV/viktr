@@ -29,6 +29,7 @@
     if (!id) {
       return;
     }
+    ensureWorkVisible(id);
     const el = document.getElementById(id);
     if (el && el.tagName === "DETAILS") {
       closeOtherWork(el);
@@ -62,45 +63,110 @@
   });
 
   workRows().forEach(syncWorkAria);
-  fromHash();
-  window.addEventListener("hashchange", fromHash);
 
-  function bindWorkFilters() {
+  let refreshWorkPanel = () => {};
+
+  function ensureWorkVisible(id) {
+    if (!id) {
+      return;
+    }
+    const panel = document.querySelector("[data-work-panel]");
+    const row = document.getElementById(id);
+    if (!panel || !row || !row.classList.contains("work-row")) {
+      return;
+    }
+    panel.removeAttribute("data-work-collapsed");
+    panel.querySelectorAll("[data-work-filter]").forEach((select) => {
+      if (select instanceof HTMLSelectElement) {
+        select.value = "";
+      }
+    });
+    refreshWorkPanel();
+    row.hidden = false;
+  }
+
+  function bindWorkPanel() {
+    const panel = document.querySelector("[data-work-panel]");
     const root = document.querySelector("[data-work-filters]");
     const table = document.querySelector("[data-work-table]");
-    if (!root || !table) {
+    if (!panel || !root || !table) {
       return;
     }
     const fieldSelect = root.querySelector('[data-work-filter="field"]');
     const pairSelect = root.querySelector('[data-work-filter="pair"]');
     const empty = table.querySelector("[data-work-empty]");
+    const moreBtn = panel.querySelector("[data-work-more]");
+    const limit = Number.parseInt(panel.getAttribute("data-work-limit") || "6", 10) || 6;
+
+    const labelFor = (template, count) =>
+      String(template || "").replace(/%n/g, String(count));
+
     const apply = () => {
       const field = fieldSelect ? fieldSelect.value : "";
       const pair = pairSelect ? pairSelect.value : "";
-      let visible = 0;
+      const collapsed = panel.hasAttribute("data-work-collapsed");
+      const matched = [];
       workRows().forEach((row) => {
         const matchField = !field || row.getAttribute("data-work-field") === field;
         const matchPair = !pair || row.getAttribute("data-work-pair") === pair;
-        const show = matchField && matchPair;
-        row.hidden = !show;
-        if (!show && row.open) {
+        const match = matchField && matchPair;
+        if (!match && row.open) {
           row.open = false;
           syncWorkAria(row);
         }
-        if (show) {
-          visible += 1;
+        if (match) {
+          matched.push(row);
+        } else {
+          row.hidden = true;
+        }
+      });
+      matched.forEach((row, index) => {
+        const hideByLimit = collapsed && index >= limit;
+        row.hidden = hideByLimit;
+        if (hideByLimit && row.open) {
+          row.open = false;
+          syncWorkAria(row);
         }
       });
       if (empty) {
-        empty.hidden = visible > 0;
+        empty.hidden = matched.length > 0;
+      }
+      if (moreBtn) {
+        const overflow = matched.length > limit;
+        moreBtn.hidden = !overflow;
+        if (overflow) {
+          moreBtn.textContent = collapsed
+            ? labelFor(moreBtn.getAttribute("data-label-more"), matched.length)
+            : moreBtn.getAttribute("data-label-less") || "";
+        }
       }
     };
-    fieldSelect?.addEventListener("change", apply);
-    pairSelect?.addEventListener("change", apply);
+
+    refreshWorkPanel = apply;
+
+    moreBtn?.addEventListener("click", () => {
+      if (panel.hasAttribute("data-work-collapsed")) {
+        panel.removeAttribute("data-work-collapsed");
+      } else {
+        panel.setAttribute("data-work-collapsed", "");
+      }
+      apply();
+    });
+
+    fieldSelect?.addEventListener("change", () => {
+      panel.setAttribute("data-work-collapsed", "");
+      apply();
+    });
+    pairSelect?.addEventListener("change", () => {
+      panel.setAttribute("data-work-collapsed", "");
+      apply();
+    });
     apply();
   }
 
-  bindWorkFilters();
+  bindWorkPanel();
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 
   const units = () => [...document.querySelectorAll("[data-snap-section]")];
 

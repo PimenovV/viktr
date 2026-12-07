@@ -114,14 +114,8 @@
     "software_label": "ПО / тип файла",
     "challenges_label": "Ключевые сложности",
     "client_label": "Клиент",
-    "client_nda": "Клиент по NDA",
-    "client_under_nda": "по NDA",
-    "samples_label": "Образцы",
-    "sample_back": "Назад к примерам работ",
-    "sample_excerpt_note": "фрагмент",
-    "sample_table_label": "Двуязычный образец",
-    "sample_source_label": "Чешский (оригинал)",
-    "sample_target_label": "Украинский (перевод)",
+    "client_nda": "Клиент под NDA",
+    "client_under_nda": "Клиент под NDA",
     "filter_all_fields": "Все области",
     "filter_all_pairs": "Все пары",
     "filter_field_label": "Фильтр по области",
@@ -144,7 +138,9 @@
       "Autodesk",
       "Continental",
       "Synthesia a.s."
-    ]
+    ],
+    "show_all": "Показать все %n примеров",
+    "show_less": "Показать меньше примеров"
   },
   "about": {
     "title": "О себе",
@@ -163,15 +159,15 @@
       },
       {
         "when": "2016",
-        "what": "Химик, Synthesia a.s., Пардубице"
+        "what": "Оператор химического производства, Synthesia a.s., Пардубице"
       },
       {
         "when": "2019",
-        "what": "Техник, Synthesia a.s."
+        "what": "Мастер смены, Synthesia a.s."
       },
       {
         "when": "2023 — н. в.",
-        "what": "Инженер энергоблока, Synthesia a.s."
+        "what": "Технолог, Synthesia a.s."
       }
     ],
     "tools_title": "Инструменты",

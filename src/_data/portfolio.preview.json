@@ -36,14 +36,14 @@
         "ru": "~22 тыс. слов"
       },
       "software": {
-        "en": "memoQ (mqdf projects, statistics); source/target DOCX, including image-rich files and a separate picture-text sheet; PDF page excerpt.",
-        "cs": "memoQ (projekty mqdf, statistiky); zdrojové/cílové DOCX včetně souborů s obrázky a samostatného listu s textem v obrázcích; výřez PDF.",
-        "ru": "memoQ (проекты mqdf, статистика); исходные/целевые DOCX, в том числе файлы с изображениями и отдельный лист с текстом на картинках; выдержка PDF."
+        "en": "memoQ, Word files, reference PDF.",
+        "cs": "memoQ, soubory Word, kontrolní PDF.",
+        "ru": "memoQ, файлы Word, контрольный PDF."
       },
       "keyChallenges": {
-        "en": "Revision of TM- and MT-pretranslated text (in one 2026 job: 33% TM, 45% MT, 51% locked segments, 200 tags, 21% repetitions); heavy image-rich DOCX; text inside pictures handled separately.",
-        "cs": "Revize textu předvyplněného z TM a MT (v jedné zakázce 2026: 33 % TM, 45 % MT, 51 % uzamčených segmentů, 200 tagů, 21 % repetic); velmi těžké DOCX s obrázky; text v obrázcích zvlášť.",
-        "ru": "Редактура текста, заранее заполненного из TM и MT (в одном заказе 2026: 33 % TM, 45 % MT, 51 % заблокированных сегментов, 200 тегов, 21 % повторов); тяжёлые DOCX с изображениями; текст на картинках отдельно."
+        "en": "Revision of text pre-translated from translation memory and machine translation. Large Word files with illustrations; captions on drawings were translated in a separate table.",
+        "cs": "Revize textu předem přeloženého z překladové paměti a strojového překladu. Velké soubory Word s ilustracemi; popisky na obrázcích byly přeloženy v samostatné tabulce.",
+        "ru": "Правка текста, заранее переведённого с помощью памяти переводов и машинного перевода. Большие файлы Word с иллюстрациями; подписи на рисунках переведены отдельной таблицей."
       },
       "client": {
         "en": "",
@@ -52,7 +52,6 @@
       },
       "clientAllowed": false,
       "clientNda": true,
-      "samples": [],
       "specializations": [
         "agri"
       ],
@@ -87,9 +86,9 @@
         "ru": "Рабочие инструкции и обучение по технике безопасности на производстве"
       },
       "description": {
-        "en": "Plant work instructions and safety training for automotive and tyre manufacturing, including Continental. Translation memory and termbase built for the account.",
-        "cs": "Pracovní instrukce a školení bezpečnosti pro automobilovou a pneumatikářskou výrobu, včetně Continental. Pro účet byla vytvořena překladová paměť a terminologická databáze.",
-        "ru": "Рабочие инструкции и обучение по технике безопасности для автомобильного и шинного производства, включая Continental. Для аккаунта собраны память переводов и терминологическая база."
+        "en": "Plant work instructions and safety training for automotive and tyre manufacturing, including Continental.",
+        "cs": "Pracovní instrukce a školení bezpečnosti pro automobilovou a pneumatikářskou výrobu, včetně Continental.",
+        "ru": "Рабочие инструкции и обучение по технике безопасности для автомобильного и шинного производства, включая Continental."
       },
       "volume": {
         "en": "~364k words",
@@ -97,14 +96,14 @@
         "ru": "~364 тыс. слов"
       },
       "software": {
-        "en": "Phrase/Memsource mxliff (to Oct 2024), then Trados packages/sdlxliff; XLSX source forms; dedicated Continental CS–UK TM.",
-        "cs": "Phrase/Memsource mxliff (do října 2024), poté balíčky Trados/sdlxliff; zdrojové formuláře XLSX; dedikovaná TM Continental CS–UK.",
-        "ru": "Phrase/Memsource mxliff (до октября 2024), затем пакеты Trados/sdlxliff; исходные формы XLSX; отдельная TM Continental CS–UK."
+        "en": "Phrase, later Trados packages; Excel source forms.",
+        "cs": "Phrase, později balíčky Trados; zdrojové formuláře Excel.",
+        "ru": "Phrase, затем пакеты Trados; исходные формы Excel."
       },
       "keyChallenges": {
-        "en": "Short, repeated, tag-heavy XLSX work-instruction segments; terminology consistency across four-plus years via a built-up TM; frequent small jobs and post-editing of pre-translated segments from 2025.",
-        "cs": "Krátké, opakované a tagově husté segmenty v XLSX pracovních instrukcích; terminologická konzistence přes více než čtyři roky díky budované TM; časté malé zakázky a post-editing předpřeložených segmentů od roku 2025.",
-        "ru": "Короткие, повторяющиеся и насыщенные тегами сегменты XLSX рабочих инструкций; терминологическая согласованность более четырёх лет за счёт накопленной TM; частые небольшие заказы и постредактирование предварительно переведённых сегментов с 2025 года."
+        "en": "Short, repeated work-instruction lines in Excel that needed consistent wording over several years. From 2025 the jobs often included post-editing of pre-translated text.",
+        "cs": "Krátké, opakované řádky pracovních instrukcí v Excelu, které vyžadovaly konzistentní znění napříč lety. Od roku 2025 zakázky často zahrnovaly post-editing předpřeloženého textu.",
+        "ru": "Короткие повторяющиеся строки рабочих инструкций в Excel, которые нужно было держать согласованными несколько лет. С 2025 года заказы часто включали постредактирование предварительно переведённого текста."
       },
       "client": {
         "en": "Continental",
@@ -112,7 +111,6 @@
         "ru": "Continental"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "automotive",
         "safety-chemical"
@@ -159,14 +157,14 @@
         "ru": "~37 тыс. слов"
       },
       "software": {
-        "en": "Trados Studio (sdlppx/sdlrpx packages, Analyze and Verify reports); XML topics with TM pre-translation.",
-        "cs": "Trados Studio (balíčky sdlppx/sdlrpx, reporty Analyze a Verify); XML topic soubory s předpřekladem z TM.",
-        "ru": "Trados Studio (пакеты sdlppx/sdlrpx, отчёты Analyze и Verify); XML-топики с предпереводом из TM."
+        "en": "Trados Studio packages; XML topics.",
+        "cs": "Balíčky Trados Studio; XML topic soubory.",
+        "ru": "Пакеты Trados Studio; XML-топики."
       },
       "keyChallenges": {
-        "en": "In later runs almost all text was pre-translated (editing only); tag- and placeable-dense XML topics; frequent Verify-report passes.",
-        "cs": "V pozdějších bězích byl téměř veškerý text předpřeložený (pouze redakce); XML topic soubory husté na tagy a placeables; časté průchody Verify.",
-        "ru": "В более поздних прогонах почти весь текст был предварительно переведён (только редактура); XML-топики с высокой плотностью тегов и placeable; частые проверки Verify."
+        "en": "Later jobs were almost entirely editing of text already filled from the translation memory. The XML topics carried many tags and placeholders that needed careful checking.",
+        "cs": "Pozdější zakázky byly téměř jen redakcí textu už vyplněného z překladové paměti. XML topic soubory nesly mnoho tagů a placeholderů, které bylo třeba pečlivě zkontrolovat.",
+        "ru": "Более поздние заказы почти целиком сводились к правке текста, уже заполненного из памяти переводов. В XML-топиках было много тегов и плейсхолдеров, которые нужно было аккуратно проверить."
       },
       "client": {
         "en": "",
@@ -174,7 +172,6 @@
         "ru": ""
       },
       "clientAllowed": false,
-      "samples": [],
       "specializations": [
         "automotive"
       ],
@@ -219,14 +216,14 @@
         "ru": "~22 тыс. слов"
       },
       "software": {
-        "en": "Phrase/Memsource mxliff; XLSM/XLSX source with macros; DOC.",
-        "cs": "Phrase/Memsource mxliff; zdroj XLSM/XLSX s makry; DOC.",
-        "ru": "Phrase/Memsource mxliff; исходники XLSM/XLSX с макросами; DOC."
+        "en": "Phrase; Excel workbooks; Word files.",
+        "cs": "Phrase; sešity Excel; soubory Word.",
+        "ru": "Phrase; книги Excel; файлы Word."
       },
       "keyChallenges": {
-        "en": "Large Excel risk register with repeated hazard phrases; PPE and chemical-safety terminology.",
-        "cs": "Velký Excel registr rizik s opakovanými frázemi nebezpečí; terminologie OOPP a chemické bezpečnosti.",
-        "ru": "Крупный Excel-реестр рисков с повторяющимися формулировками опасностей; терминология СИЗ и химической безопасности."
+        "en": "A large Excel risk register with the same hazard wording repeated many times. PPE and chemical-safety terms had to stay consistent throughout.",
+        "cs": "Velký Excel registr rizik se stejnými formulacemi nebezpečí opakovanými na mnoha místech. Terminologie OOPP a chemické bezpečnosti musela zůstat konzistentní.",
+        "ru": "Крупный Excel-реестр рисков с одними и теми же формулировками опасностей, повторяющимися во многих местах. Термины СИЗ и химической безопасности нужно было держать согласованными."
       },
       "client": {
         "en": "",
@@ -234,7 +231,6 @@
         "ru": ""
       },
       "clientAllowed": false,
-      "samples": [],
       "specializations": [
         "safety-chemical",
         "automotive"
@@ -262,7 +258,7 @@
       "pairKey": "cs-uk",
       "service": {
         "en": "Translation",
-        "cs": "Překлад",
+        "cs": "Překlad",
         "ru": "Перевод"
       },
       "title": {
@@ -281,14 +277,14 @@
         "ru": "~1,7 тыс. слов"
       },
       "software": {
-        "en": "Trados sdlxliff; DOCX source; Ukrainian DSTU / EN standards as reference.",
-        "cs": "Trados sdlxliff; zdroj DOCX; ukrajinské normy DSTU / EN jako reference.",
-        "ru": "Trados sdlxliff; исходник DOCX; украинские стандарты DSTU / EN как справочники."
+        "en": "Trados Studio; Word source; Ukrainian DSTU and EN standards as reference.",
+        "cs": "Trados Studio; zdroj Word; ukrajinské normy DSTU a EN jako reference.",
+        "ru": "Trados Studio; исходник Word; украинские стандарты DSTU и EN как справочники."
       },
       "keyChallenges": {
-        "en": "Aligning Czech technical conditions with official Ukrainian DSTU terminology (reference standards supplied).",
-        "cs": "Sladění českých technických podmínek s oficiální terminologií ukrajinských norem DSTU (dodané referenční normy).",
-        "ru": "Согласование чешских технических условий с официальной терминологией украинских стандартов DSTU (предоставленные справочные нормы)."
+        "en": "Czech technical conditions had to be aligned with the official wording of the Ukrainian DSTU standards supplied as reference.",
+        "cs": "České technické podmínky bylo třeba sladit s oficiálním zněním dodaných ukrajinských norem DSTU.",
+        "ru": "Чешские технические условия нужно было согласовать с официальными формулировками предоставленных украинских стандартов DSTU."
       },
       "client": {
         "en": "",
@@ -296,7 +292,6 @@
         "ru": ""
       },
       "clientAllowed": false,
-      "samples": [],
       "specializations": [
         "safety-chemical"
       ],
@@ -331,9 +326,9 @@
         "ru": "Документация техники Caterpillar"
       },
       "description": {
-        "en": "Localisation QA (2013–2015) and later translation / MT post-editing of earth-moving and mining equipment documentation.",
-        "cs": "Lokalizační QA (2013–2015) a později překlad / MT post-editing dokumentace zemních a důlních strojů.",
-        "ru": "Локализационный QA (2013–2015) и позднее перевод / MT-постредактирование документации землеройной и горной техники."
+        "en": "Localisation QA and later translation and machine-translation post-editing of earth-moving and mining equipment documentation.",
+        "cs": "Lokalizační QA a později překlad a post-editing strojového překladu dokumentace zemních a důlních strojů.",
+        "ru": "Локализационный QA, а затем перевод и постредактирование машинного перевода документации землеройной и горной техники."
       },
       "volume": {
         "en": "~107k words",
@@ -341,14 +336,14 @@
         "ru": "~107 тыс. слов"
       },
       "software": {
-        "en": "XLZ packages (IDML/CSV exchange), IDML layout text, CSV item-data lists; client RU master glossary and style guide for MTPE.",
-        "cs": "Balíčky XLZ (výměna IDML/CSV), text v IDML, CSV seznamy položek; klientský ruský master glossary a style guide pro MTPE.",
-        "ru": "Пакеты XLZ (обмен IDML/CSV), текст в IDML, CSV-списки позиций; клиентский русский master glossary и style guide для MTPE."
+        "en": "InDesign packages, layout text and item lists; client Russian glossary and style guide.",
+        "cs": "Balíčky InDesign, text sazby a seznamy položek; klientský ruský glosář a style guide.",
+        "ru": "Пакеты InDesign, текст вёрстки и списки позиций; клиентский русский глоссарий и руководство по стилю."
       },
       "keyChallenges": {
-        "en": "MTPE under client-specific instructions with a master glossary and style guide; IDML layout text; mix of installation manuals and string translation.",
-        "cs": "MTPE podle klientských instrukcí s master glossary a style guide; text v IDML sazbě; mix instalačních manuálů a překladu řetězců.",
-        "ru": "MTPE по клиентским инструкциям с master glossary и style guide; текст в вёрстке IDML; сочетание руководств по установке и перевода строк."
+        "en": "Post-editing followed the client’s glossary and style guide. The work mixed installation manuals with short string lists embedded in layout files.",
+        "cs": "Post-editing se řídil klientským glosářem a style guide. Práce mísila instalační manuály s krátkými seznamy řetězců v souborech sazby.",
+        "ru": "Постредактирование шло по клиентскому глоссарию и руководству по стилю. В работе сочетались руководства по установке и короткие списки строк в файлах вёрстки."
       },
       "client": {
         "en": "Caterpillar",
@@ -356,7 +351,6 @@
         "ru": "Caterpillar"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "agri"
       ],
@@ -392,24 +386,24 @@
         "ru": "Документация ИТ-оборудования Dell"
       },
       "description": {
-        "en": "Weekly-batch IT hardware documentation, including a large share of MT post-editing.",
-        "cs": "Dokumentace IT hardwaru v týdenních dávkách, včetně velkého podílu MT post-editingu.",
-        "ru": "Документация ИТ-оборудования недельными партиями, включая большую долю MT-постредактирования."
+        "en": "Weekly-batch IT hardware documentation, including a large share of machine-translation post-editing.",
+        "cs": "Dokumentace IT hardwaru v týdenních dávkách, včetně velkého podílu post-editingu strojového překladu.",
+        "ru": "Документация ИТ-оборудования недельными партиями, включая большую долю постредактирования машинного перевода."
       },
       "volume": {
-        "en": "~547k words (incl. ~317k MTPE)",
-        "cs": "~547 tis. slov (vč. ~317 tis. MTPE)",
-        "ru": "~547 тыс. слов (вкл. ~317 тыс. MTPE)"
+        "en": "~547k words",
+        "cs": "~547 tis. slov",
+        "ru": "~547 тыс. слов"
       },
       "software": {
-        "en": "Trados Studio (sdlproj, sdlxliff, TM); MultiTerm; Dell language toolbox with custom QA rules (.rul) and do-not-translate list.",
-        "cs": "Trados Studio (sdlproj, sdlxliff, TM); MultiTerm; Dell language toolbox s vlastními QA pravidly (.rul) a seznamem DNT.",
-        "ru": "Trados Studio (sdlproj, sdlxliff, TM); MultiTerm; Dell language toolbox с собственными правилами QA (.rul) и списком DNT."
+        "en": "Trados Studio, MultiTerm, Dell language toolbox.",
+        "cs": "Trados Studio, MultiTerm, Dell language toolbox.",
+        "ru": "Trados Studio, MultiTerm, Dell language toolbox."
       },
       "keyChallenges": {
-        "en": "MT post-editing at scale; heavily TM-leveraged files; custom term/punctuation QA rules; UI text with many placeables.",
-        "cs": "MT post-editing ve velkém objemu; silně TM-využité soubory; vlastní QA pravidla pro termíny a interpunkci; UI text s mnoha placeables.",
-        "ru": "MT-постредактирование на большом объёме; файлы с высокой долей совпадений TM; собственные правила QA по терминам и пунктуации; UI-текст с множеством placeable."
+        "en": "Large batches of machine-translation post-editing under Dell’s own QA rules. Interface text with many placeholders needed careful checking.",
+        "cs": "Velké dávky post-editingu strojového překladu podle vlastních QA pravidel Dell. Text rozhraní s mnoha placeholdery vyžadoval pečlivou kontrolu.",
+        "ru": "Крупные партии постредактирования машинного перевода по собственным правилам QA Dell. Текст интерфейса с множеством плейсхолдеров нужно было аккуратно проверять."
       },
       "client": {
         "en": "Dell",
@@ -417,7 +411,6 @@
         "ru": "Dell"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "it-software"
       ],
@@ -453,24 +446,24 @@
         "ru": "LQA-проверки Autodesk"
       },
       "description": {
-        "en": "Linguistic quality assessment / LQS review tasks for Autodesk products.",
-        "cs": "Úlohy linguistic quality assessment / LQS pro produkty Autodesk.",
-        "ru": "Задачи linguistic quality assessment / LQS по продуктам Autodesk."
+        "en": "Linguistic quality assessment reviews for Autodesk products.",
+        "cs": "Jazykové QA kontroly produktů Autodesk.",
+        "ru": "Лингвистические QA-проверки продуктов Autodesk."
       },
       "volume": {
-        "en": "100+ LQA task rows",
-        "cs": "100+ řádků LQA úloh",
-        "ru": "100+ строк задач LQA"
+        "en": "Ongoing LQA tasks",
+        "cs": "Průběžné LQA úlohy",
+        "ru": "Регулярные задачи LQA"
       },
       "software": {
-        "en": "LQA/LQS review workflow (tooling not further evidenced in project files).",
-        "cs": "Workflow LQA/LQS (další nástroje v projektových souborech nejsou doloženy).",
-        "ru": "Процесс LQA/LQS (дополнительные инструменты в проектных файлах не подтверждены)."
+        "en": "Client LQA review workflow.",
+        "cs": "Klientský LQA workflow.",
+        "ru": "Клиентский процесс LQA."
       },
       "keyChallenges": {
-        "en": "Repeated LQA scorecard work across multiple years; volume is task-count heavy rather than word-count heavy.",
-        "cs": "Opakovaná práce se scorecardy LQA napříč lety; objem je spíš v počtu úloh než ve slovech.",
-        "ru": "Повторяющаяся работа со scorecard LQA на протяжении лет; объём больше в числе задач, чем в словах."
+        "en": "Repeated linguistic QA scoring across several product lines over multiple years.",
+        "cs": "Opakované jazykové QA hodnocení napříč několika produktovými řadami během let.",
+        "ru": "Повторяющаяся лингвистическая оценка качества по нескольким линейкам продуктов на протяжении лет."
       },
       "client": {
         "en": "Autodesk",
@@ -478,7 +471,6 @@
         "ru": "Autodesk"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "it-software"
       ],
@@ -523,14 +515,14 @@
         "ru": "~112 тыс. слов"
       },
       "software": {
-        "en": "Phrase/Memsource (mxliff from Markdown-derived XLIFF); Microsoft Term Collection and style guides as reference.",
-        "cs": "Phrase/Memsource (mxliff z XLIFF odvozeného z Markdownu); Microsoft Term Collection a style guides jako reference.",
-        "ru": "Phrase/Memsource (mxliff из XLIFF на основе Markdown); Microsoft Term Collection и style guides как справочники."
+        "en": "Phrase; Microsoft term collection and style guides.",
+        "cs": "Phrase; Microsoft Term Collection a style guides.",
+        "ru": "Phrase; терминологическая коллекция и руководства по стилю Microsoft."
       },
       "keyChallenges": {
-        "en": "Markdown-derived XLIFF with code/placeholders in troubleshooting articles; strict Microsoft terminology and style; MT-assisted (“augmented”) translation step.",
-        "cs": "XLIFF z Markdownu s kódem a placeholdery v troubleshootovacích článcích; přísná microsoftí terminologie a styl; krok překladu s MT asistencí („augmented“).",
-        "ru": "XLIFF из Markdown с кодом и плейсхолдерами в статьях troubleshooting; строгая терминология и стиль Microsoft; шаг перевода с поддержкой MT («augmented»)."
+        "en": "Troubleshooting articles mixed running text with code and placeholders. Microsoft terminology and style had to be followed strictly.",
+        "cs": "Troubleshootovací články mísily běžný text s kódem a placeholdery. Bylo třeba striktně dodržet microsoftí terminologii a styl.",
+        "ru": "В статьях troubleshooting обычный текст сочетался с кодом и плейсхолдерами. Нужно было строго соблюдать терминологию и стиль Microsoft."
       },
       "client": {
         "en": "Microsoft",
@@ -538,7 +530,6 @@
         "ru": "Microsoft"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "it-software"
       ],
@@ -582,14 +573,14 @@
         "ru": "~470 тыс. слов"
       },
       "software": {
-        "en": "Client-specific editing workflow (tool and file formats not evidenced in retained project folders).",
-        "cs": "Klientský redakční workflow (nástroj a formáty souborů v dochovaných projektových složkách nejsou doloženy).",
-        "ru": "Клиентский редакционный процесс (инструмент и форматы файлов в сохранённых проектных папках не подтверждены)."
+        "en": "Client editing workflow.",
+        "cs": "Klientský redakční workflow.",
+        "ru": "Клиентский редакционный процесс."
       },
       "keyChallenges": {
-        "en": "Largest single account by edited words: about 467k edited in ten months, in monthly “Extended” batches (up to ~73k words in one report line).",
-        "cs": "Největší účet podle editovaných slov: kolem 467 tis. slov za deset měsíců, v měsíčních dávkách „Extended“ (až ~73 tis. slov v jednom reportovém řádku).",
-        "ru": "Крупнейший аккаунт по отредактированным словам: около 467 тыс. слов за десять месяцев, месячными партиями «Extended» (до ~73 тыс. слов в одной строке отчёта)."
+        "en": "Steady monthly batches of editing that had to stay consistent in terminology across a long run of deliveries.",
+        "cs": "Pravidelné měsíční dávky redakce, které musely udržet terminologii konzistentní napříč dlouhou řadou dodávek.",
+        "ru": "Регулярные месячные партии редактуры, в которых нужно было удерживать терминологию согласованной на протяжении длинной серии поставок."
       },
       "client": {
         "en": "John Deere",
@@ -597,7 +588,6 @@
         "ru": "John Deere"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "agri"
       ],
@@ -642,14 +632,14 @@
         "ru": ""
       },
       "software": {
-        "en": "Trados Studio (sdlproj, sdlxliff, TM); DOCX source/target.",
-        "cs": "Trados Studio (sdlproj, sdlxliff, TM); zdroj/cíl DOCX.",
-        "ru": "Trados Studio (sdlproj, sdlxliff, TM); исходник/перевод DOCX."
+        "en": "Trados Studio; Word source and target.",
+        "cs": "Trados Studio; zdroj a cíl Word.",
+        "ru": "Trados Studio; исходник и перевод Word."
       },
       "keyChallenges": {
-        "en": "Specialist nuclear/isotope terminology; confidential source material about real plants; small new TM.",
-        "cs": "Specializovaná jaderná/izotopová terminologie; důvěrný zdroj o reálných elektrárnách; malá nová TM.",
-        "ru": "Узкоспециальная ядерная/изотопная терминология; конфиденциальный источник о реальных станциях; небольшая новая TM."
+        "en": "Specialist nuclear and isotope terminology in confidential source material about real plants. The translation memory for the job had to be built from scratch.",
+        "cs": "Specializovaná jaderná a izotopová terminologie v důvěrném zdroji o reálných elektrárnách. Překladovou paměť pro zakázku bylo třeba sestavit od nuly.",
+        "ru": "Узкоспециальная ядерная и изотопная терминология в конфиденциальном источнике о реальных станциях. Память переводов для заказа пришлось собирать с нуля."
       },
       "client": {
         "en": "",
@@ -658,7 +648,6 @@
       },
       "clientAllowed": false,
       "clientNda": true,
-      "samples": [],
       "specializations": [
         "power"
       ],
@@ -692,9 +681,9 @@
         "ru": "Документация станков Makino"
       },
       "description": {
-        "en": "Editing (mostly) of machine-tool documentation in multi-language rollouts.",
-        "cs": "Především redakce dokumentace obráběcích strojů v vícejazyčných rolloutech.",
-        "ru": "Преимущественно редактура документации станков в многоязычных rollout."
+        "en": "Editing of machine-tool documentation in multi-language rollouts.",
+        "cs": "Redakce dokumentace obráběcích strojů ve vícejazyčných rolloutech.",
+        "ru": "Редактура документации станков в многоязычных rollout."
       },
       "volume": {
         "en": "~107k words",
@@ -702,14 +691,14 @@
         "ru": "~107 тыс. слов"
       },
       "software": {
-        "en": "memoQ (projects, shared EN–RU TM and termbase).",
-        "cs": "memoQ (projekty, sdílená TM EN–RU a termbase).",
-        "ru": "memoQ (проекты, общая TM EN–RU и termbase)."
+        "en": "memoQ; shared English–Russian translation memory and termbase.",
+        "cs": "memoQ; sdílená překladová paměť a termbase EN–RU.",
+        "ru": "memoQ; общая память переводов и терминологическая база EN–RU."
       },
       "keyChallenges": {
-        "en": "Russian translator role in multi-language projects with up to 16 target languages from one source; shared TM and termbase.",
-        "cs": "Role RU translator ve vícejazyčných projektech až s 16 cílovými jazyky z jednoho zdroje; sdílená TM a termbase.",
-        "ru": "Роль переводчика RU в многоязычных проектах до 16 целевых языков из одного источника; общая TM и termbase."
+        "en": "Russian was one target among many languages in the same project, so wording had to stay aligned with the shared memory and termbase.",
+        "cs": "Ruština byla jedním z mnoha cílových jazyků téhož projektu, takže znění muselo zůstat sladěné se sdílenou pamětí a termbase.",
+        "ru": "Русский был одним из многих целевых языков в том же проекте, поэтому формулировки нужно было держать согласованными с общей памятью и терминологической базой."
       },
       "client": {
         "en": "Makino",
@@ -717,7 +706,6 @@
         "ru": "Makino"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "machine-tools"
       ],
@@ -762,14 +750,14 @@
         "ru": "~66 тыс. слов"
       },
       "software": {
-        "en": "Trados Studio (sdlproj, sdlxliff, TM); sources PDF (converted), DOC/DOCX, ODT, XLSX, PPTX.",
-        "cs": "Trados Studio (sdlproj, sdlxliff, TM); zdroje PDF (konvertované), DOC/DOCX, ODT, XLSX, PPTX.",
-        "ru": "Trados Studio (sdlproj, sdlxliff, TM); исходники PDF (конвертированные), DOC/DOCX, ODT, XLSX, PPTX."
+        "en": "Trados Studio; Word, Excel and PowerPoint sources, some converted from PDF.",
+        "cs": "Trados Studio; zdroje Word, Excel a PowerPoint, část převedená z PDF.",
+        "ru": "Trados Studio; исходники Word, Excel и PowerPoint, часть конвертирована из PDF."
       },
       "keyChallenges": {
-        "en": "Mostly new text (85–95% new words in many runs); tag-heavy PDF-converted sources; chemical-plant terminology; mixed-language source files; Ukrainian standards used as reference.",
-        "cs": "Většinou nový text (v mnoha bězích 85–95 % new); tagově husté zdroje z PDF; terminologie chemického závodu; vícejazyčné zdrojové soubory; ukrajinské normy jako reference.",
-        "ru": "Преимущественно новый текст (в многих прогонах 85–95 % new); насыщенные тегами исходники из PDF; терминология химзавода; смешанные по языку исходники; украинские стандарты как справочники."
+        "en": "Most of the text was new and used chemical-plant terminology. Some sources had been converted from PDF and mixed languages in one file; Ukrainian standards were used as reference.",
+        "cs": "Většina textu byla nová a používala terminologii chemického závodu. Část zdrojů byla převedena z PDF a mísila jazyky v jednom souboru; jako reference sloužily ukrajinské normy.",
+        "ru": "Большая часть текста была новой и с терминологией химического завода. Часть исходников была конвертирована из PDF и смешивала языки в одном файле; справочником служили украинские стандарты."
       },
       "client": {
         "en": "Synthesia a.s.",
@@ -777,35 +765,6 @@
         "ru": "Synthesia a.s."
       },
       "clientAllowed": true,
-      "samples": [
-        {
-          "id": "synthesia-contractor-safety",
-          "slug": "synthesia-contractor-safety",
-          "title": {
-            "en": "Contractor site-safety rules",
-            "cs": "Pokyny pro zhotovitele při práci v areálu",
-            "ru": "Правила безопасности для подрядчиков на площадке"
-          }
-        },
-        {
-          "id": "synthesia-pressure-vessel-test",
-          "slug": "synthesia-pressure-vessel-test",
-          "title": {
-            "en": "Pressure-vessel operator test",
-            "cs": "Test obsluhy tlakových nádob",
-            "ru": "Тест оператора сосудов под давлением"
-          }
-        },
-        {
-          "id": "synthesia-nitric-acid-excerpt",
-          "slug": "synthesia-nitric-acid-excerpt",
-          "title": {
-            "en": "Nitric-acid area safety rules (excerpt)",
-            "cs": "Bezpečnostní pokyny pro oddělení kyseliny dusičné (ukázka)",
-            "ru": "Правила безопасности зоны азотной кислоты (фрагмент)"
-          }
-        }
-      ],
       "specializations": [
         "safety-chemical"
       ],
@@ -851,14 +810,14 @@
         "ru": "~28 тыс. слов"
       },
       "software": {
-        "en": "memoQ project and TM; three-language termbase DE–EN–RU.",
-        "cs": "Projekt a TM memoQ; trojjazyčná termbase DE–EN–RU.",
-        "ru": "Проект и TM memoQ; трёхъязычная termbase DE–EN–RU."
+        "en": "memoQ; German–English–Russian termbase.",
+        "cs": "memoQ; termbase DE–EN–RU.",
+        "ru": "memoQ; терминологическая база DE–EN–RU."
       },
       "keyChallenges": {
-        "en": "Terminology kept across German source terms, English pivot and Russian; safety-relevant maintenance and plant-access instructions.",
-        "cs": "Terminologie držená napříč německými zdrojovými termíny, anglickým pivotem a ruštinou; bezpečnostně citlivé pokyny k údržbě a přístupu.",
-        "ru": "Терминология, выдержанная между немецкими исходными терминами, английским пивотом и русским; инструкции по обслуживанию и доступу с требованиями безопасности."
+        "en": "Terminology had to stay consistent across German source terms, an English pivot and Russian. Maintenance and plant-access instructions were safety-sensitive.",
+        "cs": "Terminologie musela zůstat konzistentní napříč německými zdrojovými termíny, anglickým pivotem a ruštinou. Pokyny k údržbě a přístupu do provozu byly bezpečnostně citlivé.",
+        "ru": "Терминологию нужно было держать согласованной между немецкими исходными терминами, английским пивотом и русским. Инструкции по обслуживанию и доступу на площадку были связаны с требованиями безопасности."
       },
       "client": {
         "en": "Dürr",
@@ -866,7 +825,6 @@
         "ru": "Dürr"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "machine-tools"
       ],
@@ -912,14 +870,14 @@
         "ru": "~57 тыс. слов"
       },
       "software": {
-        "en": "Article-by-article delivery (CAT tool not evidenced in retained files).",
-        "cs": "Dodávka po článcích (CAT nástroj v dochovaných souborech není doložen).",
-        "ru": "Сдача по статьям (CAT-инструмент в сохранённых файлах не подтверждён)."
+        "en": "Article-by-article Help delivery.",
+        "cs": "Dodávka nápovědy po článcích.",
+        "ru": "Сдача справки по статьям."
       },
       "keyChallenges": {
-        "en": "About 57k edited words in one month; SaaS UI terminology across hundreds of task lines.",
-        "cs": "Asi 57 tis. editovaných slov za jeden měsíc; terminologie SaaS UI napříč stovkami úloh.",
-        "ru": "Около 57 тыс. отредактированных слов за один месяц; терминология SaaS UI на сотнях задач."
+        "en": "SaaS interface terminology had to stay consistent across a large set of Help articles delivered in a short run.",
+        "cs": "Terminologie SaaS rozhraní musela zůstat konzistentní napříč velkou sadou článků nápovědy dodaných v krátkém běhu.",
+        "ru": "Терминологию интерфейса SaaS нужно было держать согласованной по большому набору статей справки, сданных за короткий срок."
       },
       "client": {
         "en": "Salesforce",
@@ -927,7 +885,6 @@
         "ru": "Salesforce"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "it-software"
       ],
@@ -972,14 +929,14 @@
         "ru": "~370 тыс. слов"
       },
       "software": {
-        "en": "Weekly ETSG batch workflow; earlier QA workbooks per batch (CAT tool not evidenced in retained project files).",
-        "cs": "Týdenní workflow dávek ETSG; dříve QA sešity po dávkách (CAT nástroj v dochovaných projektech není doložen).",
-        "ru": "Недельный процесс партий ETSG; ранее QA-книги по партиям (CAT-инструмент в сохранённых проектах не подтверждён)."
+        "en": "Weekly batch delivery for tech-support content.",
+        "cs": "Týdenní dávková dodávka obsahu technické podpory.",
+        "ru": "Недельная пакетная сдача контента техподдержки."
       },
       "keyChallenges": {
-        "en": "Sustained weekly throughput (up to about 120 task lines per month).",
-        "cs": "Dlouhodobá týdenní propustnost (až kolem 120 úloh měsíčně).",
-        "ru": "Устойчивая недельная пропускная способность (до примерно 120 задач в месяц)."
+        "en": "Sustained weekly throughput of support articles that needed consistent Cisco product terminology.",
+        "cs": "Dlouhodobá týdenní propustnost článků podpory s nutností konzistentní produktové terminologie Cisco.",
+        "ru": "Устойчивая недельная сдача статей поддержки с необходимостью согласованной продуктовой терминологии Cisco."
       },
       "client": {
         "en": "Cisco",
@@ -987,7 +944,6 @@
         "ru": "Cisco"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "it-software"
       ],
@@ -1032,14 +988,14 @@
         "ru": "~150 тыс. слов"
       },
       "software": {
-        "en": "Excel QA workbooks per batch (CAT tool not evidenced).",
-        "cs": "Excel QA sešity po dávkách (CAT nástroj není doložen).",
-        "ru": "Excel QA-книги по партиям (CAT-инструмент не подтверждён)."
+        "en": "Excel QA workbooks per batch.",
+        "cs": "Excel QA sešity po dávkách.",
+        "ru": "Excel QA-книги по партиям."
       },
       "keyChallenges": {
-        "en": "LQA-style scoring of third-party translations at volume; technical manuals and in-vehicle UI.",
-        "cs": "Hodnocení překladů třetích stran ve stylu LQA ve velkém objemu; technické manuály a UI ve vozidle.",
-        "ru": "Оценка сторонних переводов в стиле LQA на большом объёме; технические руководства и UI в автомобиле."
+        "en": "Linguistic QA of third-party translations covering technical manuals and in-vehicle interface text.",
+        "cs": "Jazykové QA překladů třetích stran, které pokrývaly technické manuály a text rozhraní ve vozidle.",
+        "ru": "Лингвистический QA сторонних переводов, охватывавших технические руководства и текст интерфейса в автомобиле."
       },
       "client": {
         "en": "Ford, Volvo Trucks, Rolls-Royce, Scania",
@@ -1047,7 +1003,6 @@
         "ru": "Ford, Volvo Trucks, Rolls-Royce, Scania"
       },
       "clientAllowed": true,
-      "samples": [],
       "specializations": [
         "automotive"
       ],

@@ -115,13 +115,7 @@
     "challenges_label": "Key challenges",
     "client_label": "Client",
     "client_nda": "Client under NDA",
-    "client_under_nda": "under NDA",
-    "samples_label": "Samples",
-    "sample_back": "Back to Work examples",
-    "sample_excerpt_note": "excerpt",
-    "sample_table_label": "Bilingual sample",
-    "sample_source_label": "Czech (source)",
-    "sample_target_label": "Ukrainian (translation)",
+    "client_under_nda": "Client under NDA",
     "filter_all_fields": "All fields",
     "filter_all_pairs": "All pairs",
     "filter_field_label": "Filter by field",
@@ -144,7 +138,9 @@
       "Autodesk",
       "Continental",
       "Synthesia a.s."
-    ]
+    ],
+    "show_all": "Show all %n examples",
+    "show_less": "Show fewer examples"
   },
   "about": {
     "title": "About",
@@ -163,15 +159,15 @@
       },
       {
         "when": "2016",
-        "what": "Chemist, Synthesia a.s., Pardubice"
+        "what": "Chemical production operator, Synthesia a.s., Pardubice"
       },
       {
         "when": "2019",
-        "what": "Technician, Synthesia a.s."
+        "what": "Shift foreman, Synthesia a.s."
       },
       {
         "when": "2023 to now",
-        "what": "Power plant engineer, Synthesia a.s."
+        "what": "Process engineer, Synthesia a.s."
       }
     ],
     "tools_title": "Tools",

@@ -115,13 +115,7 @@
     "challenges_label": "Klíčové obtíže",
     "client_label": "Klient",
     "client_nda": "Klient pod NDA",
-    "client_under_nda": "pod NDA",
-    "samples_label": "Ukázky",
-    "sample_back": "Zpět na ukázky práce",
-    "sample_excerpt_note": "úryvek",
-    "sample_table_label": "Dvojjazyčná ukázka",
-    "sample_source_label": "Čeština (zdroj)",
-    "sample_target_label": "Ukrajinština (překlad)",
+    "client_under_nda": "Klient pod NDA",
     "filter_all_fields": "Všechny obory",
     "filter_all_pairs": "Všechny kombinace",
     "filter_field_label": "Filtrovat podle oboru",
@@ -144,7 +138,9 @@
       "Autodesk",
       "Continental",
       "Synthesia a.s."
-    ]
+    ],
+    "show_all": "Zobrazit všech %n ukázek",
+    "show_less": "Zobrazit méně ukázek"
   },
   "about": {
     "title": "O mně",
@@ -163,15 +159,15 @@
       },
       {
         "when": "2016",
-        "what": "Chemik, Synthesia a.s., Pardubice"
+        "what": "Operátor chemické výroby, Synthesia a.s., Pardubice"
       },
       {
         "when": "2019",
-        "what": "Technik, Synthesia a.s."
+        "what": "Směnový mistr, Synthesia a.s."
       },
       {
         "when": "2023 dosud",
-        "what": "Energetik, Synthesia a.s."
+        "what": "Technolog, Synthesia a.s."
       }
     ],
     "tools_title": "Nástroje",
