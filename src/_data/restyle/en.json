@@ -49,7 +49,7 @@
   },
   "services": {
     "title": "Services",
-    "intro": "I provide a full linguistic pipeline for your documentation from source to formatted, ready-to-use target files — or any separate step in between if you need to power up your team at a specific task.",
+    "intro": "I provide a full linguistic pipeline for your documentation from source to formatted, ready-to-use target files — or any separate step in between if you need support on a specific step.",
     "items": [
       {
         "title": "Translation",
@@ -101,7 +101,7 @@
   },
   "portfolio": {
     "title": "Work examples",
-    "intro": "",
+    "intro": "Selected jobs with notes on tools and what made them hard. Filter by field or language pair.",
     "open": "Details",
     "year_label": "Year",
     "field_label": "Field",
@@ -111,9 +111,17 @@
     "volume_label": "Volume",
     "description_label": "Description",
     "hard_label": "What was hard",
+    "software_label": "Software / file type",
+    "challenges_label": "Key challenges",
     "client_label": "Client",
     "client_nda": "Client under NDA",
-    "end_clients_title": "End clients named where allowed",
+    "client_under_nda": "Client under NDA",
+    "filter_all_fields": "All fields",
+    "filter_all_pairs": "All pairs",
+    "filter_field_label": "Filter by field",
+    "filter_pair_label": "Filter by pair",
+    "filter_empty": "No examples match these filters.",
+    "end_clients_title": "These are some of the end clients I have translated for",
     "end_clients": [
       "John Deere",
       "Caterpillar",
@@ -127,8 +135,12 @@
       "Cisco",
       "Microsoft",
       "Salesforce",
-      "Autodesk"
-    ]
+      "Autodesk",
+      "Continental",
+      "Synthesia a.s."
+    ],
+    "show_all": "Show all %n examples",
+    "show_less": "Show fewer examples"
   },
   "about": {
     "title": "About",
@@ -147,15 +159,15 @@
       },
       {
         "when": "2016",
-        "what": "Chemist, Synthesia a.s., Pardubice"
+        "what": "Chemical production operator, Synthesia a.s., Pardubice"
       },
       {
         "when": "2019",
-        "what": "Technician, Synthesia a.s."
+        "what": "Shift foreman, Synthesia a.s."
       },
       {
         "when": "2023 to now",
-        "what": "Power plant engineer, Synthesia a.s."
+        "what": "Process engineer, Synthesia a.s."
       }
     ],
     "tools_title": "Tools",
@@ -179,8 +191,7 @@
     "title": "Pricing",
     "intro": "Quotes are prepared for each job. No fixed packages.",
     "paragraphs": [
-      "Send the language pair, the files and the deadline. I reply with availability, a price and a delivery date.",
-      "Repetitions and full matches from your translation memory are charged at a reduced rate."
+      "Send the language pair, the files and the deadline. I reply with availability, a price and a delivery date."
     ],
     "cta": "Ask for a quote"
   }

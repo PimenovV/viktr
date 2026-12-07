@@ -463,7 +463,7 @@ async function testWorkTabs(browser) {
   await page.waitForSelector("details.work-row");
 
   const rows = page.locator("details.work-row");
-  assert((await rows.count()) === 5, `work has 5 rows (got ${await rows.count()})`);
+  assert((await rows.count()) === 17, `work has 17 rows (got ${await rows.count()})`);
   assert((await page.locator("#work-terex-machinery-edit").count()) === 0, "Terex example is removed");
   assert(await page.locator("#work-forestry-revision").isVisible(), "first work row visible");
   assert((await page.locator("#work-heading").innerText()) === "Work examples", "EN work heading is Work examples");
@@ -502,7 +502,7 @@ async function testWorkTabs(browser) {
   await mPage.emulateMedia({ reducedMotion: "reduce" });
   await mPage.goto(`${BASE}/en/`, { waitUntil: "networkidle" });
   await mPage.waitForSelector("details.work-row");
-  assert((await mPage.locator("details.work-row").count()) === 5, "mobile shows 5 work rows");
+  assert((await mPage.locator("details.work-row").count()) === 17, "mobile shows 17 work rows");
   await mPage.locator("#work-forestry-revision summary").click();
   assert((await mPage.locator("#work-forestry-revision[open]").count()) === 1, "mobile work row opens");
   await mobile.close();
@@ -547,7 +547,7 @@ async function testWorkLayout(browser) {
       }
 
       assert(layout.title === layout.expectedTitle, `${lang} ${vp.name} heading is ${layout.expectedTitle} (got ${layout.title})`);
-      assert(layout.rowCount === 5, `${lang} ${vp.name} has 5 work rows (got ${layout.rowCount})`);
+      assert(layout.rowCount === 17, `${lang} ${vp.name} has 17 work rows (got ${layout.rowCount})`);
       assert(layout.banned.length === 0, `${lang} ${vp.name} has no banned work labels`);
       assert(layout.wrapWidth > 200, `${lang} ${vp.name} work wrap has width`);
 

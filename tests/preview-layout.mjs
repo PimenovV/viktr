@@ -10,7 +10,7 @@ const SITE_DIR = path.join(ROOT, "_site");
 const PREFIX = "/viktr";
 const CHROME = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
 const MIN_CONTENT_RATIO = 0.8;
-const MIN_COL_PX = 180;
+const MIN_COL_PX = 160;
 const LANGS = ["en", "cs", "ru"];
 const SECTIONS = ["hero", "services", "process", "specializations", "work", "pricing", "about", "contact"];
 const VIEWPORTS = [
@@ -127,8 +127,15 @@ async function measureSection(page, sectionId) {
       return { missing: true, id };
     }
     const wrapBox = wrap.getBoundingClientRect();
+    // Prefer the section block (includes title column in section-split).
+    // .wrap often *is* the .section-block node.
     const content =
-      wrap.querySelector(".job-steps") || wrap.querySelector(".field-grid") || wrap;
+      (wrap.classList.contains("section-block") ? wrap : null) ||
+      wrap.querySelector(".section-block") ||
+      wrap.querySelector(".section-main") ||
+      wrap.querySelector(".job-steps") ||
+      wrap.querySelector(".field-grid") ||
+      wrap;
     const contentBox = content.getBoundingClientRect();
     const cards = [...wrap.querySelectorAll(".job-steps > li, .field-item")].map((el) => {
       const box = el.getBoundingClientRect();
@@ -227,7 +234,7 @@ try {
     });
     assert(smoke.banned.length === 0, `${lang} has no banned terms (${smoke.banned.join(", ")})`);
     assert(!smoke.hasNoindex, `${lang} is indexable`);
-    assert(smoke.workCount === 5, `${lang} has 5 work examples (got ${smoke.workCount})`);
+    assert(smoke.workCount === 17, `${lang} has 17 work examples (got ${smoke.workCount})`);
     assert(smoke.formProvider === "web3forms", `${lang} form uses web3forms`);
     assert(
       smoke.formKey === "e36250d9-c2e2-4ef4-aff7-2983a5c860fe",

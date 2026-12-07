@@ -12,6 +12,8 @@ eleventyExcludeFromCollections: true
     {% endfor %}
     <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/' | canonicalUrl(site.url) }}"/>
   </url>
+  {% set langPosts = collections['blog_' + language.id] | default([]) %}
+  {% if langPosts.length %}
   <url>
     <loc>{{ ('/' + language.id + '/blog/') | canonicalUrl(site.url) }}</loc>
     {% for alt in site.languages %}
@@ -19,6 +21,7 @@ eleventyExcludeFromCollections: true
     {% endfor %}
     <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/' | canonicalUrl(site.url) }}"/>
   </url>
+  {% endif %}
 {% endfor %}
 {% for post in collections.blog_all %}
   <url>

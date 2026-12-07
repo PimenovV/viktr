@@ -1,0 +1,54 @@
+{
+  "fields": {
+    "en": [
+      "Agricultural and construction machinery",
+      "Automotive and manufacturing",
+      "Occupational safety and chemical industry",
+      "IT and software localisation",
+      "Power engineering and energy",
+      "Machine tools and industrial equipment"
+    ],
+    "cs": [
+      "Zemědělská a stavební technika",
+      "Automobilový průmysl a výroba",
+      "BOZP a chemický průmysl",
+      "IT a lokalizace softwaru",
+      "Energetika",
+      "Obráběcí stroje a průmyslová zařízení"
+    ],
+    "ru": [
+      "Сельскохозяйственная и строительная техника",
+      "Автомобильная промышленность и производство",
+      "Охрана труда и химическая промышленность",
+      "IT и локализация ПО",
+      "Энергетика",
+      "Станки и промышленное оборудование"
+    ]
+  },
+  "pairs": {
+    "en": [
+      "EN → UK",
+      "CS → UK",
+      "DE → UK",
+      "EN → RU",
+      "EN → RU / UK",
+      "RU → CS"
+    ],
+    "cs": [
+      "EN → UK",
+      "CS → UK",
+      "DE → UK",
+      "EN → RU",
+      "EN → RU / UK",
+      "RU → CS"
+    ],
+    "ru": [
+      "EN → UK",
+      "CS → UK",
+      "DE → UK",
+      "EN → RU",
+      "EN → RU / UK",
+      "RU → CS"
+    ]
+  }
+}

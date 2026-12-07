@@ -29,7 +29,7 @@
         "label": "Technický překladatel na volné noze"
       },
       {
-        "value": "3M+",
+        "value": "3 mil.+",
         "kicker": "Slov",
         "label": "Přeloženo a redigováno"
       },
@@ -53,11 +53,11 @@
     "items": [
       {
         "title": "Překlad",
-        "body": "Překládám z jakéhokoli formátu, který dokážu otevřít, do preferovaného cílového formátu nebo do bilingvních souborů CAT nástrojů."
+        "body": "Překládám z jakéhokoli formátu, který dokážu otevřít, do preferovaného cílového formátu nebo do bilingálních souborů CAT nástrojů."
       },
       {
         "title": "Redakce / revize",
-        "body": "Bilingvní redakce hotového překladu proti zdroji."
+        "body": "Bilingální redakce hotového překladu proti zdroji."
       },
       {
         "title": "Post-editing strojového překladu (MTPE)",
@@ -87,9 +87,9 @@
     "title": "Obory, ve kterých pracuji",
     "intro": "Obory s doloženými zakázkami a typy dokumentů, které k nim obvykle patří.",
     "typical_docs": "Typické dokumenty:",
-    "see_example": "Ukázka →",
-    "examples_label": "Ukázka →",
-    "examples_fallback": "Ukázka →",
+    "see_example": "Zobrazit ukázku →",
+    "examples_label": "Zobrazit ukázku →",
+    "examples_fallback": "Zobrazit ukázku →",
     "fields": {
       "automotive": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky, včetně Ford, Volvo Trucks, Scania a Rolls-Royce.",
       "agri": "Návody k obsluze a servisní manuály pro John Deere a Caterpillar.",
@@ -101,7 +101,7 @@
   },
   "portfolio": {
     "title": "Ukázky práce",
-    "intro": "",
+    "intro": "Vybrané zakázky s doloženými nástroji a obtížemi. Filtrujte podle oboru nebo jazykové kombinace.",
     "open": "Podrobnosti",
     "year_label": "Rok",
     "field_label": "Obor",
@@ -111,9 +111,17 @@
     "volume_label": "Rozsah",
     "description_label": "Popis",
     "hard_label": "Co bylo obtížné",
+    "software_label": "Software / typ souboru",
+    "challenges_label": "Klíčové obtíže",
     "client_label": "Klient",
     "client_nda": "Klient pod NDA",
-    "end_clients_title": "Koncoví klienti, které lze uvést",
+    "client_under_nda": "Klient pod NDA",
+    "filter_all_fields": "Všechny obory",
+    "filter_all_pairs": "Všechny kombinace",
+    "filter_field_label": "Filtrovat podle oboru",
+    "filter_pair_label": "Filtrovat podle kombinace",
+    "filter_empty": "Těmto filtrům neodpovídá žádná ukázka.",
+    "end_clients_title": "Někteří z koncových klientů, pro které jsem překládal",
     "end_clients": [
       "John Deere",
       "Caterpillar",
@@ -127,8 +135,12 @@
       "Cisco",
       "Microsoft",
       "Salesforce",
-      "Autodesk"
-    ]
+      "Autodesk",
+      "Continental",
+      "Synthesia a.s."
+    ],
+    "show_all": "Zobrazit všech %n ukázek",
+    "show_less": "Zobrazit méně ukázek"
   },
   "about": {
     "title": "O mně",
@@ -147,15 +159,15 @@
       },
       {
         "when": "2016",
-        "what": "Chemik, Synthesia a.s., Pardubice"
+        "what": "Operátor chemické výroby, Synthesia a.s., Pardubice"
       },
       {
         "when": "2019",
-        "what": "Technik, Synthesia a.s."
+        "what": "Směnový mistr, Synthesia a.s."
       },
       {
         "when": "2023 dosud",
-        "what": "Energetik, Synthesia a.s."
+        "what": "Technolog, Synthesia a.s."
       }
     ],
     "tools_title": "Nástroje",
@@ -179,8 +191,7 @@
     "title": "Ceník",
     "intro": "Nabídku připravuji ke každé zakázce. Bez pevných balíčků.",
     "paragraphs": [
-      "Pošlete jazykovou kombinaci, soubory a termín. Odpovím s dostupností, cenou a datem dodání.",
-      "Opakování a plné shody z vaší translation memory účtuji se sníženou sazbou."
+      "Pošlete jazykovou kombinaci, soubory a termín. Odpovím s dostupností, cenou a datem dodání."
     ],
     "cta": "Nechte si připravit nabídku"
   }

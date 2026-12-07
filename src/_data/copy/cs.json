@@ -57,7 +57,7 @@
     "paragraphs": [
       "Jsem technický překladatel na volné noze od roku 2012, žiji v Pardubicích. Původem jsem z Ukrajiny.",
       "Magisterské studium strojního inženýrství jsem dokončil v roce 2014 na Charkovském polytechnickém institutu (NTU KhPI). Titul je v České republice uznaný (Ing.). V letech 2014–2015 jsem pracoval jako konstruktér.",
-      "Od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích: chemik, poté technik, od roku 2023 energetik, takže provozní dokumentaci znám zevnitř."
+      "Od roku 2016 pracuji ve firmě Synthesia a.s. v Pardubicích: operátor chemické výroby, poté směnový mistr, od roku 2023 technolog, takže provozní dokumentaci znám zevnitř."
     ],
     "languages_label": "Pracovní jazyky",
     "languages": "angličtina, čeština, ruština, ukrajinština",
@@ -99,7 +99,7 @@
       {
         "id": "trados",
         "name": "Trados Studio",
-        "body": "Můj hlavní CAT nástroj. Pracuji s vašimi balíčky SDLPPX, překladovými pamětmi (SDLTM) a terminologickými databázemi (SDLTB) a vracím hotový zpětný balíček k importu nebo bilingvní soubory SDLXLIFF."
+        "body": "Můj hlavní CAT nástroj. Pracuji s vašimi balíčky SDLPPX, překladovými pamětmi (SDLTM) a terminologickými databázemi (SDLTB) a vracím hotový zpětný balíček k importu nebo bilingální soubory SDLXLIFF."
       },
       {
         "id": "phrase",

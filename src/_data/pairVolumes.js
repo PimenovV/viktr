@@ -8,7 +8,7 @@ const bars = [
     right: { en: "Russian", cs: "ruština", ru: "русский" },
     label: {
       en: "~3M words",
-      cs: "cca 3 mil. slov",
+      cs: "~3 mil. slov",
       ru: "~3 млн слов",
     },
   },
@@ -51,7 +51,7 @@ const bars = [
     note: {
       en: "(editing)",
       cs: "(redakce)",
-      ru: "(редактирование)",
+      ru: "(редактура)",
     },
     left: { en: "German", cs: "němčina", ru: "немецкий" },
     right: {
@@ -67,7 +67,8 @@ const bars = [
   },
   {
     code: "RU→CS",
-    words: 25000,
+    words: 0,
+    onRequest: true,
     left: { en: "Russian", cs: "ruština", ru: "русский" },
     right: { en: "Czech", cs: "čeština", ru: "чешский" },
     label: {
@@ -78,7 +79,8 @@ const bars = [
   },
   {
     code: "EN↔CS",
-    words: 25000,
+    words: 0,
+    onRequest: true,
     arrow: "↔",
     left: { en: "English", cs: "angličtina", ru: "английский" },
     right: { en: "Czech", cs: "čeština", ru: "чешский" },
@@ -90,11 +92,13 @@ const bars = [
   },
 ];
 
-const maxWords = Math.max(...bars.map((row) => row.words));
+const maxWords = Math.max(...bars.map((row) => row.words), 1);
 
 export default {
   bars: bars.map((row) => ({
     ...row,
-    width: Math.max(MIN_BAR_PCT, Math.round((row.words / maxWords) * 1000) / 10),
+    width: row.onRequest || row.words <= 0
+      ? 0
+      : Math.max(MIN_BAR_PCT, Math.round((row.words / maxWords) * 1000) / 10),
   })),
 };
