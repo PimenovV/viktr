@@ -26,21 +26,45 @@
     });
   }
 
+  function closeSamplePanels(except) {
+    document.querySelectorAll("[data-sample-panel]").forEach((panel) => {
+      if (panel !== except && panel instanceof HTMLDetailsElement && panel.open) {
+        panel.open = false;
+      }
+    });
+  }
+
   function openWork(id) {
     if (!id) {
       return;
     }
     ensureWorkVisible(id);
     const el = document.getElementById(id);
-    if (el && el.tagName === "DETAILS") {
+    if (el && el.tagName === "DETAILS" && el.classList.contains("work-row")) {
+      closeSamplePanels(null);
       closeOtherWork(el);
       el.open = true;
       syncWorkAria(el);
     }
   }
 
+  function openSample(id) {
+    if (!id) {
+      return;
+    }
+    const el = document.getElementById(id);
+    if (!(el instanceof HTMLDetailsElement) || !el.hasAttribute("data-sample-panel")) {
+      return;
+    }
+    closeOtherWork(null);
+    closeSamplePanels(el);
+    el.open = true;
+  }
+
   function fromHash() {
-    openWork((window.location.hash || "").replace(/^#/, ""));
+    const id = (window.location.hash || "").replace(/^#/, "");
+    openWork(id);
+    openSample(id);
   }
 
   document.addEventListener("toggle", (event) => {
@@ -55,12 +79,20 @@
   }, true);
 
   document.addEventListener("click", (event) => {
-    const link = event.target.closest('a[href^="#work-"]');
+    const link = event.target.closest('a[href^="#"]');
     if (!link) {
       return;
     }
     const href = link.getAttribute("href") || "";
-    openWork(href.replace(/^#/, ""));
+    const id = href.replace(/^#/, "");
+    if (!id) {
+      return;
+    }
+    if (id.startsWith("work-")) {
+      openWork(id);
+      return;
+    }
+    openSample(id);
   });
 
   workRows().forEach(syncWorkAria);
