@@ -101,7 +101,7 @@
   },
   "portfolio": {
     "title": "Work examples",
-    "intro": "",
+    "intro": "Selected jobs with evidence for tools and challenges. Filter by field or language pair.",
     "open": "Details",
     "year_label": "Year",
     "field_label": "Field",
@@ -111,8 +111,22 @@
     "volume_label": "Volume",
     "description_label": "Description",
     "hard_label": "What was hard",
+    "software_label": "Software / file type",
+    "challenges_label": "Key challenges",
     "client_label": "Client",
     "client_nda": "Client under NDA",
+    "client_under_nda": "under NDA",
+    "samples_label": "Samples",
+    "sample_back": "Back to Work examples",
+    "sample_excerpt_note": "excerpt",
+    "sample_table_label": "Bilingual sample",
+    "sample_source_label": "Czech (source)",
+    "sample_target_label": "Ukrainian (translation)",
+    "filter_all_fields": "All fields",
+    "filter_all_pairs": "All pairs",
+    "filter_field_label": "Filter by field",
+    "filter_pair_label": "Filter by pair",
+    "filter_empty": "No examples match these filters.",
     "end_clients_title": "These are some of the end clients I have translated for",
     "end_clients": [
       "John Deere",
@@ -127,7 +141,9 @@
       "Cisco",
       "Microsoft",
       "Salesforce",
-      "Autodesk"
+      "Autodesk",
+      "Continental",
+      "Synthesia a.s."
     ]
   },
   "about": {

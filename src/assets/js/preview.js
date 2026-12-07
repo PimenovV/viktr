@@ -65,6 +65,43 @@
   fromHash();
   window.addEventListener("hashchange", fromHash);
 
+  function bindWorkFilters() {
+    const root = document.querySelector("[data-work-filters]");
+    const table = document.querySelector("[data-work-table]");
+    if (!root || !table) {
+      return;
+    }
+    const fieldSelect = root.querySelector('[data-work-filter="field"]');
+    const pairSelect = root.querySelector('[data-work-filter="pair"]');
+    const empty = table.querySelector("[data-work-empty]");
+    const apply = () => {
+      const field = fieldSelect ? fieldSelect.value : "";
+      const pair = pairSelect ? pairSelect.value : "";
+      let visible = 0;
+      workRows().forEach((row) => {
+        const matchField = !field || row.getAttribute("data-work-field") === field;
+        const matchPair = !pair || row.getAttribute("data-work-pair") === pair;
+        const show = matchField && matchPair;
+        row.hidden = !show;
+        if (!show && row.open) {
+          row.open = false;
+          syncWorkAria(row);
+        }
+        if (show) {
+          visible += 1;
+        }
+      });
+      if (empty) {
+        empty.hidden = visible > 0;
+      }
+    };
+    fieldSelect?.addEventListener("change", apply);
+    pairSelect?.addEventListener("change", apply);
+    apply();
+  }
+
+  bindWorkFilters();
+
   const units = () => [...document.querySelectorAll("[data-snap-section]")];
 
   function headerOffset() {

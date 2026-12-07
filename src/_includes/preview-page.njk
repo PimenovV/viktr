@@ -237,7 +237,27 @@
             <p class="section-lead">{{ t.portfolio.intro }}</p>
             {% endif %}
           </header>
-          <div class="work-table">
+          <div class="work-filters" data-work-filters>
+            <label class="work-filter">
+              <span class="visually-hidden">{{ t.portfolio.filter_field_label }}</span>
+              <select data-work-filter="field" aria-label="{{ t.portfolio.filter_field_label }}">
+                <option value="">{{ t.portfolio.filter_all_fields }}</option>
+                {% for field in workFilters.fields[lang] %}
+                  <option value="{{ field }}">{{ field }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label class="work-filter">
+              <span class="visually-hidden">{{ t.portfolio.filter_pair_label }}</span>
+              <select data-work-filter="pair" aria-label="{{ t.portfolio.filter_pair_label }}">
+                <option value="">{{ t.portfolio.filter_all_pairs }}</option>
+                {% for pair in workFilters.pairs[lang] %}
+                  <option value="{{ pair }}">{{ pair }}</option>
+                {% endfor %}
+              </select>
+            </label>
+          </div>
+          <div class="work-table" data-work-table>
             <div class="work-head" aria-hidden="true">
               <span>{{ t.portfolio.year_label }}</span>
               <span>{{ t.portfolio.pair_label }}</span>
@@ -247,7 +267,12 @@
             </div>
             {% for item in portfolio.cases %}
               {% set clientName = item.client[lang] if item.client else "" %}
-              <details class="work-row" id="work-{{ item.id }}">
+              <details
+                class="work-row"
+                id="work-{{ item.id }}"
+                data-work-field="{{ item.industry[lang] }}"
+                data-work-pair="{{ item.pair[lang] }}"
+              >
                 <summary>
                   <span data-label="{{ t.portfolio.year_label }}">{{ item.year }}</span>
                   <span data-label="{{ t.portfolio.pair_label }}">{{ item.pair[lang] }}</span>
@@ -257,22 +282,31 @@
                 </summary>
                 <div class="work-expand">
                   <p>{{ item.description[lang] }}</p>
+                  {% if item.software and item.software[lang] %}
+                    <p><span class="quiet">{{ t.portfolio.software_label }}:</span> {{ item.software[lang] }}</p>
+                  {% endif %}
+                  {% if item.keyChallenges and item.keyChallenges[lang] %}
+                    <p><span class="quiet">{{ t.portfolio.challenges_label }}:</span> {{ item.keyChallenges[lang] }}</p>
+                  {% endif %}
                   {% if item.docTypes and item.docTypes.length %}
                     <p><span class="quiet">{{ t.portfolio.docs_label }}:</span>
                       {% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
                   {% endif %}
-                  {% if item.challenges and item.challenges.length %}
-                    <p class="quiet">{{ t.portfolio.hard_label }}</p>
-                    <ul>
-                      {% for challenge in item.challenges %}
-                        <li>{{ challenge[lang] }}</li>
+                  {% if item.samples and item.samples.length %}
+                    <p class="quiet">{{ t.portfolio.samples_label }}</p>
+                    <ul class="work-sample-links">
+                      {% for sample in item.samples %}
+                        <li>
+                          <a href="{{ ('/' + lang + '/samples/' + sample.slug + '/') | url }}">{{ sample.title[lang] }}</a>
+                        </li>
                       {% endfor %}
                     </ul>
                   {% endif %}
-                  <p class="work-client-line">{% if item.clientAllowed and clientName %}{{ clientName }}{% else %}{{ t.portfolio.client_nda }}{% endif %}</p>
+                  <p class="work-client-line">{% if item.clientAllowed and clientName %}{{ clientName }}{% elif item.clientNda %}{{ t.portfolio.client_under_nda }}{% else %}{{ t.portfolio.client_nda }}{% endif %}</p>
                 </div>
               </details>
             {% endfor %}
+            <p class="work-filter-empty" data-work-empty hidden>{{ t.portfolio.filter_empty }}</p>
           </div>
           {% if t.portfolio.end_clients and t.portfolio.end_clients.length %}
             <h3 class="end-clients-title">{{ t.portfolio.end_clients_title }}</h3>

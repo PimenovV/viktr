@@ -1,0 +1,700 @@
+[
+  {
+    "id": "synthesia-contractor-safety",
+    "slug": "synthesia-contractor-safety",
+    "year": "2019",
+    "words": 555,
+    "excerpt": false,
+    "title": {
+      "en": "Contractor site-safety rules",
+      "cs": "Pokyny pro zhotovitele při práci v areálu",
+      "ru": "Правила безопасности для подрядчиков на площадке"
+    },
+    "blurb": {
+      "en": "Czech → Ukrainian sample from Synthesia HSE documentation (full short text, 555 words).",
+      "cs": "Ukázka CS → UK z dokumentace BOZP Synthesia (krátký celý text, 555 slov).",
+      "ru": "Образец CS → UK из документации по охране труда Synthesia (короткий полный текст, 555 слов)."
+    },
+    "sourceLang": "cs",
+    "targetLang": "uk",
+    "client": "Synthesia a.s.",
+    "pairs": [
+      {
+        "cs": "Příloha č. 2 pravidel",
+        "uk": "Додаток 2 до Правил"
+      },
+      {
+        "cs": "POKYNY PRO ZHOTOVITELE, NÁJEMCE A VLASTNÍKY OBJEKTŮ PŘI VYKONÁVÁNÍ PRACÍ v areálu Synthesia, a.s.",
+        "uk": "ІНСТРУКЦІЇ ДЛЯ КОМПАНІЙ-ВИРОБНИКІВ, ОРЕНДАТОРІВ І ВЛАСНИКІВ ОБ'ЄКТІВ ПІД ЧАС ПРОВЕДЕННЯ РОБІТ на території компанії Synthesia, a.s."
+      },
+      {
+        "cs": "ZÁKLADNÍ BEZPEČNOSTNÍ POKYNY PRO POBYT A JÍZDU VE SPOLEČNOSTI",
+        "uk": "ОСНОВНІ ПРАВИЛА БЕЗПЕКИ ПІД ЧАС ПЕРЕБУВАННЯ ЧИ ПЕРЕСУАВННЯ НА ТЕРИТОРІЇ КОМПАНІЇ"
+      },
+      {
+        "cs": "Držipokynů je povinen:",
+        "uk": "Кожний, кого стосуються ці інструкції, зобов'язаний:"
+      },
+      {
+        "cs": "- prokázat se při vstupu do areálu společnosti platnou průkazkou nebo povolením ke vstupu (vjezdu) a mít je trvale u sebe,",
+        "uk": "- завжди мати при собі та пред'явити дійсну перепустку чи дозвіл на вхід (в'їзд) під час входу на територію компанії;"
+      },
+      {
+        "cs": "- odložit do úschovy na bráně střelné zbraně, případně jiné předměty, které nesouvisejí s výkonem pracovní činnosti nebo jejich vnášení do areálu společnosti je zakázáno,",
+        "uk": "- залишити на зберігання на прохідній вогнепальну зброю та інші предмети, не пов'язані з виконанням робочих обов'язків, а також ті речі, які забороняється вносити на територію компанії;"
+      },
+      {
+        "cs": "- k pohybu a jízdě používat pouze určených komunikací,",
+        "uk": "- пересуватися лише на призначених для цього шляхах комунікації;"
+      },
+      {
+        "cs": "- respektovat bezpečnostní informační systém ve společnosti., tj. informační a bezpečnostní tabulky, rozhlasové vysílání apod.,",
+        "uk": "- дотримуватися інформаційної системи безпеки компанії — таблички з інформацією та попередженнями, голосові повідомлення тощо;"
+      },
+      {
+        "cs": "- po vstupu do provozovny (výrobny) nebo příjezdu na místo určení ihned se hlásit u odpovědného vedoucího,",
+        "uk": "- після входу до цеху чи прибуття на місце призначення негайно повідомити відповідного керівника на місці;"
+      },
+      {
+        "cs": "- pro každou práci si vyžádat předem písemné povolení od příslušného vedoucího,",
+        "uk": "- на будь-яку роботу заздалегідь отримати письмовий дозвіл відповідного керівника;"
+      },
+      {
+        "cs": "- ohlásit každý úraz, který utrpěl v areálu společnosti na oddělení Dispečink",
+        "uk": "- про будь-які травми, отримані на території компанії, повідомляти на відділення «Dispečink» (Диспетчер)"
+      },
+      {
+        "cs": "- v případě mimořádné události uposlechnout pokyny vydané zaměstnancem společnosti, velitelem zásahu apod. a řídit se jimi,",
+        "uk": "- у разі надзвичайної ситуації дотримуватись інструкцій співробітника компанії чи командира рятувальної групи;"
+      },
+      {
+        "cs": "- podřídit se kontrole dodržování těchto pokynů ze strany oprávněných osob pověřených kontrolou v areálu společnosti.",
+        "uk": "- не ухилятись від перевірок дотримання даних вимог зі сторони відповідальних осіб, уповноважених на здійснення таких перевірок на території компанії."
+      },
+      {
+        "cs": "V areálu společnosti je zakázáno:",
+        "uk": "На території компанії забороняється:"
+      },
+      {
+        "cs": "- zapůjčovat doklady opravňující ke vjezdu či vstupu do společnosti.",
+        "uk": "- передавати іншим особам документи, що дозволяють в'їжджати чи входити на територію компанії."
+      },
+      {
+        "cs": "Pořizování kopií těchto dokladů je považováno za hrubé porušení legislativa společnosti,",
+        "uk": "Виготовлення копії цих документів є грубим порушенням правил компанії;"
+      },
+      {
+        "cs": "- pohybovat se bez platného vstupního dokladu,",
+        "uk": "- пересуватися без дійсної перепустки;"
+      },
+      {
+        "cs": "- pohybovat se bez viditelného označení názvem nebo logem zhotovitele, nájemce na pracovním oděvu,",
+        "uk": "- пересуватися без візуально помітного логотипу чи назви компанії-виробника чи орендатора на робочому одязі;"
+      },
+      {
+        "cs": "- kouřit a vnášet do společnosti zapalovadla,",
+        "uk": "- курити та вносити запальнички чи сірники на територію компанії;"
+      },
+      {
+        "cs": "- zahájit jakékoli práce bez platného písemného povolení,",
+        "uk": "- розпочинати будь-яку працю без дійсного письмового дозволу;"
+      },
+      {
+        "cs": "- vstupovat pod vlivem alkoholu nebo jiných návykových látek,",
+        "uk": "- приходити під впливом алкоголю чи наркотичних речовин;"
+      },
+      {
+        "cs": "- požívat alkoholické nápoje nebo jiné návykové látky a přinášet je do areálu společnosti,",
+        "uk": "- вживати алкогольні напої чи наркотичні речовини, приносити їх на територію компанії;"
+      },
+      {
+        "cs": "- vstupovat osobám mladším 15 let,",
+        "uk": "- входити особам молодшим 15 років;"
+      },
+      {
+        "cs": "- vstupovat do budov nebo prostorů, kde zaměstnanci zhotovitele, nájemce neplní své úkoly,",
+        "uk": "- входити до будівель чи приміщень, де співробітники компаній-виробників, орендаторів не мають працювати;"
+      },
+      {
+        "cs": "- fotografovat a filmovat bez povolení vydaného společností,",
+        "uk": "- фотографувати чи знімати відео без дозволу компанії;"
+      },
+      {
+        "cs": "- nosit střelné zbraně, střelivo a výbušniny,",
+        "uk": "- носити вогнепальну зброю, набої чи вибухівку;"
+      },
+      {
+        "cs": "- používat elektronické přístroje (mobilní telefony, vysílačky, apod.), neodpovídají-li svým provedením vyznačené zóně nebezpečí výbuchu,",
+        "uk": "- використовувати електронні пристрої (мобільні телефони, рації тощо), якщо їх конструкція не відповідає вимогам вибухонебезпечної зони;"
+      },
+      {
+        "cs": "- vstupovat do prostoru železniční vlečky mimo vyznačené přejezdy,",
+        "uk": "- входити в зону залізничних шляхів за межами позначених переїздів;"
+      },
+      {
+        "cs": "- vstupovat do prostorů pod úrovní terénu,",
+        "uk": "- входити до приміщень нижче рівня землі;"
+      },
+      {
+        "cs": "- znečišťovat areál společnosti a ohrožovat životní prostředí,",
+        "uk": "- забруднювати територію компанії та створювати загрозу для навколишнього середовища;"
+      },
+      {
+        "cs": "- vodit do areálu společnosti zvířata (nevztahuje se na služební psy Policie ČR).",
+        "uk": "- приводити на територію компанії тварин (за виключенням службових собак Поліції ЧР)."
+      },
+      {
+        "cs": "Upozornění řidičům:",
+        "uk": "До уваги водіїв:"
+      },
+      {
+        "cs": "Za bezpečnou jízdu v areálu společnosti plně odpovídá řidič vozidla.",
+        "uk": "Водії автомобілів несуть повну відповідальність за безпеку дорожнього руху на території компанії."
+      },
+      {
+        "cs": "Pro provoz na komunikacích v areálu společnosti platí zákon č. 361/2000 Sb., o provozu na pozemních komunikacích a následující odchylky stanovené místní úpravou:",
+        "uk": "На території компанії діє закон № 361/2000 Sb., «O provozu na pozemních komunikacích» (Закон про дорожній рух), та наступні виключення, встановлені місцевим самоврядуванням:"
+      },
+      {
+        "cs": "- areál společnosti je zónou s nejvyšší dovolenou rychlostí 30 km/h, místně může být dopravními značkami snížena,",
+        "uk": "- територія компанії є зоною з максимальною дозволеною швидкістю 30 км/год (може бути знижено додатковими знаками);"
+      },
+      {
+        "cs": "- zvláštní režim a značení železničních přejezdů,",
+        "uk": "- спеціальний режим та позначення залізничних переїздів;"
+      },
+      {
+        "cs": "- na komunikacích jsou značeny pouze podjezdy nižší než 4,4 m,",
+        "uk": "- окремо позначаються проїзди лише у місцях, де їх висота менше за 4,4 м;"
+      },
+      {
+        "cs": "- křižovatky nejsou až na výjimky označené dopravními značkami - jsou to křižovatky stejného řádu a platí pro ně přednost vozidel přijíždějících zprava, pokud není vodorovným značením nebo dopravní značkou určeno jinak.",
+        "uk": "- перехрестя не позначаються дорожніми знаками, за деякими винятками, тобто це рівнозначні перехрестя, де діє правило пріоритету транспортних засобів, що наближаються праворуч, якщо інше не встановлено дорожньою розміткою чи знаками."
+      },
+      {
+        "cs": "Řidič vozidla je povinen:",
+        "uk": "Водій транспортного засобу зобов'язаний:"
+      },
+      {
+        "cs": "- dát přednost sanitním, požárním a policejním vozidlům, jsou-li v akci,",
+        "uk": "- надавати дорогу автомобілям швидкої допомоги, пожежників і поліції при виконанні їхніх обов'язків;"
+      },
+      {
+        "cs": "- dodržet zákaz vjezdu do budov a výrobních prostorů, bez povolení příslušného vedoucího,",
+        "uk": "- дотримуватись заборони в'їзду до будівель та виробничих цехів без дозволу відповідного керівника;"
+      },
+      {
+        "cs": "- dodržet zákaz držet při jízdě vozidlem v ruce telefon nebo jiné hovorové zařízení,",
+        "uk": "- дотримуватись заборони тримати в руках чи інше комунікаційне обладнання;"
+      },
+      {
+        "cs": "- při couvání v prostoru výrobního zařízení zajistit vždy bezpečné couvání pomocí způsobilé a náležitě poučené osoby (týká se nákladních vozidel),",
+        "uk": "- під час їзди заднім ходом поблизу виробничого обладнання завжди забезпечити безпеку руху за допомогою належним чином проінструктованої особи (стосується вантажівок);"
+      },
+      {
+        "cs": "- při výjezdu z místa ležícího mimo komunikaci dát přednost všem vozidlům jedoucím po komunikaci,",
+        "uk": "- на виїзді з місць поза дороги надавати пріоритет усім транспортним засобам на дорозі;"
+      },
+      {
+        "cs": "- dbát pokynů příslušníků ochrany společnosti, zásahové jednotky a osob oprávněných ke kontrole,",
+        "uk": "- дотримуватись вказівок охоронників компанії, рятувальної групи й осіб, уповноважених здійснювати перевірки;"
+      },
+      {
+        "cs": "- hlásit ihned dopravní nehodu i poškození příslušenství komunikace",
+        "uk": "- негайно повідомляти про ДТП і пошкодження дорожнього обладнання"
+      }
+    ]
+  },
+  {
+    "id": "synthesia-pressure-vessel-test",
+    "slug": "synthesia-pressure-vessel-test",
+    "year": "2019",
+    "words": 549,
+    "excerpt": false,
+    "title": {
+      "en": "Pressure-vessel operator test",
+      "cs": "Test obsluhy tlakových nádob",
+      "ru": "Тест оператора сосудов под давлением"
+    },
+    "blurb": {
+      "en": "Czech → Ukrainian multiple-choice operator exam (549 words).",
+      "cs": "Test s výběrem odpovědí pro obsluhu tlakových nádob CS → UK (549 slov).",
+      "ru": "Тест с выбором ответов для оператора сосудов под давлением CS → UK (549 слов)."
+    },
+    "sourceLang": "cs",
+    "targetLang": "uk",
+    "client": "Synthesia a.s.",
+    "pairs": [
+      {
+        "cs": "TEST Z 1",
+        "uk": "ТЕСТ Z 1"
+      },
+      {
+        "cs": "PRO ZKOUŠKU OBSLUHY TLAKOVÝCH NÁDOB STABILNÍCH",
+        "uk": "ДЛЯ ПЕРЕВІРКИ ЗНАНЬ ОПЕРАТОРА СТАЦІОНАРНИХ ПОСУДИН ПІД ТИСКОМ"
+      },
+      {
+        "cs": "Správnou odpověď označte ve formuláři X",
+        "uk": "Правильну відповідь вкажіть у формулярі X"
+      },
+      {
+        "cs": "Přetlak pracovní látky, který vzniká při normálním provozu",
+        "uk": "Надлишковий тиск робочої речовини, який виникає під час звичайної роботи"
+      },
+      {
+        "cs": "tlakové nádoby stabilní je přetlak:",
+        "uk": "стаціонарної посудини під тиском, носить назву:"
+      },
+      {
+        "cs": "a/ výpočtový",
+        "uk": "a/ розрахунковий"
+      },
+      {
+        "cs": "b/ zkušební",
+        "uk": "b/ пробний"
+      },
+      {
+        "cs": "c/ pracovní",
+        "uk": "c/ робочий"
+      },
+      {
+        "cs": "Jednotkou tlaku, která se používá při provozu TNS je:",
+        "uk": "При експлуатації стаціонарної посудини під тиском використовують таку одиницю вимірювання тиску:"
+      },
+      {
+        "cs": "a/ Pa (kPa)",
+        "uk": "a/ Pa (kPa) [Па, кПа]"
+      },
+      {
+        "cs": "b/ PSI",
+        "uk": "b/ PSI (фунти на кв. дюйм)"
+      },
+      {
+        "cs": "c/ atm",
+        "uk": "c/ atm (атмосфера)"
+      },
+      {
+        "cs": "Zkouška funkčnosti tlakoměru (manometru) se provádí tzv. nulování.",
+        "uk": "Перевірка справності роботи манометрів виконується шляхом обнулення."
+      },
+      {
+        "cs": "To znamená, že se provede:",
+        "uk": "Це означає, що виконуються наступні дії:"
+      },
+      {
+        "cs": "a/ zápis hodnoty tlaku, který ukazuje ručička na tlakoměru",
+        "uk": "a/ записують величину тиску, яку вказує стрілка на манометрі"
+      },
+      {
+        "cs": "b/ kontrola, zda při odpuštění tlaku klesne ručička tlakoměru",
+        "uk": "b/ перевіряють, чи впаде стрілка манометру після зниження тиску"
+      },
+      {
+        "cs": "na nulovou hodnotu",
+        "uk": "на нуль"
+      },
+      {
+        "cs": "c/ zapsání časového intervalu, kdy byl v tlakové nádobě stabilní",
+        "uk": "c/ записують часовий інтервал, коли у стабільній посудині під тиском"
+      },
+      {
+        "cs": "nulový pracovní tlak",
+        "uk": "був нульовий тиск"
+      },
+      {
+        "cs": "Pracovník pověřený obsluhou TNS je povinen:",
+        "uk": "Співробітник, призначений в якості оператора стабільних посудин під тиском, повинен:"
+      },
+      {
+        "cs": "a/ zajistit provedení pravidelné údržby zařízení",
+        "uk": "a/ забезпечити регулярне обслуговування обладнання"
+      },
+      {
+        "cs": "b/ provádět dle plánu revize a zkoušky na zařízení",
+        "uk": "b/ проводити ревізії та випробування обладнання згідно з планом"
+      },
+      {
+        "cs": "c/ při směnném provozu řádně převzít a předat zařízení",
+        "uk": "c/ належним чином передавати та приймати обладнання між змінами"
+      },
+      {
+        "cs": "Přístroj na měření přetlaku se nazývá:",
+        "uk": "Пристрій для вимірювання надлишкового тиску називається:"
+      },
+      {
+        "cs": "a/ vakuometr",
+        "uk": "a/ вакуометр"
+      },
+      {
+        "cs": "b/ teploměr",
+        "uk": "b/ термометр"
+      },
+      {
+        "cs": "c/ tlakoměr",
+        "uk": "c/ манометр"
+      },
+      {
+        "cs": "Uzávěry na tlakovém celku nádoby se musí otevírat a zavírat tak:",
+        "uk": "Запірна арматура елементу посудини під тиском повинна відкриватися та закриватися так:"
+      },
+      {
+        "cs": "a/ aby se předešlo tlakovým rázům a náhlým změnám teplot",
+        "uk": "a/ щоб уникнути стрибків тиску та раптових змін температури"
+      },
+      {
+        "cs": "b/ aby se dosáhlo požadovaných hodnot co nejdříve",
+        "uk": "b/ щоб досягти необхідних параметрів найшвидшим чином"
+      },
+      {
+        "cs": "c/ aby byly vždy při předávání zařízení v uzavřené poloze",
+        "uk": "c/ щоб були завжди закритими на момент передачі обладнання між змінами"
+      },
+      {
+        "cs": "Pracovník pověřený obsluhou TNS je povinen:",
+        "uk": "Співробітник, призначений в якості оператора стабільних посудин під тиском, повинен:"
+      },
+      {
+        "cs": "a/ provádět revize a zkoušky vyhrazeného zařízení",
+        "uk": "a/ проводити ревізії та випробування спеціального обладнання"
+      },
+      {
+        "cs": "b/ rozhodovat o způsobilosti nádoby k provozu",
+        "uk": "b/ приймати рішення про придатність посудини для експлуатації"
+      },
+      {
+        "cs": "c/ hlásit neprodleně každou poruchu, závadu",
+        "uk": "c/ невідкладно повідомляти про будь-які збої, несправності"
+      },
+      {
+        "cs": "Na stupnici tlakoměru je červenou značkou vyznačen pracovní",
+        "uk": "На шкалі манометру червоним кольором позначено робочий"
+      },
+      {
+        "cs": "přetlak tlakové nádoby a to přetlak:",
+        "uk": "тиск посудини під тиском, а саме тиск:"
+      },
+      {
+        "cs": "a/ nejvyšší",
+        "uk": "a/ максимальний"
+      },
+      {
+        "cs": "b/ nejnižší",
+        "uk": "b/ мінімальний"
+      },
+      {
+        "cs": "c/ průměrný",
+        "uk": "c/ середній"
+      },
+      {
+        "cs": "Přezkoušení pracovníků pověřených obsluhou nádob se provádí",
+        "uk": "Повторний іспит для співробітників, призначених в якості операторів посудин під тиском, проводиться"
+      },
+      {
+        "cs": "opakovaným přezkušováním v termínu:",
+        "uk": "в наступний термін:"
+      },
+      {
+        "cs": "a/ jedenkrát ročně",
+        "uk": "a/ раз на рік"
+      },
+      {
+        "cs": "b/ jedenkrát za 5 let",
+        "uk": "b/ раз на 5 років"
+      },
+      {
+        "cs": "c/ jedenkrát za 3 roky",
+        "uk": "c/ раз на 3 роки"
+      },
+      {
+        "cs": "10.",
+        "uk": "10."
+      },
+      {
+        "cs": "Tlaková nádoba musí být ihned odstavena z provozu:",
+        "uk": "Посудина під тиском має бути негайно виведена з експлуатації:"
+      },
+      {
+        "cs": "a/ je-li v provozu déle než 24 hodin",
+        "uk": "a/ якщо відпрацювала більше 24 годин"
+      },
+      {
+        "cs": "b/ při vzniku deformací na stěnách tlakového celku",
+        "uk": "b/ у разі деформацій стінки елемента під тиском"
+      },
+      {
+        "cs": "c/ při nepříznivých povětrnostních podmínkách",
+        "uk": "c/ при несприятливих погодних умовах"
+      },
+      {
+        "cs": "11.",
+        "uk": "11."
+      },
+      {
+        "cs": "Otevírací přetlak pojistného ventilu se rovná:",
+        "uk": "Тиск відкриття запобіжного клапану дорівнює:"
+      },
+      {
+        "cs": "a/ najížděcímu přetlaku po odstavení nádoby",
+        "uk": "a/ надлишковому тиску запуску посудини після її простою"
+      },
+      {
+        "cs": "b/ nejvyššímu pracovnímu přetlaku v nádobě",
+        "uk": "b/ максимальному робочому тиску посудини"
+      },
+      {
+        "cs": "c/ zkušebnímu přetlaku pro zkoušku nádoby",
+        "uk": "c/ пробному тиску для випробування посудини"
+      },
+      {
+        "cs": "12.",
+        "uk": "12."
+      },
+      {
+        "cs": "Pracovník pro obsluhu tlakových nádob musí být:",
+        "uk": "Для експлуатації посудин під тиском співробітник повинен:"
+      },
+      {
+        "cs": "a/ starší 21 let a pracuje ve firmě minimálně 5 let",
+        "uk": "a/ бути старшим за 21 рік та відпрацювати у компанії принаймні 5 років"
+      },
+      {
+        "cs": "b/ vyučený ve strojním oboru",
+        "uk": "b/ мати освіту у галузі машинобудування"
+      },
+      {
+        "cs": "c/ pověřený provozovatelem a přezkoušený",
+        "uk": "c/ бути призначеним компанією та пройти тестування"
+      },
+      {
+        "cs": "13.",
+        "uk": "13."
+      },
+      {
+        "cs": "Odkalování vzdušníků se provádí:",
+        "uk": "Дренаж повітряних баків проводиться:"
+      },
+      {
+        "cs": "a/ při zkušebním přetlaku",
+        "uk": "a/ з пробним тиском"
+      },
+      {
+        "cs": "b/ po odtlakování nádoby",
+        "uk": "b/ після спуску надлишкового тиску"
+      },
+      {
+        "cs": "c/ při pracovním přetlaku",
+        "uk": "c/ з робочим тиском"
+      },
+      {
+        "cs": "14.",
+        "uk": "14."
+      },
+      {
+        "cs": "Vznikne-li na tlakové nádobě trhlina, pak nádoba:",
+        "uk": "Якщо у посудині під тиском виникла тріщина:"
+      },
+      {
+        "cs": "a/ musí být ochlazována vodou",
+        "uk": "a/ її слід охолодити водою"
+      },
+      {
+        "cs": "b/ musí být ihned odstavena z provozu",
+        "uk": "b/ її слід негайно вивести з експлуатації"
+      },
+      {
+        "cs": "c/ může pokračovat v provozu",
+        "uk": "c/ можна використовувати далі"
+      },
+      {
+        "cs": "15.",
+        "uk": "15."
+      },
+      {
+        "cs": "Za účelem zajištění bezpečnosti provozu TNS je nádoba vybavena",
+        "uk": "З метою безпеки експлуатації стаціонарні посудини під тиском оснащені"
+      },
+      {
+        "cs": "bezpečnostní výstrojí.",
+        "uk": "захисним обладнанням."
+      },
+      {
+        "cs": "Mezi tato zařízení patří:",
+        "uk": "До такого обладнання відноситься:"
+      },
+      {
+        "cs": "a/ pojistný ventil",
+        "uk": "a/ запобіжний клапан"
+      },
+      {
+        "cs": "b/ skleněné průhledítko",
+        "uk": "b/ оглядове скло"
+      },
+      {
+        "cs": "c/ přístupová plošina",
+        "uk": "c/ платформа для доступу"
+      },
+      {
+        "cs": "16.",
+        "uk": "16."
+      },
+      {
+        "cs": "Znát, ovládat a obsluhovat zařízení na svém pracovišti, aby byla",
+        "uk": "Знання та володіння навичками з керування та експлуатації всього обладнання на своєму робочому місці з метою"
+      },
+      {
+        "cs": "bezpečnost zajištěna:",
+        "uk": "забезпечення безпеки:"
+      },
+      {
+        "cs": "a/ je obsluha povinna",
+        "uk": "a/ є обов'язком оператора"
+      },
+      {
+        "cs": "b/ není obsluha povinna",
+        "uk": "b/ є необов'язковим для оператора"
+      },
+      {
+        "cs": "c/ obsluha provádí dle vlastního uvážení",
+        "uk": "c/ оператор виконує на власний розсуд"
+      },
+      {
+        "cs": "17.",
+        "uk": "17."
+      },
+      {
+        "cs": "Mezi základní povinnosti obsluhy TNS patří:",
+        "uk": "Одним з основних обов'язків оператора стаціонарних посудин під тиском є:"
+      },
+      {
+        "cs": "a/ provádět provozní záznamy o provozu TNS",
+        "uk": "a/ ведення робочої документації стосовно їх експлуатації"
+      },
+      {
+        "cs": "b/ provádět revize TNS dle plánu revizí",
+        "uk": "b/ проведення ревізій згідно плану ревізій"
+      },
+      {
+        "cs": "c/ vést evidenci všech TNS a uložit jejich dokumentaci",
+        "uk": "c/ реєстрація усіх посудин під тиском та зберігання документації"
+      },
+      {
+        "cs": "18.",
+        "uk": "18."
+      },
+      {
+        "cs": "Pojistné ventily se zpravidla umísťují na tlakových",
+        "uk": "Запобіжні клапани на посудинах під тиском, як правило,"
+      },
+      {
+        "cs": "nádobách v místě:",
+        "uk": "розташовані у місці:"
+      },
+      {
+        "cs": "a/ nejnižším",
+        "uk": "a/ найнижчому"
+      },
+      {
+        "cs": "b/ nejvyšším",
+        "uk": "b/ найвищому"
+      },
+      {
+        "cs": "c/ dle uvážení",
+        "uk": "c/ на власний розсуд"
+      },
+      {
+        "cs": "19.",
+        "uk": "19."
+      },
+      {
+        "cs": "Přítomnost nadřízeného pracovníka na pracovišti obsluhy TNS:",
+        "uk": "Присутність керівника на робочому місці оператора посудин під тиском:"
+      },
+      {
+        "cs": "a/ zbavuje obsluhu zodpovědnosti za provoz nádob",
+        "uk": "a/ звільняє оператора від відповідальності за експлуатацію посудин"
+      },
+      {
+        "cs": "b/ zbavuje obsluhu zodpovědnosti za provoz nádob pouze",
+        "uk": "b/ звільняє оператора від відповідальності за експлуатацію посудин тільки"
+      },
+      {
+        "cs": "v průběhu noční směny",
+        "uk": "під час нічної зміни"
+      },
+      {
+        "cs": "c/ nezbavuje obsluhu zodpovědnosti za provoz nádob",
+        "uk": "c/ не звільняє оператора від відповідальності за експлуатацію посудин"
+      },
+      {
+        "cs": "20.",
+        "uk": "20."
+      },
+      {
+        "cs": "Pracovník pověřený obsluhou TNS je povinen:",
+        "uk": "Співробітник, призначений в якості оператора стабільних посудин під тиском, повинен:"
+      },
+      {
+        "cs": "a/ zajistit provedení pravidelné údržby tlakových nádob",
+        "uk": "a/ забезпечити регулярне обслуговування посудин під тиском"
+      },
+      {
+        "cs": "b/ dbát o pořádek a přístupnost v prostoru umístění nádoby",
+        "uk": "b/ дотримувати порядку та доступності у місцевості розташування посудини;"
+      },
+      {
+        "cs": "c/ provádět dle plánu revize a zkoušky nádob",
+        "uk": "c/ проводити ревізії та випробування посудин згідно з планом"
+      }
+    ]
+  },
+  {
+    "id": "synthesia-nitric-acid-excerpt",
+    "slug": "synthesia-nitric-acid-excerpt",
+    "year": "2018",
+    "words": null,
+    "excerpt": true,
+    "title": {
+      "en": "Nitric-acid area safety rules (excerpt)",
+      "cs": "Bezpečnostní pokyny pro oddělení kyseliny dusičné (ukázka)",
+      "ru": "Правила безопасности зоны азотной кислоты (фрагмент)"
+    },
+    "blurb": {
+      "en": "Excerpt only: information on nitric acid from the contractor safety rules. Internal phone numbers and personal contact details are removed.",
+      "cs": "Pouze úryvek: informace o kyselině dusičné z pokynů pro externí firmy. Interní telefonní čísla a osobní kontakty jsou odstraněny.",
+      "ru": "Только фрагмент: сведения об азотной кислоте из правил для внешних подрядчиков. Внутренние телефоны и личные контакты удалены."
+    },
+    "sourceLang": "cs",
+    "targetLang": "uk",
+    "client": "Synthesia a.s.",
+    "pairs": [
+      {
+        "cs": "Informace o kyselině dusičné",
+        "uk": "Інформація про нітратну кислоту"
+      },
+      {
+        "cs": "Fyzikální a chemické vlastnosti:",
+        "uk": "Фізичні та хімічні властивості:"
+      },
+      {
+        "cs": "Kyselina dusičná je bezbarvá kapalina, případně citrónově žluté barvy.",
+        "uk": "Нітратна кислота є рідиною без кольору, іноді лимонно-жовтого кольору."
+      },
+      {
+        "cs": "Čistá látka má výrazný tlak par při pokojové teplotě, páry jsou mísitelné s vlhkým vzduchem a s vodou ve všech poměrech.",
+        "uk": "У чистому вигляді при кімнатній температурі помітно випарюється, а її пари добре змішуються з вологим повітрям і водою при любих пропорціях."
+      },
+      {
+        "cs": "Kyselina má časem obvykle žlutavou barvu způsobenou světlem podporovaným pomalým rozkladem kyseliny.",
+        "uk": "Через деякий час кислота зазвичай отримує жовтуватий колір в результаті дії світла та повільного розкладання самої кислоти."
+      },
+      {
+        "cs": "Páry kyseliny dusičné a \"\"nitrózní plyny\"\" neboli oxidy dusíku\"\" (směs NO2, NO, N2O3, N2O4) jsou vysoce toxické, zákeřné ve svém působení a schopné způsobit těžká postižení nebo smrt.",
+        "uk": "Пари нітратної кислоти, \"\"азотовмісні гази\"\" чи \"\"оксиди азоту\"\" (суміш NO2, NO, N2O3, N2O4) мають високо токсичну дію та можуть непомітно спричинити сильну шкоду для здоров'я або викликати смерть."
+      },
+      {
+        "cs": "Míra postižení, projevy a symptomy otravy a způsoby nutného ošetření závisí na koncentraci některých toxických substancí, době působení a citlivosti jednotlivce.",
+        "uk": "Ступінь шкоди, ознаки й симптоми отруєння та необхідні методи лікування залежать від концентрації деяких токсичних речовин, тривалості їх дії на людину та її особистої чутливості."
+      }
+    ]
+  }
+]

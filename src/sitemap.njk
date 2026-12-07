@@ -26,4 +26,13 @@ eleventyExcludeFromCollections: true
     <lastmod>{{ post.date | htmlDateString }}</lastmod>
   </url>
 {% endfor %}
+{% for sample in workSamples.synthesia %}
+  <url>
+    <loc>{{ ('/en/samples/' + sample.slug + '/') | canonicalUrl(site.url) }}</loc>
+    {% for alt in site.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ alt.locale }}" href="{{ ('/' + alt.id + '/samples/' + sample.slug + '/') | canonicalUrl(site.url) }}"/>
+    {% endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ ('/en/samples/' + sample.slug + '/') | canonicalUrl(site.url) }}"/>
+  </url>
+{% endfor %}
 </urlset>

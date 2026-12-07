@@ -3,6 +3,7 @@
     {
       "id": "forestry-revision",
       "year": "2026",
+      "sortYear": 2026,
       "industry": {
         "en": "Agricultural and construction machinery",
         "cs": "Zemědělská a stavební technika",
@@ -13,6 +14,7 @@
         "cs": "EN → UK",
         "ru": "EN → UK"
       },
+      "pairKey": "en-uk",
       "service": {
         "en": "Revision",
         "cs": "Revize",
@@ -33,20 +35,36 @@
         "cs": "~22 tis. slov",
         "ru": "~22 тыс. слов"
       },
-      "challenges": [],
+      "software": {
+        "en": "memoQ (mqdf projects, statistics); source/target DOCX, including image-rich files and a separate picture-text sheet; PDF page excerpt.",
+        "cs": "memoQ (projekty mqdf, statistiky); zdrojové/cílové DOCX včetně souborů s obrázky a samostatného listu s textem v obrázcích; výřez PDF.",
+        "ru": "memoQ (проекты mqdf, статистика); исходные/целевые DOCX, в том числе файлы с изображениями и отдельный лист с текстом на картинках; выдержка PDF."
+      },
+      "keyChallenges": {
+        "en": "Revision of TM- and MT-pretranslated text (in one 2026 job: 33% TM, 45% MT, 51% locked segments, 200 tags, 21% repetitions); heavy image-rich DOCX; text inside pictures handled separately.",
+        "cs": "Revize textu předvyplněného z TM a MT (v jedné zakázce 2026: 33 % TM, 45 % MT, 51 % uzamčených segmentů, 200 tagů, 21 % repetic); velmi těžké DOCX s obrázky; text v obrázcích zvlášť.",
+        "ru": "Редактура текста, заранее заполненного из TM и MT (в одном заказе 2026: 33 % TM, 45 % MT, 51 % заблокированных сегментов, 200 тегов, 21 % повторов); тяжёлые DOCX с изображениями; текст на картинках отдельно."
+      },
       "client": {
         "en": "",
         "cs": "",
         "ru": ""
       },
       "clientAllowed": false,
-      "sample": "",
-      "specializations": ["agri"],
-      "docTypes": ["operator-manuals", "manuals"]
+      "clientNda": true,
+      "samples": [],
+      "specializations": [
+        "agri"
+      ],
+      "docTypes": [
+        "operator-manuals",
+        "manuals"
+      ]
     },
     {
       "id": "plant-instructions",
       "year": "2022–2026",
+      "sortYear": 2026,
       "industry": {
         "en": "Automotive and manufacturing",
         "cs": "Automobilový průmysl a výroba",
@@ -57,6 +75,7 @@
         "cs": "CS → UK",
         "ru": "CS → UK"
       },
+      "pairKey": "cs-uk",
       "service": {
         "en": "Translation and post-editing",
         "cs": "Překlad a post-editing",
@@ -68,29 +87,529 @@
         "ru": "Рабочие инструкции и обучение по технике безопасности на производстве"
       },
       "description": {
-        "en": "Plant work instructions and safety training for automotive and tyre manufacturing. Translation memory and termbase built for the account.",
-        "cs": "Pracovní instrukce a školení bezpečnosti pro automobilovou a pneumatikářskou výrobu. Pro účet byla vytvořena překladová paměť a terminologická databáze.",
-        "ru": "Рабочие инструкции и обучение по технике безопасности для автомобильного и шинного производства. Для аккаунта собраны память переводов и терминологическая база."
+        "en": "Plant work instructions and safety training for automotive and tyre manufacturing, including Continental. Translation memory and termbase built for the account.",
+        "cs": "Pracovní instrukce a školení bezpečnosti pro automobilovou a pneumatikářskou výrobu, včetně Continental. Pro účet byla vytvořena překladová paměť a terminologická databáze.",
+        "ru": "Рабочие инструкции и обучение по технике безопасности для автомобильного и шинного производства, включая Continental. Для аккаунта собраны память переводов и терминологическая база."
       },
       "volume": {
         "en": "~364k words",
         "cs": "~364 tis. slov",
         "ru": "~364 тыс. слов"
       },
-      "challenges": [],
+      "software": {
+        "en": "Phrase/Memsource mxliff (to Oct 2024), then Trados packages/sdlxliff; XLSX source forms; dedicated Continental CS–UK TM.",
+        "cs": "Phrase/Memsource mxliff (do října 2024), poté balíčky Trados/sdlxliff; zdrojové formuláře XLSX; dedikovaná TM Continental CS–UK.",
+        "ru": "Phrase/Memsource mxliff (до октября 2024), затем пакеты Trados/sdlxliff; исходные формы XLSX; отдельная TM Continental CS–UK."
+      },
+      "keyChallenges": {
+        "en": "Short, repeated, tag-heavy XLSX work-instruction segments; terminology consistency across four-plus years via a built-up TM; frequent small jobs and post-editing of pre-translated segments from 2025.",
+        "cs": "Krátké, opakované a tagově husté segmenty v XLSX pracovních instrukcích; terminologická konzistence přes více než čtyři roky díky budované TM; časté malé zakázky a post-editing předpřeložených segmentů od roku 2025.",
+        "ru": "Короткие, повторяющиеся и насыщенные тегами сегменты XLSX рабочих инструкций; терминологическая согласованность более четырёх лет за счёт накопленной TM; частые небольшие заказы и постредактирование предварительно переведённых сегментов с 2025 года."
+      },
+      "client": {
+        "en": "Continental",
+        "cs": "Continental",
+        "ru": "Continental"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "automotive",
+        "safety-chemical"
+      ],
+      "docTypes": [
+        "work-instructions",
+        "safety",
+        "training"
+      ]
+    },
+    {
+      "id": "german-car-manuals",
+      "year": "2022–2024",
+      "sortYear": 2024,
+      "industry": {
+        "en": "Automotive and manufacturing",
+        "cs": "Automobilový průmysl a výroba",
+        "ru": "Автомобильная промышленность и производство"
+      },
+      "pair": {
+        "en": "DE → UK",
+        "cs": "DE → UK",
+        "ru": "DE → UK"
+      },
+      "pairKey": "de-uk",
+      "service": {
+        "en": "Editing",
+        "cs": "Redakce",
+        "ru": "Редактирование"
+      },
+      "title": {
+        "en": "German car manuals",
+        "cs": "Manuály německých automobilů",
+        "ru": "Руководства немецких автомобилей"
+      },
+      "description": {
+        "en": "Editing of pre-translated vehicle owner manuals for a German car manufacturer.",
+        "cs": "Redakce předpřeložených návodů k obsluze vozidel německého výrobce automobilů.",
+        "ru": "Редактирование предварительно переведённых руководств владельца для немецкого автопроизводителя."
+      },
+      "volume": {
+        "en": "~37k words",
+        "cs": "~37 tis. slov",
+        "ru": "~37 тыс. слов"
+      },
+      "software": {
+        "en": "Trados Studio (sdlppx/sdlrpx packages, Analyze and Verify reports); XML topics with TM pre-translation.",
+        "cs": "Trados Studio (balíčky sdlppx/sdlrpx, reporty Analyze a Verify); XML topic soubory s předpřekladem z TM.",
+        "ru": "Trados Studio (пакеты sdlppx/sdlrpx, отчёты Analyze и Verify); XML-топики с предпереводом из TM."
+      },
+      "keyChallenges": {
+        "en": "In later runs almost all text was pre-translated (editing only); tag- and placeable-dense XML topics; frequent Verify-report passes.",
+        "cs": "V pozdějších bězích byl téměř veškerý text předpřeložený (pouze redakce); XML topic soubory husté na tagy a placeables; časté průchody Verify.",
+        "ru": "В более поздних прогонах почти весь текст был предварительно переведён (только редактура); XML-топики с высокой плотностью тегов и placeable; частые проверки Verify."
+      },
       "client": {
         "en": "",
         "cs": "",
         "ru": ""
       },
       "clientAllowed": false,
-      "sample": "",
-      "specializations": ["automotive", "safety-chemical"],
-      "docTypes": ["work-instructions", "safety", "training"]
+      "samples": [],
+      "specializations": [
+        "automotive"
+      ],
+      "docTypes": [
+        "operator-manuals",
+        "manuals"
+      ]
+    },
+    {
+      "id": "tyre-plant-ppe",
+      "year": "2023–2024",
+      "sortYear": 2024,
+      "industry": {
+        "en": "Occupational safety and chemical industry",
+        "cs": "BOZP a chemický průmysl",
+        "ru": "Охрана труда и химическая промышленность"
+      },
+      "pair": {
+        "en": "CS → UK",
+        "cs": "CS → UK",
+        "ru": "CS → UK"
+      },
+      "pairKey": "cs-uk",
+      "service": {
+        "en": "Translation",
+        "cs": "Překlad",
+        "ru": "Перевод"
+      },
+      "title": {
+        "en": "Tyre-plant safety register and PPE documents",
+        "cs": "Registr rizik a dokumenty OOPP pneumatikárny",
+        "ru": "Реестр рисков и документы СИЗ шинного завода"
+      },
+      "description": {
+        "en": "Safety risk register and PPE / chemical-safety documents for a tyre manufacturing plant.",
+        "cs": "Registr rizik BOZP a dokumenty OOPP / chemické bezpečnosti pro pneumatikárnu.",
+        "ru": "Реестр рисков по охране труда и документы СИЗ / химической безопасности для шинного завода."
+      },
+      "volume": {
+        "en": "~22k words",
+        "cs": "~22 tis. slov",
+        "ru": "~22 тыс. слов"
+      },
+      "software": {
+        "en": "Phrase/Memsource mxliff; XLSM/XLSX source with macros; DOC.",
+        "cs": "Phrase/Memsource mxliff; zdroj XLSM/XLSX s makry; DOC.",
+        "ru": "Phrase/Memsource mxliff; исходники XLSM/XLSX с макросами; DOC."
+      },
+      "keyChallenges": {
+        "en": "Large Excel risk register with repeated hazard phrases; PPE and chemical-safety terminology.",
+        "cs": "Velký Excel registr rizik s opakovanými frázemi nebezpečí; terminologie OOPP a chemické bezpečnosti.",
+        "ru": "Крупный Excel-реестр рисков с повторяющимися формулировками опасностей; терминология СИЗ и химической безопасности."
+      },
+      "client": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "clientAllowed": false,
+      "samples": [],
+      "specializations": [
+        "safety-chemical",
+        "automotive"
+      ],
+      "docTypes": [
+        "safety",
+        "regulatory",
+        "training"
+      ]
+    },
+    {
+      "id": "fire-suppression-specs",
+      "year": "2023",
+      "sortYear": 2023,
+      "industry": {
+        "en": "Occupational safety and chemical industry",
+        "cs": "BOZP a chemický průmysl",
+        "ru": "Охрана труда и химическая промышленность"
+      },
+      "pair": {
+        "en": "CS → UK",
+        "cs": "CS → UK",
+        "ru": "CS → UK"
+      },
+      "pairKey": "cs-uk",
+      "service": {
+        "en": "Translation",
+        "cs": "Překлад",
+        "ru": "Перевод"
+      },
+      "title": {
+        "en": "Fire-suppression system specifications",
+        "cs": "Technické podmínky samozhášecího systému",
+        "ru": "Технические условия системы пожаротушения"
+      },
+      "description": {
+        "en": "Technical conditions for a gas fire-suppression system, translated against Ukrainian national standards.",
+        "cs": "Technické podmínky plynového samozhášecího systému, překládané podle ukrajinských národních norem.",
+        "ru": "Технические условия газовой системы пожаротушения в опоре на украинские национальные стандарты."
+      },
+      "volume": {
+        "en": "~1.7k words",
+        "cs": "~1,7 tis. slov",
+        "ru": "~1,7 тыс. слов"
+      },
+      "software": {
+        "en": "Trados sdlxliff; DOCX source; Ukrainian DSTU / EN standards as reference.",
+        "cs": "Trados sdlxliff; zdroj DOCX; ukrajinské normy DSTU / EN jako reference.",
+        "ru": "Trados sdlxliff; исходник DOCX; украинские стандарты DSTU / EN как справочники."
+      },
+      "keyChallenges": {
+        "en": "Aligning Czech technical conditions with official Ukrainian DSTU terminology (reference standards supplied).",
+        "cs": "Sladění českých technických podmínek s oficiální terminologií ukrajinských norem DSTU (dodané referenční normy).",
+        "ru": "Согласование чешских технических условий с официальной терминологией украинских стандартов DSTU (предоставленные справочные нормы)."
+      },
+      "client": {
+        "en": "",
+        "cs": "",
+        "ru": ""
+      },
+      "clientAllowed": false,
+      "samples": [],
+      "specializations": [
+        "safety-chemical"
+      ],
+      "docTypes": [
+        "specifications",
+        "regulatory"
+      ]
+    },
+    {
+      "id": "caterpillar-docs",
+      "year": "2013–2023",
+      "sortYear": 2023,
+      "industry": {
+        "en": "Agricultural and construction machinery",
+        "cs": "Zemědělská a stavební technika",
+        "ru": "Сельскохозяйственная и строительная техника"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "QA, translation and post-editing",
+        "cs": "QA, překlad a post-editing",
+        "ru": "QA, перевод и постредактирование"
+      },
+      "title": {
+        "en": "Caterpillar equipment documentation",
+        "cs": "Dokumentace techniky Caterpillar",
+        "ru": "Документация техники Caterpillar"
+      },
+      "description": {
+        "en": "Localisation QA (2013–2015) and later translation / MT post-editing of earth-moving and mining equipment documentation.",
+        "cs": "Lokalizační QA (2013–2015) a později překlad / MT post-editing dokumentace zemních a důlních strojů.",
+        "ru": "Локализационный QA (2013–2015) и позднее перевод / MT-постредактирование документации землеройной и горной техники."
+      },
+      "volume": {
+        "en": "~107k words",
+        "cs": "~107 tis. slov",
+        "ru": "~107 тыс. слов"
+      },
+      "software": {
+        "en": "XLZ packages (IDML/CSV exchange), IDML layout text, CSV item-data lists; client RU master glossary and style guide for MTPE.",
+        "cs": "Balíčky XLZ (výměna IDML/CSV), text v IDML, CSV seznamy položek; klientský ruský master glossary a style guide pro MTPE.",
+        "ru": "Пакеты XLZ (обмен IDML/CSV), текст в IDML, CSV-списки позиций; клиентский русский master glossary и style guide для MTPE."
+      },
+      "keyChallenges": {
+        "en": "MTPE under client-specific instructions with a master glossary and style guide; IDML layout text; mix of installation manuals and string translation.",
+        "cs": "MTPE podle klientských instrukcí s master glossary a style guide; text v IDML sazbě; mix instalačních manuálů a překladu řetězců.",
+        "ru": "MTPE по клиентским инструкциям с master glossary и style guide; текст в вёрстке IDML; сочетание руководств по установке и перевода строк."
+      },
+      "client": {
+        "en": "Caterpillar",
+        "cs": "Caterpillar",
+        "ru": "Caterpillar"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "agri"
+      ],
+      "docTypes": [
+        "manuals",
+        "maintenance",
+        "software-ui"
+      ]
+    },
+    {
+      "id": "dell-it-docs",
+      "year": "2016–2023",
+      "sortYear": 2023,
+      "industry": {
+        "en": "IT and software localisation",
+        "cs": "IT a lokalizace softwaru",
+        "ru": "IT и локализация ПО"
+      },
+      "pair": {
+        "en": "EN → RU / UK",
+        "cs": "EN → RU / UK",
+        "ru": "EN → RU / UK"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Translation, editing and MT post-editing",
+        "cs": "Překlad, redakce a MT post-editing",
+        "ru": "Перевод, редактура и MT-постредактирование"
+      },
+      "title": {
+        "en": "Dell IT hardware documentation",
+        "cs": "Dokumentace IT hardwaru Dell",
+        "ru": "Документация ИТ-оборудования Dell"
+      },
+      "description": {
+        "en": "Weekly-batch IT hardware documentation, including a large share of MT post-editing.",
+        "cs": "Dokumentace IT hardwaru v týdenních dávkách, včetně velkého podílu MT post-editingu.",
+        "ru": "Документация ИТ-оборудования недельными партиями, включая большую долю MT-постредактирования."
+      },
+      "volume": {
+        "en": "~547k words (incl. ~317k MTPE)",
+        "cs": "~547 tis. slov (vč. ~317 tis. MTPE)",
+        "ru": "~547 тыс. слов (вкл. ~317 тыс. MTPE)"
+      },
+      "software": {
+        "en": "Trados Studio (sdlproj, sdlxliff, TM); MultiTerm; Dell language toolbox with custom QA rules (.rul) and do-not-translate list.",
+        "cs": "Trados Studio (sdlproj, sdlxliff, TM); MultiTerm; Dell language toolbox s vlastními QA pravidly (.rul) a seznamem DNT.",
+        "ru": "Trados Studio (sdlproj, sdlxliff, TM); MultiTerm; Dell language toolbox с собственными правилами QA (.rul) и списком DNT."
+      },
+      "keyChallenges": {
+        "en": "MT post-editing at scale; heavily TM-leveraged files; custom term/punctuation QA rules; UI text with many placeables.",
+        "cs": "MT post-editing ve velkém objemu; silně TM-využité soubory; vlastní QA pravidla pro termíny a interpunkci; UI text s mnoha placeables.",
+        "ru": "MT-постредактирование на большом объёме; файлы с высокой долей совпадений TM; собственные правила QA по терминам и пунктуации; UI-текст с множеством placeable."
+      },
+      "client": {
+        "en": "Dell",
+        "cs": "Dell",
+        "ru": "Dell"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "it-software"
+      ],
+      "docTypes": [
+        "software-docs",
+        "software-ui",
+        "manuals"
+      ]
+    },
+    {
+      "id": "autodesk-lqa",
+      "year": "2016–2022",
+      "sortYear": 2022,
+      "industry": {
+        "en": "IT and software localisation",
+        "cs": "IT a lokalizace softwaru",
+        "ru": "IT и локализация ПО"
+      },
+      "pair": {
+        "en": "EN → RU / UK",
+        "cs": "EN → RU / UK",
+        "ru": "EN → RU / UK"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Linguistic QA",
+        "cs": "Jazykové QA",
+        "ru": "Лингвистический QA"
+      },
+      "title": {
+        "en": "Autodesk LQA reviews",
+        "cs": "LQA kontroly Autodesk",
+        "ru": "LQA-проверки Autodesk"
+      },
+      "description": {
+        "en": "Linguistic quality assessment / LQS review tasks for Autodesk products.",
+        "cs": "Úlohy linguistic quality assessment / LQS pro produkty Autodesk.",
+        "ru": "Задачи linguistic quality assessment / LQS по продуктам Autodesk."
+      },
+      "volume": {
+        "en": "100+ LQA task rows",
+        "cs": "100+ řádků LQA úloh",
+        "ru": "100+ строк задач LQA"
+      },
+      "software": {
+        "en": "LQA/LQS review workflow (tooling not further evidenced in project files).",
+        "cs": "Workflow LQA/LQS (další nástroje v projektových souborech nejsou doloženy).",
+        "ru": "Процесс LQA/LQS (дополнительные инструменты в проектных файлах не подтверждены)."
+      },
+      "keyChallenges": {
+        "en": "Repeated LQA scorecard work across multiple years; volume is task-count heavy rather than word-count heavy.",
+        "cs": "Opakovaná práce se scorecardy LQA napříč lety; objem je spíš v počtu úloh než ve slovech.",
+        "ru": "Повторяющаяся работа со scorecard LQA на протяжении лет; объём больше в числе задач, чем в словах."
+      },
+      "client": {
+        "en": "Autodesk",
+        "cs": "Autodesk",
+        "ru": "Autodesk"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "it-software"
+      ],
+      "docTypes": [
+        "software-ui",
+        "software-docs"
+      ]
+    },
+    {
+      "id": "microsoft-azure",
+      "year": "2021–2022",
+      "sortYear": 2022,
+      "industry": {
+        "en": "IT and software localisation",
+        "cs": "IT a lokalizace softwaru",
+        "ru": "IT и локализация ПО"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Translation and editing",
+        "cs": "Překlad a redakce",
+        "ru": "Перевод и редактура"
+      },
+      "title": {
+        "en": "Microsoft Azure documentation",
+        "cs": "Dokumentace Microsoft Azure",
+        "ru": "Документация Microsoft Azure"
+      },
+      "description": {
+        "en": "Translation and editing of Azure documentation.",
+        "cs": "Překlad a redakce dokumentace Azure.",
+        "ru": "Перевод и редактура документации Azure."
+      },
+      "volume": {
+        "en": "~112k words",
+        "cs": "~112 tis. slov",
+        "ru": "~112 тыс. слов"
+      },
+      "software": {
+        "en": "Phrase/Memsource (mxliff from Markdown-derived XLIFF); Microsoft Term Collection and style guides as reference.",
+        "cs": "Phrase/Memsource (mxliff z XLIFF odvozeného z Markdownu); Microsoft Term Collection a style guides jako reference.",
+        "ru": "Phrase/Memsource (mxliff из XLIFF на основе Markdown); Microsoft Term Collection и style guides как справочники."
+      },
+      "keyChallenges": {
+        "en": "Markdown-derived XLIFF with code/placeholders in troubleshooting articles; strict Microsoft terminology and style; MT-assisted (“augmented”) translation step.",
+        "cs": "XLIFF z Markdownu s kódem a placeholdery v troubleshootovacích článcích; přísná microsoftí terminologie a styl; krok překladu s MT asistencí („augmented“).",
+        "ru": "XLIFF из Markdown с кодом и плейсхолдерами в статьях troubleshooting; строгая терминология и стиль Microsoft; шаг перевода с поддержкой MT («augmented»)."
+      },
+      "client": {
+        "en": "Microsoft",
+        "cs": "Microsoft",
+        "ru": "Microsoft"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "it-software"
+      ],
+      "docTypes": [
+        "software-docs"
+      ]
+    },
+    {
+      "id": "john-deere-editing",
+      "year": "2021",
+      "sortYear": 2021,
+      "industry": {
+        "en": "Agricultural and construction machinery",
+        "cs": "Zemědělská a stavební technika",
+        "ru": "Сельскохозяйственная и строительная техника"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Editing",
+        "cs": "Redakce",
+        "ru": "Редактирование"
+      },
+      "title": {
+        "en": "John Deere agricultural machinery editing",
+        "cs": "Redakce dokumentace John Deere",
+        "ru": "Редактура документации John Deere"
+      },
+      "description": {
+        "en": "Editing of agricultural machinery documentation delivered in monthly batches.",
+        "cs": "Redakce dokumentace zemědělské techniky dodávané v měsíčních dávkách.",
+        "ru": "Редактура документации сельхозтехники, поставляемой месячными партиями."
+      },
+      "volume": {
+        "en": "~470k words",
+        "cs": "~470 tis. slov",
+        "ru": "~470 тыс. слов"
+      },
+      "software": {
+        "en": "Client-specific editing workflow (tool and file formats not evidenced in retained project folders).",
+        "cs": "Klientský redakční workflow (nástroj a formáty souborů v dochovaných projektových složkách nejsou doloženy).",
+        "ru": "Клиентский редакционный процесс (инструмент и форматы файлов в сохранённых проектных папках не подтверждены)."
+      },
+      "keyChallenges": {
+        "en": "Largest single account by edited words: about 467k edited in ten months, in monthly “Extended” batches (up to ~73k words in one report line).",
+        "cs": "Největší účet podle editovaných slov: kolem 467 tis. slov za deset měsíců, v měsíčních dávkách „Extended“ (až ~73 tis. slov v jednom reportovém řádku).",
+        "ru": "Крупнейший аккаунт по отредактированным словам: около 467 тыс. слов за десять месяцев, месячными партиями «Extended» (до ~73 тыс. слов в одной строке отчёта)."
+      },
+      "client": {
+        "en": "John Deere",
+        "cs": "John Deere",
+        "ru": "John Deere"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "agri"
+      ],
+      "docTypes": [
+        "manuals",
+        "maintenance"
+      ]
     },
     {
       "id": "nuclear-waste-report",
       "year": "2020",
+      "sortYear": 2020,
       "industry": {
         "en": "Power engineering and energy",
         "cs": "Energetika",
@@ -101,6 +620,7 @@
         "cs": "RU → CS",
         "ru": "RU → CS"
       },
+      "pairKey": "ru-cs",
       "service": {
         "en": "Translation",
         "cs": "Překlad",
@@ -121,20 +641,95 @@
         "cs": "",
         "ru": ""
       },
-      "challenges": [],
+      "software": {
+        "en": "Trados Studio (sdlproj, sdlxliff, TM); DOCX source/target.",
+        "cs": "Trados Studio (sdlproj, sdlxliff, TM); zdroj/cíl DOCX.",
+        "ru": "Trados Studio (sdlproj, sdlxliff, TM); исходник/перевод DOCX."
+      },
+      "keyChallenges": {
+        "en": "Specialist nuclear/isotope terminology; confidential source material about real plants; small new TM.",
+        "cs": "Specializovaná jaderná/izotopová terminologie; důvěrný zdroj o reálných elektrárnách; malá nová TM.",
+        "ru": "Узкоспециальная ядерная/изотопная терминология; конфиденциальный источник о реальных станциях; небольшая новая TM."
+      },
       "client": {
         "en": "",
         "cs": "",
         "ru": ""
       },
       "clientAllowed": false,
-      "sample": "",
-      "specializations": ["power"],
-      "docTypes": ["reports"]
+      "clientNda": true,
+      "samples": [],
+      "specializations": [
+        "power"
+      ],
+      "docTypes": [
+        "reports"
+      ]
+    },
+    {
+      "id": "makino-docs",
+      "year": "2016–2020",
+      "sortYear": 2020,
+      "industry": {
+        "en": "Machine tools and industrial equipment",
+        "cs": "Obráběcí stroje a průmyslová zařízení",
+        "ru": "Станки и промышленное оборудование"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Editing",
+        "cs": "Redakce",
+        "ru": "Редактирование"
+      },
+      "title": {
+        "en": "Makino machine-tool documentation",
+        "cs": "Dokumentace obráběcích strojů Makino",
+        "ru": "Документация станков Makino"
+      },
+      "description": {
+        "en": "Editing (mostly) of machine-tool documentation in multi-language rollouts.",
+        "cs": "Především redakce dokumentace obráběcích strojů v vícejazyčných rolloutech.",
+        "ru": "Преимущественно редактура документации станков в многоязычных rollout."
+      },
+      "volume": {
+        "en": "~107k words",
+        "cs": "~107 tis. slov",
+        "ru": "~107 тыс. слов"
+      },
+      "software": {
+        "en": "memoQ (projects, shared EN–RU TM and termbase).",
+        "cs": "memoQ (projekty, sdílená TM EN–RU a termbase).",
+        "ru": "memoQ (проекты, общая TM EN–RU и termbase)."
+      },
+      "keyChallenges": {
+        "en": "Russian translator role in multi-language projects with up to 16 target languages from one source; shared TM and termbase.",
+        "cs": "Role RU translator ve vícejazyčných projektech až s 16 cílovými jazyky z jednoho zdroje; sdílená TM a termbase.",
+        "ru": "Роль переводчика RU в многоязычных проектах до 16 целевых языков из одного источника; общая TM и termbase."
+      },
+      "client": {
+        "en": "Makino",
+        "cs": "Makino",
+        "ru": "Makino"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "machine-tools"
+      ],
+      "docTypes": [
+        "manuals",
+        "maintenance"
+      ]
     },
     {
       "id": "chemical-plant-hse",
       "year": "2018–2019",
+      "sortYear": 2019,
       "industry": {
         "en": "Occupational safety and chemical industry",
         "cs": "BOZP a chemický průmysl",
@@ -145,6 +740,7 @@
         "cs": "CS → UK",
         "ru": "CS → UK"
       },
+      "pairKey": "cs-uk",
       "service": {
         "en": "Translation",
         "cs": "Překlad",
@@ -156,69 +752,310 @@
         "ru": "Документация по охране труда и соответствию химического завода"
       },
       "description": {
-        "en": "HSE and compliance documentation for a chemical plant.",
-        "cs": "Dokumentace BOZP a compliance chemického závodu.",
-        "ru": "Документация по охране труда и соответствию требований для химического завода."
+        "en": "HSE and compliance documentation for Synthesia a.s., including site-safety rules, operator tests and process-safety instructions.",
+        "cs": "Dokumentace BOZP a compliance pro Synthesia a.s., včetně pokynů pro práci v areálu, testů obsluhy a procesní bezpečnosti.",
+        "ru": "Документация по охране труда и соответствию для Synthesia a.s., включая правила работы на площадке, тесты операторов и процессную безопасность."
       },
       "volume": {
-        "en": "",
-        "cs": "",
-        "ru": ""
+        "en": "~66k words",
+        "cs": "~66 tis. slov",
+        "ru": "~66 тыс. слов"
       },
-      "challenges": [],
+      "software": {
+        "en": "Trados Studio (sdlproj, sdlxliff, TM); sources PDF (converted), DOC/DOCX, ODT, XLSX, PPTX.",
+        "cs": "Trados Studio (sdlproj, sdlxliff, TM); zdroje PDF (konvertované), DOC/DOCX, ODT, XLSX, PPTX.",
+        "ru": "Trados Studio (sdlproj, sdlxliff, TM); исходники PDF (конвертированные), DOC/DOCX, ODT, XLSX, PPTX."
+      },
+      "keyChallenges": {
+        "en": "Mostly new text (85–95% new words in many runs); tag-heavy PDF-converted sources; chemical-plant terminology; mixed-language source files; Ukrainian standards used as reference.",
+        "cs": "Většinou nový text (v mnoha bězích 85–95 % new); tagově husté zdroje z PDF; terminologie chemického závodu; vícejazyčné zdrojové soubory; ukrajinské normy jako reference.",
+        "ru": "Преимущественно новый текст (в многих прогонах 85–95 % new); насыщенные тегами исходники из PDF; терминология химзавода; смешанные по языку исходники; украинские стандарты как справочники."
+      },
       "client": {
-        "en": "End client: Synthesia a.s.",
-        "cs": "Koncový klient: Synthesia a.s.",
-        "ru": "Конечный заказчик: Synthesia a.s."
+        "en": "Synthesia a.s.",
+        "cs": "Synthesia a.s.",
+        "ru": "Synthesia a.s."
       },
       "clientAllowed": true,
-      "sample": "",
-      "specializations": ["safety-chemical"],
-      "docTypes": ["safety", "regulatory", "training"]
+      "samples": [
+        {
+          "id": "synthesia-contractor-safety",
+          "slug": "synthesia-contractor-safety",
+          "title": {
+            "en": "Contractor site-safety rules",
+            "cs": "Pokyny pro zhotovitele při práci v areálu",
+            "ru": "Правила безопасности для подрядчиков на площадке"
+          }
+        },
+        {
+          "id": "synthesia-pressure-vessel-test",
+          "slug": "synthesia-pressure-vessel-test",
+          "title": {
+            "en": "Pressure-vessel operator test",
+            "cs": "Test obsluhy tlakových nádob",
+            "ru": "Тест оператора сосудов под давлением"
+          }
+        },
+        {
+          "id": "synthesia-nitric-acid-excerpt",
+          "slug": "synthesia-nitric-acid-excerpt",
+          "title": {
+            "en": "Nitric-acid area safety rules (excerpt)",
+            "cs": "Bezpečnostní pokyny pro oddělení kyseliny dusičné (ukázka)",
+            "ru": "Правила безопасности зоны азотной кислоты (фрагмент)"
+          }
+        }
+      ],
+      "specializations": [
+        "safety-chemical"
+      ],
+      "docTypes": [
+        "safety",
+        "regulatory",
+        "training"
+      ]
     },
     {
-      "id": "machine-agri-docs",
-      "year": "2018–2021",
+      "id": "duerr-docs",
+      "year": "2018–2019",
+      "sortYear": 2019,
       "industry": {
-        "en": "Machine tools and agricultural machinery",
-        "cs": "Obráběcí stroje a zemědělská technika",
-        "ru": "Станки и сельхозтехника"
+        "en": "Machine tools and industrial equipment",
+        "cs": "Obráběcí stroje a průmyslová zařízení",
+        "ru": "Станки и промышленное оборудование"
       },
       "pair": {
         "en": "EN → RU",
         "cs": "EN → RU",
         "ru": "EN → RU"
       },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Editing and translation",
+        "cs": "Redakce a překlad",
+        "ru": "Редактура и перевод"
+      },
+      "title": {
+        "en": "Dürr plant-engineering documentation",
+        "cs": "Dokumentace provozu Dürr",
+        "ru": "Документация установок Dürr"
+      },
+      "description": {
+        "en": "Plant-engineering and maintenance documentation, including plant-access instructions.",
+        "cs": "Dokumentace provozního inženýrství a údržby, včetně pokynů pro přístup do provozu.",
+        "ru": "Документация инжиниринга и обслуживания установок, включая инструкции по доступу на площадку."
+      },
+      "volume": {
+        "en": "~28k words",
+        "cs": "~28 tis. slov",
+        "ru": "~28 тыс. слов"
+      },
+      "software": {
+        "en": "memoQ project and TM; three-language termbase DE–EN–RU.",
+        "cs": "Projekt a TM memoQ; trojjazyčná termbase DE–EN–RU.",
+        "ru": "Проект и TM memoQ; трёхъязычная termbase DE–EN–RU."
+      },
+      "keyChallenges": {
+        "en": "Terminology kept across German source terms, English pivot and Russian; safety-relevant maintenance and plant-access instructions.",
+        "cs": "Terminologie držená napříč německými zdrojovými termíny, anglickým pivotem a ruštinou; bezpečnostně citlivé pokyny k údržbě a přístupu.",
+        "ru": "Терминология, выдержанная между немецкими исходными терминами, английским пивотом и русским; инструкции по обслуживанию и доступу с требованиями безопасности."
+      },
+      "client": {
+        "en": "Dürr",
+        "cs": "Dürr",
+        "ru": "Dürr"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "machine-tools"
+      ],
+      "docTypes": [
+        "manuals",
+        "maintenance",
+        "safety"
+      ]
+    },
+    {
+      "id": "salesforce-help",
+      "year": "2018",
+      "sortYear": 2018,
+      "industry": {
+        "en": "IT and software localisation",
+        "cs": "IT a lokalizace softwaru",
+        "ru": "IT и локализация ПО"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "pairKey": "en-ru",
       "service": {
         "en": "Editing",
         "cs": "Redakce",
         "ru": "Редактирование"
       },
       "title": {
-        "en": "Machine-tool and agricultural machinery documentation",
-        "cs": "Dokumentace obráběcích strojů a zemědělské techniky",
-        "ru": "Документация станков и сельхозтехники"
+        "en": "Salesforce Help editing",
+        "cs": "Redakce nápovědy Salesforce",
+        "ru": "Редактура справки Salesforce"
       },
       "description": {
-        "en": "Machine-tool and agricultural machinery documentation in memoQ and Trados, including Makino, Dürr and John Deere.",
-        "cs": "Dokumentace obráběcích strojů a zemědělské techniky v memoQ a Trados, včetně Makino, Dürr a John Deere.",
-        "ru": "Документация станков и сельхозтехники в memoQ и Trados, в том числе Makino, Dürr и John Deere."
+        "en": "Editing of the Russian Help Kit for Salesforce.",
+        "cs": "Redakce ruské nápovědy (Help Kit) pro Salesforce.",
+        "ru": "Редактура русской справки (Help Kit) для Salesforce."
       },
       "volume": {
-        "en": "~470k words edited (John Deere)",
-        "cs": "~470 tis. slov redakce (John Deere)",
-        "ru": "~470 тыс. слов правки (John Deere)"
+        "en": "~57k words",
+        "cs": "~57 tis. slov",
+        "ru": "~57 тыс. слов"
       },
-      "challenges": [],
+      "software": {
+        "en": "Article-by-article delivery (CAT tool not evidenced in retained files).",
+        "cs": "Dodávka po článcích (CAT nástroj v dochovaných souborech není doložen).",
+        "ru": "Сдача по статьям (CAT-инструмент в сохранённых файлах не подтверждён)."
+      },
+      "keyChallenges": {
+        "en": "About 57k edited words in one month; SaaS UI terminology across hundreds of task lines.",
+        "cs": "Asi 57 tis. editovaných slov za jeden měsíc; terminologie SaaS UI napříč stovkami úloh.",
+        "ru": "Около 57 тыс. отредактированных слов за один месяц; терминология SaaS UI на сотнях задач."
+      },
       "client": {
-        "en": "End clients: Makino, Dürr, John Deere",
-        "cs": "Koncoví klienti: Makino, Dürr, John Deere",
-        "ru": "Конечные заказчики: Makino, Dürr, John Deere"
+        "en": "Salesforce",
+        "cs": "Salesforce",
+        "ru": "Salesforce"
       },
       "clientAllowed": true,
-      "sample": "",
-      "specializations": ["machine-tools", "agri"],
-      "docTypes": ["manuals", "maintenance"]
+      "samples": [],
+      "specializations": [
+        "it-software"
+      ],
+      "docTypes": [
+        "software-docs",
+        "software-ui"
+      ]
+    },
+    {
+      "id": "cisco-support",
+      "year": "2014–2018",
+      "sortYear": 2018,
+      "industry": {
+        "en": "IT and software localisation",
+        "cs": "IT a lokalizace softwaru",
+        "ru": "IT и локализация ПО"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Translation and editing",
+        "cs": "Překlad a redakce",
+        "ru": "Перевод и редактура"
+      },
+      "title": {
+        "en": "Cisco tech-support content",
+        "cs": "Technická podpora Cisco",
+        "ru": "Контент техподдержки Cisco"
+      },
+      "description": {
+        "en": "Translation and editing of tech-support content for Cisco.",
+        "cs": "Překlad a redakce obsahu technické podpory pro Cisco.",
+        "ru": "Перевод и редактура контента техподдержки для Cisco."
+      },
+      "volume": {
+        "en": "~370k words",
+        "cs": "~370 tis. slov",
+        "ru": "~370 тыс. слов"
+      },
+      "software": {
+        "en": "Weekly ETSG batch workflow; earlier QA workbooks per batch (CAT tool not evidenced in retained project files).",
+        "cs": "Týdenní workflow dávek ETSG; dříve QA sešity po dávkách (CAT nástroj v dochovaných projektech není doložen).",
+        "ru": "Недельный процесс партий ETSG; ранее QA-книги по партиям (CAT-инструмент в сохранённых проектах не подтверждён)."
+      },
+      "keyChallenges": {
+        "en": "Sustained weekly throughput (up to about 120 task lines per month).",
+        "cs": "Dlouhodobá týdenní propustnost (až kolem 120 úloh měsíčně).",
+        "ru": "Устойчивая недельная пропускная способность (до примерно 120 задач в месяц)."
+      },
+      "client": {
+        "en": "Cisco",
+        "cs": "Cisco",
+        "ru": "Cisco"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "it-software"
+      ],
+      "docTypes": [
+        "software-docs",
+        "training"
+      ]
+    },
+    {
+      "id": "automotive-qa-2013",
+      "year": "2013–2015",
+      "sortYear": 2015,
+      "industry": {
+        "en": "Automotive and manufacturing",
+        "cs": "Automobilový průmysl a výroba",
+        "ru": "Автомобильная промышленность и производство"
+      },
+      "pair": {
+        "en": "EN → RU",
+        "cs": "EN → RU",
+        "ru": "EN → RU"
+      },
+      "pairKey": "en-ru",
+      "service": {
+        "en": "Linguistic QA",
+        "cs": "Jazykové QA",
+        "ru": "Лингвистический QA"
+      },
+      "title": {
+        "en": "Automotive localisation QA",
+        "cs": "Lokalizační QA pro automobilový průmysl",
+        "ru": "Локализационный QA для автопрома"
+      },
+      "description": {
+        "en": "Linguistic QA of finished translations for Ford, Volvo Trucks, Rolls-Royce and Scania.",
+        "cs": "Jazykové QA hotových překladů pro Ford, Volvo Trucks, Rolls-Royce a Scania.",
+        "ru": "Лингвистический QA готовых переводов для Ford, Volvo Trucks, Rolls-Royce и Scania."
+      },
+      "volume": {
+        "en": "~150k words",
+        "cs": "~150 tis. slov",
+        "ru": "~150 тыс. слов"
+      },
+      "software": {
+        "en": "Excel QA workbooks per batch (CAT tool not evidenced).",
+        "cs": "Excel QA sešity po dávkách (CAT nástroj není doložen).",
+        "ru": "Excel QA-книги по партиям (CAT-инструмент не подтверждён)."
+      },
+      "keyChallenges": {
+        "en": "LQA-style scoring of third-party translations at volume; technical manuals and in-vehicle UI.",
+        "cs": "Hodnocení překladů třetích stran ve stylu LQA ve velkém objemu; technické manuály a UI ve vozidle.",
+        "ru": "Оценка сторонних переводов в стиле LQA на большом объёме; технические руководства и UI в автомобиле."
+      },
+      "client": {
+        "en": "Ford, Volvo Trucks, Rolls-Royce, Scania",
+        "cs": "Ford, Volvo Trucks, Rolls-Royce, Scania",
+        "ru": "Ford, Volvo Trucks, Rolls-Royce, Scania"
+      },
+      "clientAllowed": true,
+      "samples": [],
+      "specializations": [
+        "automotive"
+      ],
+      "docTypes": [
+        "manuals",
+        "software-ui",
+        "quality"
+      ]
     }
   ]
 }

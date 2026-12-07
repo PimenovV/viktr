@@ -101,7 +101,7 @@
   },
   "portfolio": {
     "title": "Примеры работ",
-    "intro": "",
+    "intro": "Отобранные заказы с подтверждёнными инструментами и сложностями. Фильтр по области или языковой паре.",
     "open": "Подробности",
     "year_label": "Год",
     "field_label": "Область",
@@ -111,8 +111,22 @@
     "volume_label": "Объём",
     "description_label": "Описание",
     "hard_label": "В чём была сложность",
+    "software_label": "ПО / тип файла",
+    "challenges_label": "Ключевые сложности",
     "client_label": "Клиент",
     "client_nda": "Клиент по NDA",
+    "client_under_nda": "по NDA",
+    "samples_label": "Образцы",
+    "sample_back": "Назад к примерам работ",
+    "sample_excerpt_note": "фрагмент",
+    "sample_table_label": "Двуязычный образец",
+    "sample_source_label": "Чешский (оригинал)",
+    "sample_target_label": "Украинский (перевод)",
+    "filter_all_fields": "Все области",
+    "filter_all_pairs": "Все пары",
+    "filter_field_label": "Фильтр по области",
+    "filter_pair_label": "Фильтр по паре",
+    "filter_empty": "Нет примеров по этим фильтрам.",
     "end_clients_title": "Некоторые из конечных клиентов, для которых я переводил",
     "end_clients": [
       "John Deere",
@@ -127,7 +141,9 @@
       "Cisco",
       "Microsoft",
       "Salesforce",
-      "Autodesk"
+      "Autodesk",
+      "Continental",
+      "Synthesia a.s."
     ]
   },
   "about": {

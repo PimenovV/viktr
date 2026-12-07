@@ -101,7 +101,7 @@
   },
   "portfolio": {
     "title": "Ukázky práce",
-    "intro": "",
+    "intro": "Vybrané zakázky s doloženými nástroji a obtížemi. Filtrujte podle oboru nebo jazykové kombinace.",
     "open": "Podrobnosti",
     "year_label": "Rok",
     "field_label": "Obor",
@@ -111,8 +111,22 @@
     "volume_label": "Rozsah",
     "description_label": "Popis",
     "hard_label": "Co bylo obtížné",
+    "software_label": "Software / typ souboru",
+    "challenges_label": "Klíčové obtíže",
     "client_label": "Klient",
     "client_nda": "Klient pod NDA",
+    "client_under_nda": "pod NDA",
+    "samples_label": "Ukázky",
+    "sample_back": "Zpět na ukázky práce",
+    "sample_excerpt_note": "úryvek",
+    "sample_table_label": "Dvojjazyčná ukázka",
+    "sample_source_label": "Čeština (zdroj)",
+    "sample_target_label": "Ukrajinština (překlad)",
+    "filter_all_fields": "Všechny obory",
+    "filter_all_pairs": "Všechny kombinace",
+    "filter_field_label": "Filtrovat podle oboru",
+    "filter_pair_label": "Filtrovat podle kombinace",
+    "filter_empty": "Těmto filtrům neodpovídá žádná ukázka.",
     "end_clients_title": "Někteří z koncových klientů, pro které jsem překládal",
     "end_clients": [
       "John Deere",
@@ -127,7 +141,9 @@
       "Cisco",
       "Microsoft",
       "Salesforce",
-      "Autodesk"
+      "Autodesk",
+      "Continental",
+      "Synthesia a.s."
     ]
   },
   "about": {

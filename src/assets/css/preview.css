@@ -663,8 +663,117 @@ html.preview-section-snap [data-snap-section] {
   text-decoration: underline;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.work-filter select {
+  min-width: min(100%, 16rem);
+  max-width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  padding: 0.45rem 0.7rem;
+}
+
 .work-table {
   border-top: 1px solid var(--line-strong);
+}
+
+.work-filter-empty {
+  margin: 1rem 0.7rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.work-sample-links {
+  margin: 0.15rem 0 0.7rem;
+  padding-inline-start: 1.15rem;
+}
+
+.work-sample-links a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.work-sample-links a:hover,
+.work-sample-links a:focus-visible {
+  text-decoration: underline;
+}
+
+.sample-page .sample-wrap {
+  max-width: 72rem;
+}
+
+.sample-back {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.sample-back a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sample-back a:hover,
+.sample-back a:focus-visible {
+  text-decoration: underline;
+}
+
+.sample-bilingual {
+  border-top: 1px solid var(--line-strong);
+}
+
+.sample-bilingual-head,
+.sample-bilingual-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sample-bilingual-head {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sample-bilingual-row p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 720px) {
+  .sample-bilingual-head,
+  .sample-bilingual-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .sample-bilingual-head span:last-child {
+    margin-top: 0.5rem;
+  }
 }
 
 .work-head {

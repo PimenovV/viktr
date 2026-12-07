@@ -227,7 +227,7 @@ try {
     });
     assert(smoke.banned.length === 0, `${lang} has no banned terms (${smoke.banned.join(", ")})`);
     assert(!smoke.hasNoindex, `${lang} is indexable`);
-    assert(smoke.workCount === 5, `${lang} has 5 work examples (got ${smoke.workCount})`);
+    assert(smoke.workCount === 17, `${lang} has 17 work examples (got ${smoke.workCount})`);
     assert(smoke.formProvider === "web3forms", `${lang} form uses web3forms`);
     assert(
       smoke.formKey === "e36250d9-c2e2-4ef4-aff7-2983a5c860fe",

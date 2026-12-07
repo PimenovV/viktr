@@ -266,6 +266,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addGlobalData("pathPrefix", PATH_PREFIX);
   eleventyConfig.addGlobalData("preview", false);
+  eleventyConfig.setTemplateFormats(["njk", "html", "md", "11ty.js"]);
 
   eleventyConfig.setServerOptions({
     port: 43123,
