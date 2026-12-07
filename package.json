@@ -10,7 +10,8 @@
     "build": "eleventy",
     "test:nav": "node tests/nav-lang.mjs",
     "test:layout": "node tests/preview-layout.mjs",
-    "test:preview-layout": "node tests/preview-layout.mjs"
+    "test:preview-layout": "node tests/preview-layout.mjs",
+    "test:wheel-snap": "node tests/wheel-snap.mjs"
   },
   "engines": {
     "node": ">=18"

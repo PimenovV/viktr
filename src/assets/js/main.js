@@ -311,18 +311,13 @@
     }
     const offset = headerOffset();
     sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0] && visible[0].target.id) {
-          setActiveSection(visible[0].target.id);
-        }
+      () => {
+        onScrollSpy();
       },
       {
         root: null,
-        rootMargin: `-${offset}px 0px -58% 0px`,
-        threshold: [0, 0.1, 0.25],
+        rootMargin: `-${offset}px 0px -45% 0px`,
+        threshold: [0, 0.05, 0.15, 0.35],
       },
     );
     homeSections.forEach((section) => {
@@ -334,7 +329,9 @@
     if (!homeSections.length) {
       return;
     }
-    const probe = headerOffset() + 24;
+    // Probe a third of the way down the viewport so the section filling
+    // the screen wins, not the previous section still clipped under the header.
+    const probe = headerOffset() + Math.round(window.innerHeight * 0.33);
     let current = homeSections[0];
     for (const el of homeSections) {
       if (el.getBoundingClientRect().top <= probe) {

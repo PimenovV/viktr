@@ -1,7 +1,29 @@
 (function () {
-  const LOCK_MS = 500;
-  const DELTA_MIN = 24;
+  const LOCK_MS = 650;
+  const ACC_MS = 80;
+  const DELTA_MIN = 30;
   const SLACK = 28;
+  const BOTTOM_SLACK = 4;
+
+  function workRows() {
+    return [...document.querySelectorAll("details.work-row")];
+  }
+
+  function syncWorkAria(row) {
+    const summary = row.querySelector("summary");
+    if (summary) {
+      summary.setAttribute("aria-expanded", row.open ? "true" : "false");
+    }
+  }
+
+  function closeOtherWork(except) {
+    workRows().forEach((row) => {
+      if (row !== except && row.open) {
+        row.open = false;
+      }
+      syncWorkAria(row);
+    });
+  }
 
   function openWork(id) {
     if (!id) {
@@ -9,13 +31,26 @@
     }
     const el = document.getElementById(id);
     if (el && el.tagName === "DETAILS") {
+      closeOtherWork(el);
       el.open = true;
+      syncWorkAria(el);
     }
   }
 
   function fromHash() {
     openWork((window.location.hash || "").replace(/^#/, ""));
   }
+
+  document.addEventListener("toggle", (event) => {
+    const row = event.target;
+    if (!(row instanceof HTMLDetailsElement) || !row.classList.contains("work-row")) {
+      return;
+    }
+    if (row.open) {
+      closeOtherWork(row);
+    }
+    syncWorkAria(row);
+  }, true);
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#work-"]');
@@ -26,6 +61,7 @@
     openWork(href.replace(/^#/, ""));
   });
 
+  workRows().forEach(syncWorkAria);
   fromHash();
   window.addEventListener("hashchange", fromHash);
 
@@ -57,8 +93,24 @@
     return window.scrollY + el.getBoundingClientRect().top - headerOffset();
   }
 
+  function maxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function atMaxScroll() {
+    return window.scrollY >= maxScrollY() - BOTTOM_SLACK;
+  }
+
   function currentIndex() {
     const list = units();
+    if (!list.length) {
+      return 0;
+    }
+    // Short last section (Contact + footer) never reaches the header probe at
+    // max scroll, so force the last unit active there.
+    if (atMaxScroll()) {
+      return list.length - 1;
+    }
     const probe = headerOffset() + 8;
     let index = 0;
     for (let i = 0; i < list.length; i += 1) {
@@ -71,7 +123,7 @@
 
   function scrollToY(y) {
     window.scrollTo({
-      top: Math.max(0, y),
+      top: Math.max(0, Math.min(y, maxScrollY())),
       behavior: reducedMotion() ? "auto" : "smooth",
     });
   }
@@ -92,6 +144,10 @@
     const offset = headerOffset();
 
     if (direction > 0) {
+      if (index >= list.length - 1 || atMaxScroll()) {
+        scrollToY(maxScrollY());
+        return;
+      }
       const taller = rect.height > viewH + SLACK;
       const bottomHidden = rect.bottom > viewH + SLACK;
       if (taller && bottomHidden) {
@@ -99,8 +155,17 @@
         scrollToY(window.scrollY + Math.min(viewH - offset, remaining));
         return;
       }
-      if (index < list.length - 1) {
-        scrollToUnit(list[index + 1]);
+      scrollToUnit(list[index + 1]);
+      return;
+    }
+
+    // From the page bottom, always jump to the previous section top in one step.
+    // Do not treat a clipped earlier section as "mid scroll" (one-line glitches).
+    if (atMaxScroll()) {
+      if (list.length >= 2) {
+        scrollToUnit(list[list.length - 2]);
+      } else {
+        scrollToY(0);
       }
       return;
     }
@@ -135,6 +200,7 @@
     }
     event.preventDefault();
     if (locked) {
+      acc = 0;
       return;
     }
     const delta = event.deltaY * (event.deltaMode === 1 ? 16 : 1);
@@ -150,8 +216,9 @@
       step(dir > 0 ? 1 : -1);
       window.setTimeout(() => {
         locked = false;
+        acc = 0;
       }, LOCK_MS);
-    }, 40);
+    }, ACC_MS);
   }
 
   window.addEventListener("wheel", onWheel, { passive: false });

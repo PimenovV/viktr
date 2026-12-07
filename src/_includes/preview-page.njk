@@ -138,43 +138,41 @@
       </section>
 
       <section class="band band-alt" id="services" data-snap-section aria-labelledby="services-heading">
-        <div class="wrap split">
-          <header class="split-head">
+        <div class="wrap section-block">
+          <header class="section-head">
             <h2 class="section-heading" id="services-heading">{{ t.services.title }}</h2>
             <p class="section-lead">{{ t.services.intro }}</p>
           </header>
-          <div class="split-body">
-            <div class="service-blocks">
-              {% for item in t.services.items %}
-              <div>
-                <h3>{{ item.title }}</h3>
-                <p>{{ item.body }}</p>
-              </div>
+          <div class="service-blocks">
+            {% for item in t.services.items %}
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.body }}</p>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="pair-vol">
+            <h3 class="pair-vol-title">{{ t.services.pairs_title }}</h3>
+            <ul class="pair-vol-list">
+              {% for row in pairVolumes.bars %}
+                <li class="pair-vol-row">
+                  <p class="pair-vol-meta">
+                    <span class="pair-vol-code">{{ row.code }}</span>
+                    <span class="pair-vol-names">{{ row.left[lang] }} {{ row.arrow or "→" }} {{ row.right[lang] }}{% if row.note %} {{ row.note[lang] }}{% endif %}</span>
+                  </p>
+                  <div class="pair-vol-track" aria-hidden="true">
+                    <span class="pair-vol-bar" style="width: {{ row.width }}%"></span>
+                  </div>
+                  <p class="pair-vol-n">{{ row.label[lang] }}</p>
+                </li>
               {% endfor %}
-            </div>
-            <div class="pair-vol">
-              <h3 class="pair-vol-title">{{ t.services.pairs_title }}</h3>
-              <ul class="pair-vol-list">
-                {% for row in pairVolumes.bars %}
-                  <li class="pair-vol-row">
-                    <p class="pair-vol-meta">
-                      <span class="pair-vol-code">{{ row.code }}</span>
-                      <span class="pair-vol-names">{{ row.left[lang] }} {{ row.arrow or "→" }} {{ row.right[lang] }}{% if row.note %} {{ row.note[lang] }}{% endif %}</span>
-                    </p>
-                    <div class="pair-vol-track" aria-hidden="true">
-                      <span class="pair-vol-bar" style="width: {{ row.width }}%"></span>
-                    </div>
-                    <p class="pair-vol-n">{{ row.label[lang] }}</p>
-                  </li>
-                {% endfor %}
-              </ul>
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
       <section class="band" id="process" data-snap-section aria-labelledby="process-heading">
-        <div class="wrap process-block">
+        <div class="wrap section-block">
           <header class="section-head">
             <h2 class="section-heading" id="process-heading">{{ t.process.title }}</h2>
             <p class="section-lead">{{ t.process.intro }}</p>
@@ -207,7 +205,7 @@
       </section>
 
       <section class="band band-alt" id="specializations" data-snap-section aria-labelledby="spec-heading">
-        <div class="wrap fields-block">
+        <div class="wrap section-block">
           <header class="section-head">
             <h2 class="section-heading" id="spec-heading">{{ t.specializations.title }}</h2>
             <p class="section-lead">{{ t.specializations.intro }}</p>
@@ -232,70 +230,68 @@
       </section>
 
       <section class="band" id="work" data-snap-section aria-labelledby="work-heading">
-        <div class="wrap split">
-          <header class="split-head">
+        <div class="wrap section-block">
+          <header class="section-head">
             <h2 class="section-heading" id="work-heading">{{ t.portfolio.title }}</h2>
             {% if t.portfolio.intro %}
             <p class="section-lead">{{ t.portfolio.intro }}</p>
             {% endif %}
           </header>
-          <div class="split-body">
-            <div class="work-table">
-              <div class="work-head" aria-hidden="true">
-                <span>{{ t.portfolio.year_label }}</span>
-                <span>{{ t.portfolio.pair_label }}</span>
-                <span>{{ t.portfolio.service_label }}</span>
-                <span>{{ t.portfolio.field_label }}</span>
-                <span>{{ t.portfolio.volume_label }}</span>
-              </div>
-              {% for item in portfolio.cases %}
-                {% set clientName = item.client[lang] if item.client else "" %}
-                <details class="work-row" id="work-{{ item.id }}">
-                  <summary>
-                    <span data-label="{{ t.portfolio.year_label }}">{{ item.year }}</span>
-                    <span data-label="{{ t.portfolio.pair_label }}">{{ item.pair[lang] }}</span>
-                    <span data-label="{{ t.portfolio.service_label }}">{{ item.service[lang] }}</span>
-                    <span data-label="{{ t.portfolio.field_label }}">{{ item.industry[lang] }}</span>
-                    <span data-label="{{ t.portfolio.volume_label }}">{% if item.volume and item.volume[lang] %}{{ item.volume[lang] }}{% else %}—{% endif %}</span>
-                  </summary>
-                  <div class="work-expand">
-                    <p>{{ item.description[lang] }}</p>
-                    {% if item.docTypes and item.docTypes.length %}
-                      <p><span class="quiet">{{ t.portfolio.docs_label }}:</span>
-                        {% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
-                    {% endif %}
-                    {% if item.challenges and item.challenges.length %}
-                      <p class="quiet">{{ t.portfolio.hard_label }}</p>
-                      <ul>
-                        {% for challenge in item.challenges %}
-                          <li>{{ challenge[lang] }}</li>
-                        {% endfor %}
-                      </ul>
-                    {% endif %}
-                    <p class="work-client-line">{% if item.clientAllowed and clientName %}{{ clientName }}{% else %}{{ t.portfolio.client_nda }}{% endif %}</p>
-                  </div>
-                </details>
-              {% endfor %}
+          <div class="work-table">
+            <div class="work-head" aria-hidden="true">
+              <span>{{ t.portfolio.year_label }}</span>
+              <span>{{ t.portfolio.pair_label }}</span>
+              <span>{{ t.portfolio.service_label }}</span>
+              <span>{{ t.portfolio.field_label }}</span>
+              <span>{{ t.portfolio.volume_label }}</span>
             </div>
-            {% if t.portfolio.end_clients and t.portfolio.end_clients.length %}
-              <h3 class="end-clients-title">{{ t.portfolio.end_clients_title }}</h3>
-              <ul class="end-clients">
-                {% for name in t.portfolio.end_clients %}
-                  <li>{{ name }}</li>
-                {% endfor %}
-              </ul>
-            {% endif %}
+            {% for item in portfolio.cases %}
+              {% set clientName = item.client[lang] if item.client else "" %}
+              <details class="work-row" id="work-{{ item.id }}">
+                <summary>
+                  <span data-label="{{ t.portfolio.year_label }}">{{ item.year }}</span>
+                  <span data-label="{{ t.portfolio.pair_label }}">{{ item.pair[lang] }}</span>
+                  <span data-label="{{ t.portfolio.service_label }}">{{ item.service[lang] }}</span>
+                  <span data-label="{{ t.portfolio.field_label }}">{{ item.industry[lang] }}</span>
+                  <span data-label="{{ t.portfolio.volume_label }}">{% if item.volume and item.volume[lang] %}{{ item.volume[lang] }}{% else %}—{% endif %}</span>
+                </summary>
+                <div class="work-expand">
+                  <p>{{ item.description[lang] }}</p>
+                  {% if item.docTypes and item.docTypes.length %}
+                    <p><span class="quiet">{{ t.portfolio.docs_label }}:</span>
+                      {% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
+                  {% endif %}
+                  {% if item.challenges and item.challenges.length %}
+                    <p class="quiet">{{ t.portfolio.hard_label }}</p>
+                    <ul>
+                      {% for challenge in item.challenges %}
+                        <li>{{ challenge[lang] }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                  <p class="work-client-line">{% if item.clientAllowed and clientName %}{{ clientName }}{% else %}{{ t.portfolio.client_nda }}{% endif %}</p>
+                </div>
+              </details>
+            {% endfor %}
           </div>
+          {% if t.portfolio.end_clients and t.portfolio.end_clients.length %}
+            <h3 class="end-clients-title">{{ t.portfolio.end_clients_title }}</h3>
+            <ul class="end-clients">
+              {% for name in t.portfolio.end_clients %}
+                <li>{{ name }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
         </div>
       </section>
 
       <section class="band band-alt" id="pricing" data-snap-section aria-labelledby="pricing-heading">
-        <div class="wrap split">
-          <header class="split-head">
+        <div class="wrap section-block">
+          <header class="section-head">
             <h2 class="section-heading" id="pricing-heading">{{ t.pricing.title }}</h2>
             <p class="section-lead">{{ t.pricing.intro }}</p>
           </header>
-          <div class="split-body">
+          <div class="pricing-body">
             {% for paragraph in t.pricing.paragraphs %}
               <p>{{ paragraph }}</p>
             {% endfor %}
@@ -305,12 +301,12 @@
       </section>
 
       <section class="band" id="about" data-snap-section aria-labelledby="about-heading">
-        <div class="wrap split">
-          <header class="split-head">
+        <div class="wrap section-block">
+          <header class="section-head">
             <h2 class="section-heading" id="about-heading">{{ t.about.title }}</h2>
             <p class="section-lead">{{ t.about.approved_title }}</p>
           </header>
-          <div class="split-body about-body">
+          <div class="about-body">
             {% for paragraph in t.about.paragraphs %}
               <p>{{ paragraph | safe }}</p>
             {% endfor %}
@@ -338,12 +334,12 @@
       </section>
 
       <section class="band contact" id="contact" data-snap-section aria-labelledby="contact-heading">
-        <div class="wrap split">
-          <header class="split-head">
+        <div class="wrap section-block">
+          <header class="section-head">
             <h2 class="section-heading" id="contact-heading">{{ t.contact.title }}</h2>
             <p class="section-lead">{{ t.contact.intro }}</p>
           </header>
-          <div class="split-body contact-grid">
+          <div class="contact-grid">
             <form
               class="contact-form"
               id="contact-form"
