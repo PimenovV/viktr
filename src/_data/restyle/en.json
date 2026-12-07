@@ -186,8 +186,7 @@
     "privacy": "The name, email and message you send through this form are used only to reply and to prepare a quote. They reach me by email through the form service Web3Forms, are not shared for marketing, and are kept only as long as needed for the enquiry or as required by law. To have this data deleted, write to pimenov@protonmail.com."
   },
   "footer": {
-    "blurb": "Freelance technical translator, Pardubice, Czech Republic",
-    "legal": "Viktor Pimenov, registered sole trader, Pardubice, Czech Republic, IČO: 17081203"
+    "line": "Viktor Pimenov · Technical translator · Pardubice, Czech Republic · IČO 17081203"
   },
   "pricing": {
     "title": "Pricing",

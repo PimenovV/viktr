@@ -561,7 +561,7 @@
         </div>
         <footer class="site-footer">
           <div class="wrap footer-row">
-            <p class="footer-identity"><strong>{{ site.name }}</strong> <span>{{ t.footer.blurb }}</span></p>
+            <p class="footer-identity">{{ t.footer.line }}</p>
             <p class="footer-links">
               <a href="mailto:{{ site.email }}">{{ site.email }}</a>
               {% if site.linkedin %}
@@ -571,9 +571,6 @@
               <span aria-hidden="true">·</span>
               <span class="copyright">© {{ site.year }} {{ site.name }}</span>
             </p>
-            {% if t.footer.legal %}
-            <p class="footer-legal">{{ t.footer.legal }}</p>
-            {% endif %}
           </div>
         </footer>
       </section>
