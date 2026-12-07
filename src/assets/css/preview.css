@@ -1262,25 +1262,20 @@ html.preview-section-snap [data-snap-section] {
 }
 
 .footer-identity,
-.footer-links,
-.footer-legal {
+.footer-links {
   margin: 0;
-}
-
-.footer-identity span {
-  margin-inline-start: 0.35rem;
-}
-
-.footer-legal {
-  flex: 1 1 100%;
-  font-size: 0.875rem;
   line-height: 1.4;
+}
+
+.footer-identity {
+  flex: 1 1 18rem;
+  min-width: 0;
   color: var(--muted);
 }
 
-.site-footer strong {
-  color: var(--ink);
-  font-weight: 600;
+.footer-links {
+  flex: 0 1 auto;
+  text-align: end;
 }
 
 .copyright {
@@ -1670,10 +1665,6 @@ html.preview-section-snap [data-snap-section] {
   .form-privacy {
     margin-top: 0.2rem;
     font-size: 0.875rem;
-  }
-
-  .footer-legal {
-    font-size: 0.8125rem;
   }
 
   .sample-quote {
