@@ -8,7 +8,7 @@
     "process": "Jak zakázka probíhá",
     "specializations": "Obory",
     "portfolio": "Ukázky práce",
-    "pricing": "Ceník",
+    "pricing": "Cena",
     "about": "O mně",
     "blog": "Blog",
     "contact": "Kontakt"
@@ -182,17 +182,38 @@
     "intro": "U nové zakázky uveďte jazykovou kombinaci, soubory a termín. Odpovím, kdy se zakázce mohu věnovat.",
     "form": {
       "message_placeholder": "Příklad: EN→RU, provozní manuál (cca 12 tis. slov), Word + PDF, potřebuji do 20. dubna. Glosář v příloze."
-    }
+    },
+    "privacy": "Jméno, e-mail a zprávu z tohoto formuláře používám jen k tomu, abych odpověděl a případně připravil nabídku. Údaje mi přijdou e-mailem přes službu Web3Forms, k marketingu je nepředávám a uchovávám je jen po dobu vyřízení poptávky, nebo pokud to vyžaduje zákon. Chcete-li údaje smazat, napište na pimenov@protonmail.com."
   },
   "footer": {
-    "blurb": "Technický překladatel na volné noze, Pardubice, Česko"
+    "blurb": "Technický překladatel na volné noze, Pardubice, Česko",
+    "legal": "Viktor Pimenov, osoba samostatně výdělečně činná, Pardubice, Česká republika, IČO: 17081203"
   },
   "pricing": {
-    "title": "Ceník",
-    "intro": "Nabídku připravuji ke každé zakázce. Bez pevných balíčků.",
-    "paragraphs": [
-      "Pošlete jazykovou kombinaci, soubory a termín. Odpovím s dostupností, cenou a datem dodání."
+    "title": "Cena",
+    "intro": "Cena zakázky závisí na povaze práce, ne na jedné univerzální sazbě.",
+    "factors": [
+      "jazyková kombinace",
+      "obor a náročnost textu",
+      "rozsah a shody v překladové paměti (opakování a plné shody účtuji sníženou sazbou)",
+      "termín a naléhavost",
+      "formát souborů a jejich příprava, například u skenovaného PDF",
+      "zda je potřeba druhá jazyková kontrola, nebo kontrola kvality (LQA)"
     ],
     "cta": "Nechte si připravit nabídku"
+  },
+  "sample": {
+    "title": "Ukázka",
+    "intro": "Krátká citace z anglické dokumentace knihovny OSCAT BASIC (IEC 61131-3) s ruským překladem. Průmyslová automatizace.",
+    "see_sample": "Zobrazit ukázku OSCAT →",
+    "en": "OSCAT will create with the open OSCAT Library a powerful and comprehensive standard for the programming of PLC, which is available in the Source Code and verified and tested by a variety of applications in detail. Extensive knowledge and suggestions will continue to fow through a variety of applications to the library. Thus, the library can be described as very practical.",
+    "ru": "OSCAT создает открытую библиотеку OSCAT — эффективный и универсальный стандарт программирования ПЛК, доступный в виде исходного кода, детально проверенный и испытанный во множестве приложений. Библиотека будет накапливать новые знания и решения в результате применения в различных приложениях. Таким образом, библиотеку можно характеризовать, как разносторонне полезную.",
+    "notes": [
+      "Názvy funkcí a datových typů zůstávají v původním tvaru: RDM, LAST, REAL.",
+      "OSCAT staví proti sobě function a „function module“; překlad tento rozdíl drží a nenahrazuje ho běžnějším termínem function block.",
+      "„Cycle“ zůstává krátké pro pracovní cyklus PLC, bez delšího vysvětlení."
+    ],
+    "credit": "Zdroj: dokumentace OSCAT BASIC Library v3.33, © OSCAT, www.oscat.de",
+    "credit_url": "https://www.oscat.de"
   }
 }

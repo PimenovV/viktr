@@ -91,6 +91,7 @@ export default {
   url: liveUrl,
   displayHost: liveUrl.replace(/^https?:\/\//, ""),
   email: "pimenov@protonmail.com",
+  ico: "17081203",
   linkedin: "https://www.linkedin.com/in/viktrpi/",
   linkedinDisplay: "linkedin.com/in/viktrpi",
   /**
