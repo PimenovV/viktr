@@ -31,8 +31,9 @@
     "hero",
     "services",
     "process",
-    "work",
     "specializations",
+    "work",
+    "pricing",
     "about",
     "tools",
     "contact",
@@ -154,16 +155,30 @@
     return current;
   }
 
+  function activeSectionId() {
+    const fromDom = document.documentElement.getAttribute("data-active-section");
+    if (fromDom) {
+      return fromDom;
+    }
+    const current = document.querySelector('.site-nav a[data-nav-section][aria-current="true"]');
+    if (current) {
+      return current.getAttribute("data-nav-section") || "";
+    }
+    return pickSection()?.id || window.location.hash.replace(/^#/, "");
+  }
+
   function sectionState() {
-    const picked = pickSection();
-    if (!picked || !picked.box || !picked.id) {
+    const id = activeSectionId();
+    const heading = id ? document.getElementById(id) : null;
+    const box = heading ? sectionBox(heading) : null;
+    if (!box || !id) {
       return { id: window.location.hash.replace(/^#/, ""), ratio: 0 };
     }
     const offset = headerOffset();
-    const top = sectionDocTop(picked.box);
-    const height = Math.max(picked.box.getBoundingClientRect().height, 1);
+    const top = sectionDocTop(box);
+    const height = Math.max(box.getBoundingClientRect().height, 1);
     const ratio = (window.scrollY + offset - top) / height;
-    return { id: picked.id, ratio };
+    return { id, ratio };
   }
 
   function persistScroll() {
@@ -236,15 +251,8 @@
   }
 
   function decorateLangLinks() {
-    const state = sectionState();
-    const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-    const hashed = hashId ? document.getElementById(hashId) : null;
-    const heading = state.id ? document.getElementById(state.id) : null;
-    const box = heading ? sectionBox(heading) : null;
-    let hash = state.id ? `#${state.id}` : window.location.hash;
-    if (hashed && box && isUsable(hashed) && (box === hashed || box.contains(hashed))) {
-      hash = `#${hashId}`;
-    }
+    const id = activeSectionId();
+    const hash = id && id !== "top" ? `#${id}` : "";
     langLinks.forEach((link) => {
       const base = link.getAttribute("data-lang-href") || link.getAttribute("href");
       if (!base) {
@@ -252,10 +260,10 @@
       }
       const url = new URL(base, window.location.origin);
       url.search = window.location.search;
-      url.hash = hash || "";
+      url.hash = hash;
       link.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
     });
-    return state;
+    return { id, ratio: 0 };
   }
 
   function rememberLang(id) {
@@ -287,6 +295,11 @@
 
   function setActiveSection(id) {
     const navId = navIdFromHash(id);
+    if (navId) {
+      document.documentElement.setAttribute("data-active-section", navId);
+    } else {
+      document.documentElement.removeAttribute("data-active-section");
+    }
     navLinks.forEach((link) => {
       const section = link.getAttribute("data-nav-section");
       if (section === "blog") {
@@ -329,12 +342,20 @@
     if (!homeSections.length) {
       return;
     }
-    // Probe a third of the way down the viewport so the section filling
-    // the screen wins, not the previous section still clipped under the header.
-    const probe = headerOffset() + Math.round(window.innerHeight * 0.33);
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    // Short last section (Contact + footer) never reaches a mid-viewport probe.
+    if (window.scrollY >= maxY - 4) {
+      const last = homeSections[homeSections.length - 1];
+      if (last && last.id) {
+        setActiveSection(last.id);
+      }
+      return;
+    }
+    // Match the wheel-snap probe: section top under the sticky header.
+    const probe = headerOffset() + 8;
     let current = homeSections[0];
     for (const el of homeSections) {
-      if (el.getBoundingClientRect().top <= probe) {
+      if (el.getBoundingClientRect().top <= probe + 24) {
         current = el;
       }
     }

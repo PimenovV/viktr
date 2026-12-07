@@ -4,3 +4,4 @@ _preview/
 .cache/
 .DS_Store
 *.log
+restyle-preview/

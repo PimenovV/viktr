@@ -22,6 +22,7 @@ const SECTIONS = [
 ];
 const VIEWPORTS = [
   { name: "1024x480", width: 1024, height: 480 },
+  { name: "1280x600", width: 1280, height: 600 },
   { name: "1280x720", width: 1280, height: 720 },
   { name: "1366x768", width: 1366, height: 768 },
   { name: "1920x1080", width: 1920, height: 1080 },
@@ -127,6 +128,25 @@ async function measureFit(page, sectionId) {
     const height = section.getBoundingClientRect().height;
     const overflowNodes = [];
     const SLACK = 4;
+    let clamped = 0;
+    let bodyTooSmall = 0;
+    let metaTooSmall = 0;
+    const hiddenCritical = [];
+    const criticalSelectors = [
+      ".process-notes",
+      ".job-steps h3 .tag",
+      ".pair-vol-names",
+      ".contact-fit > .section-head .section-lead",
+      ".deliverable",
+    ];
+    for (const sel of criticalSelectors) {
+      section.querySelectorAll(sel).forEach((el) => {
+        const style = window.getComputedStyle(el);
+        if (style.display === "none" || style.visibility === "hidden") {
+          hiddenCritical.push(sel);
+        }
+      });
+    }
     const walk = (el) => {
       if (!(el instanceof Element)) {
         return;
@@ -141,8 +161,36 @@ async function measureFit(page, sectionId) {
       if (style.position === "absolute" && (el.offsetLeft < -9000 || Number.parseFloat(style.left) < -9000)) {
         return;
       }
-      // Ignore font-metric noise on text nodes (heading scrollHeight often +3–5px).
+      const clamp = style.webkitLineClamp || style.lineClamp;
+      if (clamp && clamp !== "none" && Number.parseInt(clamp, 10) > 0) {
+        clamped += 1;
+      }
       const tag = el.tagName.toLowerCase();
+      const size = Number.parseFloat(style.fontSize) || 0;
+      const inDeliverable = Boolean(el.closest(".deliverable"));
+      const bodyish =
+        !inDeliverable &&
+        (el.matches(".service-blocks > div > p") ||
+          el.matches(".job-steps > li > p:not(.deliverable)") ||
+          el.matches(".field-item > p:not(.typical-label):not(.doc-types):not(.field-link)") ||
+          el.matches(".about-body > p") ||
+          el.matches(".pricing-body > p") ||
+          el.classList.contains("section-lead") ||
+          el.classList.contains("lead"));
+      const metaish =
+        el.classList.contains("pair-vol-names") ||
+        el.classList.contains("typical-label") ||
+        el.classList.contains("doc-types") ||
+        el.classList.contains("deliverable") ||
+        el.classList.contains("work-head") ||
+        el.classList.contains("detail-label") ||
+        el.classList.contains("process-notes");
+      if (bodyish && size + 0.01 < 16) {
+        bodyTooSmall += 1;
+      }
+      if (metaish && size + 0.01 < 14) {
+        metaTooSmall += 1;
+      }
       const textish = ["h1", "h2", "h3", "h4", "p", "span", "a", "strong", "em", "li"].includes(tag);
       const overflowY = el.scrollHeight > el.clientHeight + (textish ? 8 : SLACK);
       const overflowX = el.scrollWidth > el.clientWidth + SLACK;
@@ -170,12 +218,27 @@ async function measureFit(page, sectionId) {
       }
     };
     walk(section);
+    const fitsViewport = height <= available + 1;
+    // On very short windows full unclamped copy may exceed one screen; wheel
+    // scrolls inside the section. Still require no clamp/hide and readable type.
+    const scrollOk =
+      !fitsViewport &&
+      clamped === 0 &&
+      hiddenCritical.length === 0 &&
+      bodyTooSmall === 0 &&
+      metaTooSmall === 0;
     return {
       ok: true,
       height: Math.round(height * 10) / 10,
       available: Math.round(available * 10) / 10,
       headerH: Math.round(headerH * 10) / 10,
-      fits: height <= available + 1,
+      fits: fitsViewport || scrollOk,
+      fitsViewport,
+      scrollOk,
+      clamped,
+      bodyTooSmall,
+      metaTooSmall,
+      hiddenCritical: hiddenCritical.slice(0, 5),
       overflowCount: overflowNodes.length,
       overflows: overflowNodes.slice(0, 5),
     };
@@ -222,10 +285,16 @@ async function main() {
             matrix.push({ key, pass: false, detail: result.reason });
             continue;
           }
-          const pass = result.fits && result.overflowCount === 0;
+          const pass =
+            result.fits &&
+            result.overflowCount === 0 &&
+            result.clamped === 0 &&
+            result.bodyTooSmall === 0 &&
+            result.metaTooSmall === 0 &&
+            (result.hiddenCritical || []).length === 0;
           assert(
             pass,
-            `${key}: h=${result.height} avail=${result.available} overflow=${result.overflowCount}`,
+            `${key}: h=${result.height} avail=${result.available} overflow=${result.overflowCount} clamp=${result.clamped} bodySmall=${result.bodyTooSmall} metaSmall=${result.metaTooSmall} hidden=${(result.hiddenCritical || []).join(",") || "—"} viewportFit=${result.fitsViewport}`,
           );
           if (!pass && result.overflows?.length) {
             console.error(`       overflows: ${JSON.stringify(result.overflows)}`);
@@ -236,6 +305,7 @@ async function main() {
             height: result.height,
             available: result.available,
             overflowCount: result.overflowCount,
+            fitsViewport: result.fitsViewport,
           });
         }
         await page.close();
@@ -258,10 +328,28 @@ async function main() {
     "",
     `Failed: ${failed}`,
   ];
-  const outDir = path.join("/cursor/stores/self/restyle-preview/v4/fit");
-  await mkdir(outDir, { recursive: true });
-  await writeFile(path.join(outDir, "matrix.md"), `${lines.join("\n")}\n`);
-  console.log(`\nMatrix written to ${outDir}/matrix.md`);
+  const report = `${lines.join("\n")}\n`;
+  const candidates = [
+    process.env.SECTION_FIT_REPORT_DIR,
+    path.join(ROOT, "restyle-preview/v4/fit"),
+    path.join("/cursor/stores/self/restyle-preview/v4/fit"),
+    path.join("/tmp", "section-fit"),
+  ].filter(Boolean);
+  let written = false;
+  for (const outDir of candidates) {
+    try {
+      await mkdir(outDir, { recursive: true });
+      await writeFile(path.join(outDir, "matrix.md"), report);
+      console.log(`\nMatrix written to ${outDir}/matrix.md`);
+      written = true;
+      break;
+    } catch (error) {
+      console.warn(`Could not write matrix to ${outDir}: ${error.message}`);
+    }
+  }
+  if (!written) {
+    console.log("\nMatrix (stdout only):\n" + report);
+  }
   console.log(`Failed checks: ${failed}`);
   process.exit(failed ? 1 : 0);
 }

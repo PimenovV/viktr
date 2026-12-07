@@ -29,7 +29,7 @@
         "label": "Technický překladatel na volné noze"
       },
       {
-        "value": "3M+",
+        "value": "3 mil.+",
         "kicker": "Slov",
         "label": "Přeloženo a redigováno"
       },
@@ -53,11 +53,11 @@
     "items": [
       {
         "title": "Překlad",
-        "body": "Překládám z jakéhokoli formátu, který dokážu otevřít, do preferovaného cílového formátu nebo do bilingvních souborů CAT nástrojů."
+        "body": "Překládám z jakéhokoli formátu, který dokážu otevřít, do preferovaného cílového formátu nebo do bilingálních souborů CAT nástrojů."
       },
       {
         "title": "Redakce / revize",
-        "body": "Bilingvní redakce hotového překladu proti zdroji."
+        "body": "Bilingální redakce hotového překladu proti zdroji."
       },
       {
         "title": "Post-editing strojového překladu (MTPE)",
@@ -87,9 +87,9 @@
     "title": "Obory, ve kterých pracuji",
     "intro": "Obory s doloženými zakázkami a typy dokumentů, které k nim obvykle patří.",
     "typical_docs": "Typické dokumenty:",
-    "see_example": "Ukázka →",
-    "examples_label": "Ukázka →",
-    "examples_fallback": "Ukázka →",
+    "see_example": "Zobrazit ukázku →",
+    "examples_label": "Zobrazit ukázku →",
+    "examples_fallback": "Zobrazit ukázku →",
     "fields": {
       "automotive": "Pracovní instrukce, dokumenty kvality a bezpečnosti pro výrobní linky, včetně Ford, Volvo Trucks, Scania a Rolls-Royce.",
       "agri": "Návody k obsluze a servisní manuály pro John Deere a Caterpillar.",
@@ -191,8 +191,7 @@
     "title": "Ceník",
     "intro": "Nabídku připravuji ke každé zakázce. Bez pevných balíčků.",
     "paragraphs": [
-      "Pošlete jazykovou kombinaci, soubory a termín. Odpovím s dostupností, cenou a datem dodání.",
-      "Opakování a plné shody z vaší translation memory účtuji se sníženou sazbou."
+      "Pošlete jazykovou kombinaci, soubory a termín. Odpovím s dostupností, cenou a datem dodání."
     ],
     "cta": "Nechte si připravit nabídku"
   }

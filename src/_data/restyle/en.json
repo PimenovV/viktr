@@ -49,7 +49,7 @@
   },
   "services": {
     "title": "Services",
-    "intro": "I provide a full linguistic pipeline for your documentation from source to formatted, ready-to-use target files — or any separate step in between if you need to power up your team at a specific task.",
+    "intro": "I provide a full linguistic pipeline for your documentation from source to formatted, ready-to-use target files — or any separate step in between if you need support on a specific step.",
     "items": [
       {
         "title": "Translation",
@@ -101,7 +101,7 @@
   },
   "portfolio": {
     "title": "Work examples",
-    "intro": "Selected jobs with evidence for tools and challenges. Filter by field or language pair.",
+    "intro": "Selected jobs with notes on tools and what made them hard. Filter by field or language pair.",
     "open": "Details",
     "year_label": "Year",
     "field_label": "Field",
@@ -191,8 +191,7 @@
     "title": "Pricing",
     "intro": "Quotes are prepared for each job. No fixed packages.",
     "paragraphs": [
-      "Send the language pair, the files and the deadline. I reply with availability, a price and a delivery date.",
-      "Repetitions and full matches from your translation memory are charged at a reduced rate."
+      "Send the language pair, the files and the deadline. I reply with availability, a price and a delivery date."
     ],
     "cta": "Ask for a quote"
   }

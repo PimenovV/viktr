@@ -60,7 +60,10 @@
               <li><a href="{% if isHome %}#work{% else %}{{ homeUrl }}#work{% endif %}" data-nav-section="work">{{ t.nav.portfolio }}</a></li>
               <li><a href="{% if isHome %}#pricing{% else %}{{ homeUrl }}#pricing{% endif %}" data-nav-section="pricing">{{ t.nav.pricing }}</a></li>
               <li><a href="{% if isHome %}#about{% else %}{{ homeUrl }}#about{% endif %}" data-nav-section="about">{{ t.nav.about }}</a></li>
+              {% set blogPosts = collections['blog_' + lang] | default([]) %}
+              {% if blogPosts.length %}
               <li><a href="{{ ('/' + lang + '/blog/') | url }}" data-nav-section="blog">{{ t.nav.blog }}</a></li>
+              {% endif %}
               <li><a href="{% if isHome %}#contact{% else %}{{ homeUrl }}#contact{% endif %}" data-nav-section="contact">{{ t.nav.contact }}</a></li>
             </ul>
           </nav>
@@ -156,13 +159,15 @@
               <h3 class="pair-vol-title">{{ t.services.pairs_title }}</h3>
               <ul class="pair-vol-list">
                 {% for row in pairVolumes.bars %}
-                  <li class="pair-vol-row">
+                  <li class="pair-vol-row{% if row.onRequest %} is-on-request{% endif %}">
                     <p class="pair-vol-meta">
                       <span class="pair-vol-code">{{ row.code }}</span>
                       <span class="pair-vol-names">{{ row.left[lang] }} {{ row.arrow or "→" }} {{ row.right[lang] }}{% if row.note %} {{ row.note[lang] }}{% endif %}</span>
                     </p>
                     <div class="pair-vol-track" aria-hidden="true">
+                      {% if not row.onRequest %}
                       <span class="pair-vol-bar" style="width: {{ row.width }}%"></span>
+                      {% endif %}
                     </div>
                     <p class="pair-vol-n">{{ row.label[lang] }}</p>
                   </li>

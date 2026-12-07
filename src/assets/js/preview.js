@@ -3,6 +3,7 @@
   const ACC_MS = 80;
   const DELTA_MIN = 30;
   const SLACK = 28;
+  const EDGE_SLACK = 4;
   const BOTTOM_SLACK = 4;
 
   function workRows() {
@@ -108,7 +109,11 @@
       const matched = [];
       workRows().forEach((row) => {
         const matchField = !field || row.getAttribute("data-work-field") === field;
-        const matchPair = !pair || row.getAttribute("data-work-pair") === pair;
+        const rowPair = row.getAttribute("data-work-pair") || "";
+        const matchPair =
+          !pair ||
+          rowPair === pair ||
+          (pair === "EN → RU" && (rowPair === "EN → RU" || rowPair.startsWith("EN → RU")));
         const match = matchField && matchPair;
         if (!match && row.open) {
           row.open = false;
@@ -251,8 +256,8 @@
         scrollToY(maxScrollY());
         return;
       }
-      const taller = rect.height > viewH + SLACK;
-      const bottomHidden = rect.bottom > viewH + SLACK;
+      const taller = rect.height > viewH - offset + EDGE_SLACK;
+      const bottomHidden = rect.bottom > viewH + EDGE_SLACK;
       if (taller && bottomHidden) {
         const remaining = rect.bottom - viewH;
         scrollToY(window.scrollY + Math.min(viewH - offset, remaining));
@@ -262,9 +267,9 @@
       return;
     }
 
-    // From the page bottom, always jump to the previous section top in one step.
-    // Do not treat a clipped earlier section as "mid scroll" (one-line glitches).
-    if (atMaxScroll()) {
+    // From Contact (last section) or the page bottom, always land on the
+    // previous section top in one step — never a mid-section offset.
+    if (atMaxScroll() || index >= list.length - 1) {
       if (list.length >= 2) {
         scrollToUnit(list[list.length - 2]);
       } else {
@@ -273,8 +278,8 @@
       return;
     }
 
-    const taller = rect.height > viewH + SLACK;
-    const notAtStart = rect.top < offset - SLACK;
+    const taller = rect.height > viewH - offset + EDGE_SLACK;
+    const notAtStart = rect.top < offset - EDGE_SLACK;
     if (taller && notAtStart) {
       const remaining = offset - rect.top;
       scrollToY(window.scrollY - Math.min(viewH - offset, remaining));

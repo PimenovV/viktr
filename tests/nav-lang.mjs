@@ -463,7 +463,7 @@ async function testWorkTabs(browser) {
   await page.waitForSelector("details.work-row");
 
   const rows = page.locator("details.work-row");
-  assert((await rows.count()) === 5, `work has 5 rows (got ${await rows.count()})`);
+  assert((await rows.count()) === 17, `work has 17 rows (got ${await rows.count()})`);
   assert((await page.locator("#work-terex-machinery-edit").count()) === 0, "Terex example is removed");
   assert(await page.locator("#work-forestry-revision").isVisible(), "first work row visible");
   assert((await page.locator("#work-heading").innerText()) === "Work examples", "EN work heading is Work examples");
