@@ -182,17 +182,38 @@
     "intro": "For a new job, tell me the language pair, the files and when you need them. I will reply with my availability.",
     "form": {
       "message_placeholder": "Example: EN→RU, operator manual (~12k words), Word + PDF, needed by 20 April. Glossary attached."
-    }
+    },
+    "privacy": "The name, email and message you send through this form are used only to reply and to prepare a quote. They reach me by email through the form service Web3Forms, are not shared for marketing, and are kept only as long as needed for the enquiry or as required by law. To have this data deleted, write to pimenov@protonmail.com."
   },
   "footer": {
-    "blurb": "Freelance technical translator, Pardubice, Czech Republic"
+    "blurb": "Freelance technical translator, Pardubice, Czech Republic",
+    "legal": "Viktor Pimenov, registered sole trader, Pardubice, Czech Republic, IČO: 17081203"
   },
   "pricing": {
     "title": "Pricing",
-    "intro": "Quotes are prepared for each job. No fixed packages.",
-    "paragraphs": [
-      "Send the language pair, the files and the deadline. I reply with availability, a price and a delivery date."
+    "intro": "The price of a job depends on the work itself, not on a single published rate.",
+    "factors": [
+      "Language pair",
+      "Subject and difficulty",
+      "Volume, and matches in the translation memory. Repetitions and full matches are charged at a reduced rate.",
+      "Deadline and urgency",
+      "File format and any preparation needed, for example a scanned PDF",
+      "Whether a second linguist should review the text, or whether a language quality assessment (LQA) is required"
     ],
     "cta": "Ask for a quote"
+  },
+  "sample": {
+    "title": "Sample",
+    "intro": "A short quotation from the English OSCAT BASIC library documentation (IEC 61131-3), with the Russian translation. Industrial automation.",
+    "see_sample": "See OSCAT sample →",
+    "en": "OSCAT will create with the open OSCAT Library a powerful and comprehensive standard for the programming of PLC, which is available in the Source Code and verified and tested by a variety of applications in detail. Extensive knowledge and suggestions will continue to fow through a variety of applications to the library. Thus, the library can be described as very practical.",
+    "ru": "OSCAT создает открытую библиотеку OSCAT — эффективный и универсальный стандарт программирования ПЛК, доступный в виде исходного кода, детально проверенный и испытанный во множестве приложений. Библиотека будет накапливать новые знания и решения в результате применения в различных приложениях. Таким образом, библиотеку можно характеризовать, как разносторонне полезную.",
+    "notes": [
+      "Function and data-type names stay as in the source: RDM, LAST, REAL.",
+      "OSCAT’s “function module” is kept as that contrast with a plain function, not rewritten as the more common IEC term “function block”.",
+      "“Cycle” is left short for the PLC scan cycle, without spelling the longer phrase out."
+    ],
+    "credit": "Source: OSCAT BASIC Library documentation v3.33, © OSCAT, www.oscat.de",
+    "credit_url": "https://www.oscat.de"
   }
 }

@@ -70,7 +70,12 @@
         "addressLocality": {{ site.city | dump | safe }},
         "addressCountry": {{ site.countryCode | dump | safe }}
       },
-      "knowsLanguage": ["en", "cs", "ru", "uk"]{% if site.portrait %},
+      "knowsLanguage": ["en", "cs", "ru", "uk"]{% if site.ico %},
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "IČO",
+        "value": {{ site.ico | dump | safe }}
+      }{% endif %}{% if site.portrait %},
       "image": {{ (('/' + site.portrait.webp) | canonicalUrl(site.url)) | dump | safe }}{% endif %}{% if site.linkedin %},
       "sameAs": [{{ site.linkedin | dump | safe }}]{% endif %}
     }
