@@ -1,9 +1,23 @@
 {#
-  Translation sample block. Swap content via restyle *.json `sample` keys
-  (title, intro, en, ru, notes, credit, credit_url, id, field).
+  Optional translation sample panel. Inactive when restyle has no `sample` object.
+  Shape (add under restyle/{en,cs,ru}.json to publish):
+  {
+    "id": "sample-doe",
+    "field": "power",
+    "example_work": "optional-work-row-id",
+    "title": "Sample",
+    "intro": "One short lead sentence.",
+    "see_sample": "See sample →",
+    "en": "Source excerpt…",
+    "ru": "Translation…",
+    "notes": ["Optional terminology note."],
+    "credit": "Optional credit line",
+    "credit_url": "https://example.com"
+  }
+  Renders only when id, title, en and ru are all set — no empty heading or dead panel.
 #}
-{% if t.sample %}
-  {% set sampleId = t.sample.id or "sample-oscat" %}
+{% if t.sample and t.sample.id and t.sample.title and t.sample.en and t.sample.ru %}
+  {% set sampleId = t.sample.id %}
   <details class="sample-panel" id="{{ sampleId }}" data-sample-panel>
     <summary class="sample-summary">
       <span class="sample-title" id="{{ sampleId }}-heading">{{ t.sample.title }}</span>
@@ -16,17 +30,19 @@
         <blockquote lang="en"><p>{{ t.sample.en }}</p></blockquote>
         <blockquote lang="ru"><p>{{ t.sample.ru }}</p></blockquote>
       </div>
-      {% if t.sample.notes %}
+      {% if t.sample.notes and t.sample.notes.length %}
         <ul class="sample-notes">
           {% for note in t.sample.notes %}
             <li>{{ note }}</li>
           {% endfor %}
         </ul>
       {% endif %}
-      {% if t.sample.credit %}
+      {% if t.sample.credit and t.sample.credit_url %}
         <p class="sample-credit">
           <a href="{{ t.sample.credit_url }}" target="_blank" rel="noopener">{{ t.sample.credit }}</a>
         </p>
+      {% elif t.sample.credit %}
+        <p class="sample-credit">{{ t.sample.credit }}</p>
       {% endif %}
     </div>
   </details>

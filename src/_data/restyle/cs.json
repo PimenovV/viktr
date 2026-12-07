@@ -200,22 +200,5 @@
       "zda je potřeba druhá jazyková kontrola, nebo kontrola kvality (LQA)"
     ],
     "cta": "Nechte si připravit nabídku"
-  },
-  "sample": {
-    "id": "sample-oscat",
-    "field": "it-software",
-    "example_work": "dell-it-docs",
-    "title": "Ukázka",
-    "intro": "Krátká citace z anglické dokumentace knihovny OSCAT BASIC (IEC 61131-3) s ruským překladem. Průmyslová automatizace.",
-    "see_sample": "Zobrazit ukázku OSCAT →",
-    "en": "OSCAT will create with the open OSCAT Library a powerful and comprehensive standard for the programming of PLC, which is available in the Source Code and verified and tested by a variety of applications in detail. Extensive knowledge and suggestions will continue to fow through a variety of applications to the library. Thus, the library can be described as very practical.",
-    "ru": "OSCAT создает открытую библиотеку OSCAT — эффективный и универсальный стандарт программирования ПЛК, доступный в виде исходного кода, детально проверенный и испытанный во множестве приложений. Библиотека будет накапливать новые знания и решения в результате применения в различных приложениях. Таким образом, библиотеку можно характеризовать, как разносторонне полезную.",
-    "notes": [
-      "Názvy funkcí a datových typů zůstávají v původním tvaru: RDM, LAST, REAL.",
-      "OSCAT staví proti sobě function a „function module“; překlad tento rozdíl drží a nenahrazuje ho běžnějším termínem function block.",
-      "„Cycle“ zůstává krátké pro pracovní cyklus PLC, bez delšího vysvětlení."
-    ],
-    "credit": "Zdroj: dokumentace OSCAT BASIC Library v3.33, © OSCAT, www.oscat.de",
-    "credit_url": "https://www.oscat.de"
   }
 }
