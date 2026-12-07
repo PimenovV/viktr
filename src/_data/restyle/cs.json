@@ -202,6 +202,9 @@
     "cta": "Nechte si připravit nabídku"
   },
   "sample": {
+    "id": "sample-oscat",
+    "field": "it-software",
+    "example_work": "dell-it-docs",
     "title": "Ukázka",
     "intro": "Krátká citace z anglické dokumentace knihovny OSCAT BASIC (IEC 61131-3) s ruským překladem. Průmyslová automatizace.",
     "see_sample": "Zobrazit ukázku OSCAT →",

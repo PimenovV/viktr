@@ -1,0 +1,33 @@
+{#
+  Translation sample block. Swap content via restyle *.json `sample` keys
+  (title, intro, en, ru, notes, credit, credit_url, id, field).
+#}
+{% if t.sample %}
+  {% set sampleId = t.sample.id or "sample-oscat" %}
+  <details class="sample-panel" id="{{ sampleId }}" data-sample-panel>
+    <summary class="sample-summary">
+      <span class="sample-title" id="{{ sampleId }}-heading">{{ t.sample.title }}</span>
+      {% if t.sample.intro %}
+        <span class="sample-summary-lead">{{ t.sample.intro }}</span>
+      {% endif %}
+    </summary>
+    <div class="sample-body" aria-labelledby="{{ sampleId }}-heading">
+      <div class="sample-quote">
+        <blockquote lang="en"><p>{{ t.sample.en }}</p></blockquote>
+        <blockquote lang="ru"><p>{{ t.sample.ru }}</p></blockquote>
+      </div>
+      {% if t.sample.notes %}
+        <ul class="sample-notes">
+          {% for note in t.sample.notes %}
+            <li>{{ note }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if t.sample.credit %}
+        <p class="sample-credit">
+          <a href="{{ t.sample.credit_url }}" target="_blank" rel="noopener">{{ t.sample.credit }}</a>
+        </p>
+      {% endif %}
+    </div>
+  </details>
+{% endif %}

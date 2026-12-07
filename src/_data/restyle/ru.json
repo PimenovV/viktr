@@ -202,6 +202,9 @@
     "cta": "Запросить расчёт"
   },
   "sample": {
+    "id": "sample-oscat",
+    "field": "it-software",
+    "example_work": "dell-it-docs",
     "title": "Образец",
     "intro": "Краткая цитата из английской документации библиотеки OSCAT BASIC (IEC 61131-3) с русским переводом. Промышленная автоматизация.",
     "see_sample": "Смотреть образец OSCAT →",

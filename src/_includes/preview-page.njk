@@ -251,13 +251,15 @@
                   <p>{{ t.specializations.fields[item.id] }}</p>
                   <p class="typical-label">{{ t.specializations.typical_docs }}</p>
                   <p class="doc-types">{% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
-                  {% if related.length %}
+                  {% if t.sample and t.sample.field == item.id and t.sample.example_work %}
+                    <p class="field-link"><a href="#work-{{ t.sample.example_work }}">{{ t.specializations.see_example }}</a></p>
+                  {% elif related.length %}
                     <p class="field-link"><a href="#work-{{ related[0].id }}">{{ t.specializations.see_example }}</a></p>
                   {% else %}
                     <p class="field-link"><a href="#work">{{ t.specializations.see_example }}</a></p>
                   {% endif %}
-                  {% if item.id == "it-software" and t.sample %}
-                    <p class="field-link"><a href="#sample-oscat">{{ t.sample.see_sample }}</a></p>
+                  {% if t.sample and t.sample.field == item.id %}
+                    <p class="field-link"><a href="#{{ t.sample.id or 'sample-oscat' }}">{{ t.sample.see_sample }}</a></p>
                   {% endif %}
                 </li>
               {% endfor %}
@@ -331,26 +333,6 @@
                     <p><span class="quiet">{{ t.portfolio.docs_label }}:</span>
                       {% for tag in item.docTypes %}{% if not loop.first %}, {% endif %}{{ specializations.tags[tag][lang] }}{% endfor %}</p>
                   {% endif %}
-                  {% if item.id == "dell-it-docs" and t.sample %}
-                  <aside class="oscat-sample" id="sample-oscat" aria-labelledby="sample-oscat-heading">
-                    <h3 class="sample-title" id="sample-oscat-heading">{{ t.sample.title }}</h3>
-                    <p class="sample-intro">{{ t.sample.intro }}</p>
-                    <div class="sample-quote">
-                      <blockquote lang="en"><p>{{ t.sample.en }}</p></blockquote>
-                      <blockquote lang="ru"><p>{{ t.sample.ru }}</p></blockquote>
-                    </div>
-                    {% if t.sample.notes %}
-                    <ul class="sample-notes">
-                      {% for note in t.sample.notes %}
-                        <li>{{ note }}</li>
-                      {% endfor %}
-                    </ul>
-                    {% endif %}
-                    <p class="sample-credit">
-                      <a href="{{ t.sample.credit_url }}" target="_blank" rel="noopener">{{ t.sample.credit }}</a>
-                    </p>
-                  </aside>
-                  {% endif %}
                   {% if item.clientNda or (not item.clientAllowed) %}
                   <p class="work-client-line">{% if item.clientNda %}{{ t.portfolio.client_under_nda }}{% else %}{{ t.portfolio.client_nda }}{% endif %}</p>
                   {% endif %}
@@ -362,6 +344,7 @@
           <p class="work-more-wrap">
             <button type="button" class="button-text work-more" data-work-more data-label-more="{{ t.portfolio.show_all }}" data-label-less="{{ t.portfolio.show_less }}" hidden></button>
           </p>
+          {% include "sample-block.njk" %}
           {% if t.portfolio.end_clients and t.portfolio.end_clients.length %}
             <div class="work-end-clients" data-work-extra>
               <h3 class="end-clients-title">{{ t.portfolio.end_clients_title }}</h3>

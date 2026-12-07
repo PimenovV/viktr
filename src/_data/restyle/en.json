@@ -202,6 +202,9 @@
     "cta": "Ask for a quote"
   },
   "sample": {
+    "id": "sample-oscat",
+    "field": "it-software",
+    "example_work": "dell-it-docs",
     "title": "Sample",
     "intro": "A short quotation from the English OSCAT BASIC library documentation (IEC 61131-3), with the Russian translation. Industrial automation.",
     "see_sample": "See OSCAT sample →",

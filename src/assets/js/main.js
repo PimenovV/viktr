@@ -284,7 +284,7 @@
     if (id.startsWith("process-step-")) {
       return "process";
     }
-    if (id.startsWith("work-")) {
+    if (id.startsWith("work-") || id.startsWith("sample-")) {
       return "work";
     }
     if (id.startsWith("spec-")) {

@@ -1290,22 +1290,41 @@ html.preview-section-snap [data-snap-section] {
   max-width: 42rem;
 }
 
-.oscat-sample {
-  margin-top: 0.75rem;
-  padding-top: 0.65rem;
+.sample-panel {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--line);
 }
 
-.sample-title {
-  margin: 0 0 0.25rem;
-  font-size: 1.05rem;
+.sample-summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  gap: 0.15rem;
 }
 
+.sample-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sample-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sample-summary-lead,
 .sample-intro {
-  margin: 0 0 0.45rem;
+  margin: 0;
   font-size: 0.875rem;
   line-height: 1.4;
   color: var(--muted);
+  font-weight: 400;
+}
+
+.sample-body {
+  margin-top: 0.55rem;
 }
 
 .sample-quote {
@@ -1674,9 +1693,15 @@ html.preview-section-snap [data-snap-section] {
   .sample-quote p,
   .sample-notes li,
   .sample-intro,
+  .sample-summary-lead,
   .sample-credit {
     font-size: 0.8125rem;
     line-height: 1.35;
+  }
+
+  .sample-panel {
+    margin-top: 0.45rem;
+    padding-top: 0.4rem;
   }
 
   .contact-form label {
