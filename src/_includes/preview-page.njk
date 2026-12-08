@@ -375,6 +375,9 @@
                 <p>{{ paragraph }}</p>
               {% endfor %}
             {% endif %}
+            {% if t.pricing.legal %}
+            <p class="pricing-legal">{{ t.pricing.legal }}</p>
+            {% endif %}
             <p><a class="button button-primary" href="#contact">{{ t.pricing.cta }}</a></p>
           </div>
         </div>
@@ -541,17 +544,22 @@
           </div>
         </div>
         <footer class="site-footer">
-          <div class="wrap footer-row">
-            <p class="footer-identity">{{ t.footer.line }}</p>
-            <p class="footer-links">
-              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-              {% if site.linkedin %}
-              <span aria-hidden="true">·</span>
-              <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ t.contact.linkedin_label }}</a>
-              {% endif %}
-              <span aria-hidden="true">·</span>
-              <span class="copyright">© {{ site.year }} {{ site.name }}</span>
-            </p>
+          <div class="wrap footer-stack">
+            <div class="footer-row">
+              <p class="footer-identity">{{ t.footer.line }}</p>
+              <p class="footer-links">
+                <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                {% if site.linkedin %}
+                <span aria-hidden="true">·</span>
+                <a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ t.contact.linkedin_label }}</a>
+                {% endif %}
+                <span aria-hidden="true">·</span>
+                <span class="copyright">© {{ site.year }} {{ site.name }}</span>
+              </p>
+            </div>
+            {% if t.footer.legal %}
+            <p class="footer-legal">{{ t.footer.legal }}</p>
+            {% endif %}
           </div>
         </footer>
       </section>
