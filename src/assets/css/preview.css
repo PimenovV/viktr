@@ -1253,6 +1253,11 @@ html.preview-section-snap [data-snap-section] {
   background: transparent;
 }
 
+.footer-stack {
+  display: grid;
+  gap: 0.25rem;
+}
+
 .footer-row {
   display: flex;
   flex-wrap: wrap;
@@ -1262,7 +1267,8 @@ html.preview-section-snap [data-snap-section] {
 }
 
 .footer-identity,
-.footer-links {
+.footer-links,
+.footer-legal {
   margin: 0;
   line-height: 1.4;
 }
@@ -1276,6 +1282,20 @@ html.preview-section-snap [data-snap-section] {
 .footer-links {
   flex: 0 1 auto;
   text-align: end;
+}
+
+.footer-legal {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  max-width: 62rem;
+}
+
+.pricing-legal {
+  margin: 0.55rem 0 0.7rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: 46rem;
 }
 
 .copyright {
@@ -1615,6 +1635,21 @@ html.preview-section-snap [data-snap-section] {
     margin-bottom: 0.28rem;
     font-size: 0.9375rem;
     line-height: 1.32;
+  }
+
+  .pricing-legal {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .footer-legal {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .footer-stack {
+    gap: 0.15rem;
   }
 
   .about-body {

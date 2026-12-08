@@ -186,7 +186,8 @@
     "privacy": "The name, email and message you send through this form are used only to reply and to prepare a quote. They reach me by email through the form service Web3Forms, are not shared for marketing, and are kept only as long as needed for the enquiry or as required by law. To have this data deleted, write to pimenov@protonmail.com."
   },
   "footer": {
-    "line": "Viktor Pimenov · Technical translator · Pardubice, Czech Republic · IČO 17081203"
+    "line": "Viktor Pimenov · Technical translator · Pardubice, Czech Republic · IČO 17081203",
+    "legal": "I am not registered for VAT. I am not a court-appointed interpreter or translator under Czech Act No. 354/2019 Coll. and Decree No. 506/2020 Coll., so my translations are not certified."
   },
   "pricing": {
     "title": "Pricing",
@@ -199,6 +200,7 @@
       "File format and any preparation needed, for example a scanned PDF",
       "Whether a second linguist should review the text, or whether a language quality assessment (LQA) is required"
     ],
+    "legal": "I am not registered for VAT. I am not a court-appointed interpreter or translator under Czech Act No. 354/2019 Coll. and Decree No. 506/2020 Coll., so my translations are not certified.",
     "cta": "Ask for a quote"
   }
 }

@@ -23,8 +23,11 @@ const SECTIONS = [
 const VIEWPORTS = [
   { name: "1024x480", width: 1024, height: 480 },
   { name: "1280x600", width: 1280, height: 600 },
+  // 1920×1080 at 150% browser zoom ≈ 1280×720 CSS viewport
   { name: "1280x720", width: 1280, height: 720 },
   { name: "1366x768", width: 1366, height: 768 },
+  // 1920×1080 at 125% browser zoom ≈ 1536×864 CSS viewport
+  { name: "1536x864", width: 1536, height: 864 },
   { name: "1920x1080", width: 1920, height: 1080 },
 ];
 const MIME = {
