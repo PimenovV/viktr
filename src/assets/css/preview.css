@@ -1286,6 +1286,7 @@ html.preview-section-snap [data-snap-section] {
 
 .footer-legal {
   font-size: 0.8125rem;
+  font-weight: 700;
   color: var(--muted);
   max-width: 62rem;
 }
@@ -1293,6 +1294,7 @@ html.preview-section-snap [data-snap-section] {
 .pricing-legal {
   margin: 0.55rem 0 0.7rem;
   font-size: 0.875rem;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--muted);
   max-width: 46rem;
